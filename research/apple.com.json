@@ -1,0 +1,78 @@
+{
+  "source": "https://www.apple.com",
+  "tokens": {
+    "spacing": {
+      "scale": [4, 6, 8, 12, 15, 24, 40, 60],
+      "base_unit": 4
+    },
+    "typography": {
+      "families": ["SF Pro Display", "SF Pro Text"],
+      "scale": [
+        { "role": "tile headline (h2)", "size": "56px", "weight": "600", "family": "SF Pro Display", "line_height": "60px", "letter_spacing": "-0.28px" },
+        { "role": "secondary tile headline (h3)", "size": "40px", "weight": "600", "family": "SF Pro Display", "line_height": "44px" },
+        { "role": "h1", "size": "34px", "weight": "600", "family": "SF Pro Text", "line_height": "50px", "letter_spacing": "-0.374px" },
+        { "role": "hero subtitle", "size": "28px", "weight": "400", "family": "SF Pro Display", "line_height": "32px" },
+        { "role": "tile subtitle", "size": "21px", "weight": "400", "family": "SF Pro Display" },
+        { "role": "body / button", "size": "17px", "weight": "400", "family": "SF Pro Text" },
+        { "role": "small", "size": "14px", "weight": "400", "family": "SF Pro Text" },
+        { "role": "nav / footer / legal", "size": "12px", "weight": "400", "family": "SF Pro Text" }
+      ]
+    },
+    "colors": [
+      { "role": "page background", "value": "#FFFFFF" },
+      { "role": "light tile surface (47.6% area)", "value": "#F5F5F7" },
+      { "role": "dark tile surface (38.9% area)", "value": "#000000" },
+      { "role": "text-primary", "value": "#1D1D1F" },
+      { "role": "text-secondary", "value": "rgba(0,0,0,0.72)" },
+      { "role": "text on dark", "value": "#F5F5F7" },
+      { "role": "accent / CTA pill (0.3% area)", "value": "#0071E3" },
+      { "role": "link on light", "value": "#0066CC" },
+      { "role": "link on dark", "value": "#2997FF" },
+      { "role": "nav background", "value": "rgba(255,255,255,0.8)" }
+    ],
+    "radius": ["0px (tiles)", "980px (pill buttons)", "50% (circular controls)"],
+    "shadows": [],
+    "image_ratios": [
+      { "usage": "hero product image", "ratio": "4.35:1" },
+      { "usage": "seasonal banner", "ratio": "3.70:1" },
+      { "usage": "promo tile image", "ratio": "2.18:1" }
+    ],
+    "grid": { "max_width": "2560px", "columns": 2, "gutter": "12px", "column_width": "702px", "nav_height": "44px" },
+    "motion": [
+      { "property": "color", "duration": "0.32s", "easing": "cubic-bezier(0.4,0,0.6,1)" },
+      { "property": "opacity", "duration": "0.24s", "delay": "0.08s", "easing": "cubic-bezier(0.4,0,0.6,1)" },
+      { "property": "opacity + transform", "duration": "0.1s / 0.2s", "easing": "linear / ease" },
+      { "property": "width, height, padding", "duration": "1s", "easing": "ease-in-out" }
+    ]
+  },
+  "taste": [
+    {
+      "name": "Blue is a verb",
+      "trigger": "When deciding where the single brand accent may appear on a page full of colourful product photography",
+      "decision": "Chose to put #0071E3 only on CTA pills and text links over using it for headlines, icons, section backgrounds or highlights",
+      "reason": "Because a reader scanning ten products needs one instant signal for 'this is clickable'; if blue also decorated, every blue patch would have to be tested by eye",
+      "evidence": ["#0071E3 covers 0.3% of page area across 9 nodes", "34 elements use the 980px pill radius", "headlines are #1D1D1F or #F5F5F7, never blue", "links #0066CC on light, #2997FF on dark"]
+    },
+    {
+      "name": "Grout instead of whitespace",
+      "trigger": "When separating roughly ten unrelated product stories on one long homepage",
+      "decision": "Chose full-bleed colour tiles separated by a fixed 12px gap over a single column with 80-120px of white padding between sections",
+      "reason": "Because a visitor arriving for one product wants to find its room fast; tight tiles put several products in each viewport, and the colour change, not empty space, marks the border",
+      "evidence": ["sectionGaps 12px and 12px", "promo grid 2 x 702px with 12px gap", "no dividers or rules in any screenshot", "every tile repeats the same name / subtitle / pills / image order, centred"]
+    },
+    {
+      "name": "The photo is the only light source",
+      "trigger": "When giving tiles and buttons a sense of depth next to rendered product images",
+      "decision": "Chose flat, shadowless, square tiles and flat pills over card shadows, borders, gradients or glass on the interface",
+      "reason": "Because rendered products already carry studio lighting; a second, invented light from UI shadows would argue with the photo and make the object look pasted on",
+      "evidence": ["effects.shadows is empty", "tile radius 0px; only pills are rounded", "domData.cards is empty", "surfaces are flat #F5F5F7 or #000000 (86.5% of area)"]
+    },
+    {
+      "name": "Two optical cuts, not two typefaces",
+      "trigger": "When building hierarchy between 56px headlines and 12px legal text",
+      "decision": "Chose one superfamily split by optical size (SF Pro Display for headline sizes, SF Pro Text for 17px and below) with only weights 400 and 600, over pairing a distinctive display face with a separate body face",
+      "reason": "Because large type needs tighter spacing and finer detail to read as one shape, while small type needs open spacing to stay legible; the optical cut handles both without the page changing voice",
+      "evidence": ["SF Pro Display 49 nodes, SF Pro Text 693 nodes", "letter-spacing -0.28px at 56px, -0.374px at 34px", "weights 400 (162) and 600 (32); 700 only 7 times", "8 sizes from 12px to 56px, steps widening from 1.17x to 1.43x"]
+    }
+  ]
+}
