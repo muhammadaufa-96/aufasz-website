@@ -308,7 +308,7 @@ footer a:hover{color:#fff}
   <div class="copy">
    <h1 class="lift" style="--i:0">Kabinet custom untuk ruang komersial anda.</h1>
    <p class="tag lift" style="--i:1">Custom built. Factory direct.</p>
-   <p class="lede lift" style="--i:2">Kaunter, bench, feature wall dan dispensary rack untuk klinik, hospital, kafe dan pejabat. Dibuat di kilang kami sendiri, dengan sebut harga yang telus dan warranty sehingga 10 tahun.</p>
+   <p class="lede lift" style="--i:2">Kaunter, bench, feature wall, dispensary rack dan booth pameran untuk klinik, hospital, kafe, pejabat dan event. Dibuat di kilang kami sendiri, dengan sebut harga yang telus dan warranty sehingga 10 tahun.</p>
    <div class="ctas lift" style="--i:3">
     <a class="btn btn-main" href="#mesej"><svg><use href="#wa"/></svg>Minta sebut harga</a>
     <a class="btn btn-ghost" href="#servis">Lihat apa kami bina</a>
@@ -379,7 +379,7 @@ footer a:hover{color:#fff}
  </div>
 </section>
 
-<div class="marq" aria-label="Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, butik dan retail, salon dan spa, showroom">
+<div class="marq" aria-label="Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, booth pameran, butik dan retail, salon dan spa, showroom">
  <div class="marq-t" id="marq" aria-hidden="true"></div>
 </div>
 
@@ -549,7 +549,7 @@ $('#grooves').innerHTML=g;
 if(!reduce){const el=$('#ten');let n=0;setTimeout(()=>{const t=setInterval(()=>{el.textContent=++n;if(n>=10)clearInterval(t)},70)},intro?1900:500);el.textContent='0'}
 
 /* marquee */
-const places=['Klinik','Hospital','Farmasi','Klinik pergigian','Kafe','Pejabat','Butik dan retail','Salon dan spa','Showroom'];
+const places=['Klinik','Hospital','Farmasi','Klinik pergigian','Kafe','Pejabat','Booth pameran','Butik dan retail','Salon dan spa','Showroom'];
 const one=places.map(p=>`<span>${p}<i></i></span>`).join('');$('#marq').innerHTML=one+one;
 
 /* services */
@@ -561,6 +561,7 @@ const svcs=[
  ['Feature wall','Panel dinding fluted, kayu atau laminate dengan logo anda, untuk latar kaunter dan sudut foto.',P(floor+'<rect x="70" y="30" width="260" height="200" fill="#1e2156"/>'+Array.from({length:18},(_,i)=>`<rect x="${74+i*14.4}" y="34" width="8" height="196" fill="#2b2f70"/>`).join('')+'<rect x="70" y="30" width="260" height="3" fill="#e3edff"/><use href="#eIcon" x="160" y="100" width="80" height="51" fill="url(#chrome)"/>'),'Feature wall'],
  ['Dispensary rack','Rak ubat dan storan farmasi yang disusun ikut cara kerja anda, mudah dicapai dan mudah dibersihkan.',P(floor+'<rect x="90" y="30" width="220" height="200" fill="#1a1c50"/>'+[0,1,2,3].map(s=>{let o=`<rect x="90" y="${74+s*48}" width="220" height="5" fill="#33377a"/>`;let x=98;let k=s*3;while(x<294){const w=10+((k*7)%14),h=18+((k*5)%20);o+=`<rect x="${x}" y="${74+s*48-h}" width="${w}" height="${h}" rx="2" fill="${tones[k%5]}" opacity=".85"/>`;x+=w+5;k++}return o}).join('')),'Dispensary rack'],
  ['Countertop','Permukaan kaunter dan pantry dalam compact laminate, solid surface atau quartz, ikut bajet dan kegunaan.',P(floor+'<polygon points="40,150 330,150 370,110 80,110" fill="url(#chrome)"/><rect x="40" y="150" width="290" height="14" fill="#a9acb7"/><polygon points="330,150 370,110 370,124 330,164" fill="#8c8f99"/><path d="M120 128c40 -8 90 6 140 -4M90 140c60 -6 120 4 200 -6" stroke="#9a9da8" stroke-width="1.5" fill="none" opacity=".6"/><rect x="40" y="164" width="290" height="66" fill="#2a2e6e"/><polygon points="330,164 370,124 370,190 330,230" fill="#1b1d52"/>'),'Countertop'],
+ ['Event booth & pameran','Booth custom untuk expo, pameran dan event: backdrop berlogo, kaunter info dan rak display, dibina ikut saiz lot anda.',P('<rect x="0" y="236" width="400" height="64" fill="#0f1136" opacity=".7"/><polygon points="40,236 360,236 384,252 16,252" fill="#c9ccd5"/><rect x="16" y="252" width="368" height="8" fill="#8c8f99"/><rect x="70" y="56" width="260" height="180" fill="#1e2156"/>'+Array.from({length:6},(_,i)=>`<rect x="${78+i*42}" y="64" width="34" height="164" fill="#24276a"/>`).join('')+'<rect x="60" y="34" width="280" height="24" fill="url(#chrome)"/><use href="#eIcon" x="166" y="100" width="68" height="43" fill="url(#chrome)"/><polygon points="40,46 70,56 70,236 40,236" fill="#181a4c"/>'+[0,1,2].map(i=>`<rect x="44" y="${96+i*44}" width="22" height="4" fill="#b9bcc6"/><rect x="48" y="${80+i*44}" width="7" height="16" rx="2" fill="#e3edff" opacity=".8"/><rect x="57" y="${84+i*44}" width="6" height="12" rx="2" fill="#7e818e"/>`).join('')+'<line x1="110" y1="34" x2="124" y2="18" stroke="#7e818e" stroke-width="2"/><line x1="290" y1="34" x2="276" y2="18" stroke="#7e818e" stroke-width="2"/><polygon points="118,22 130,22 160,120 92,120" fill="url(#coneG)"/><polygon points="270,22 282,22 308,120 240,120" fill="url(#coneG)"/><rect x="214" y="168" width="130" height="68" fill="#2a2e6e"/><polygon points="206,160 352,160 360,152 214,152" fill="url(#chrome)"/><rect x="206" y="160" width="146" height="8" fill="#c4c7d1"/><polygon points="226,190 334,190 330,196 222,196" fill="url(#chrome)" opacity=".8"/>'),'Event booth'],
  ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
 ];
 $('#rail').innerHTML=svcs.map((s,i)=>`<article class="svc"><div class="pic">${s[2]}</div><div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="ask" data-item="${s[3]}">Tanya pasal ${s[0].toLowerCase()}</button></div></article>`).join('');
@@ -628,6 +629,7 @@ $$('#states li').forEach(li=>{['mouseenter','focus'].forEach(e=>li.addEventListe
 const faq=[
  ['Warranty 10 tahun meliputi apa?','Warranty diberi untuk kerja kabinet yang kami fabrikasi dan pasang. Skop penuh, termasuk apa yang dilindungi dan tempohnya, ditulis dalam sebut harga dan dokumen serahan anda. Tanya kami di WhatsApp untuk butiran.'],
  ['Berapa lama dari sebut harga sampai siap pasang?','Bergantung pada saiz projek dan bahan yang dipilih. Anggaran tempoh fabrikasi dan pemasangan dinyatakan dalam sebut harga, sebelum anda sahkan.'],
+ ['Boleh buat booth untuk event atau pameran?','Boleh. Kami bina booth custom ikut saiz lot dan tarikh event anda: backdrop berlogo, kaunter info dan rak display. Hantar pelan lot dan tarikh event di WhatsApp supaya kami boleh semak jadual fabrikasi.'],
  ['Kawasan mana yang anda servis?','Seluruh Semenanjung Malaysia, termasuk Kuala Lumpur dan Putrajaya. Sabah dan Sarawak belum termasuk buat masa ini.'],
  ['Saya interior designer. Boleh ikut design saya sendiri?','Boleh. Hantar lukisan atau shop drawing anda, kami bina ikut spesifikasi dan beri sebut harga terperinci ikut item untuk BQ anda.'],
  ['Ada caj tersembunyi?','Tiada. Semua item, bahan dan ukuran ditulis dalam sebut harga. Kalau skop berubah, kami beri harga baharu dan dapatkan persetujuan anda secara bertulis dahulu.'],
@@ -637,19 +639,19 @@ const faq=[
 $('#faqList').innerHTML=faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}<i aria-hidden="true"></i></summary><p>${q[1]}</p></details>`).join('');
 
 /* message builder */
-const opts={who:['Pemilik bisnes','Interior designer','Kontraktor'],place:['Klinik','Hospital','Farmasi','Kafe','Pejabat','Retail','Rumah','Lain-lain'],items:svcs.map(s=>s[3])};
+const opts={who:['Pemilik bisnes','Interior designer','Kontraktor'],place:['Klinik','Hospital','Farmasi','Kafe','Pejabat','Retail','Event / pameran','Rumah','Lain-lain'],items:svcs.map(s=>s[3])};
 const st={who:'Pemilik bisnes',place:'Klinik',items:new Set(['Kaunter','Dispensary rack'])};
 $$('.chips').forEach(c=>{const k=c.dataset.k;c.innerHTML=opts[k].map(o=>`<button type="button" data-v="${o}">${o}</button>`).join('');c.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(c.hasAttribute('data-one'))st[k]=v;else st.items.has(v)?st.items.delete(v):st.items.add(v);paint()}});
 const negeri=cities.map(c=>c[0]);$('#negeri').innerHTML=negeri.map(n=>`<option${n==='Selangor'?' selected':''}>${n}</option>`).join('');
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
-const msg=()=>{const it=[...st.items];const n=$('#nota').value.trim();const place=st.place==='Lain-lain'?'premis':st.place.toLowerCase();
- let t=`Salam e.cabinet. Saya ${st.who.toLowerCase()} dan perlukan sebut harga kabinet custom untuk ${place} di ${$('#negeri').value}.`;
- t+=it.length?`\n\nKabinet yang diperlukan: ${list(it.map(x=>x.toLowerCase()))}.`:'\n\nSaya belum pasti kabinet apa yang sesuai, boleh bantu cadangkan?';
+const msg=()=>{const it=[...st.items];const n=$('#nota').value.trim();const ev=st.place==='Event / pameran';const place=st.place==='Lain-lain'?'premis':st.place.toLowerCase();
+ let t=`Salam e.cabinet. Saya ${st.who.toLowerCase()} dan perlukan sebut harga ${ev?'booth custom untuk event atau pameran':'kabinet custom untuk '+place} di ${$('#negeri').value}.`;
+ t+=it.length?`\n\nYang diperlukan: ${list(it.map(x=>x.toLowerCase()))}.`:'\n\nSaya belum pasti kabinet apa yang sesuai, boleh bantu cadangkan?';
  if(n)t+=`\n\nNota: ${n}`;return t};
 const paint=()=>{$$('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',k==='items'?st.items.has(b.dataset.v):st[k]===b.dataset.v))});const t=msg();$('#bubble').textContent=t;$('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`};
 $('#negeri').onchange=paint;$('#nota').oninput=paint;$('#form').onsubmit=e=>e.preventDefault();
 $('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(msg());b.textContent='Mesej disalin'}catch(e){b.textContent='Tak dapat salin, sila pilih teks mesej'}setTimeout(()=>b.textContent='Salin mesej',2200)};
-$('#rail').addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;st.items=new Set([b.dataset.item]);paint();$('#mesej').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;st.items=new Set([b.dataset.item]);if(b.dataset.item==='Event booth')st.place='Event / pameran';paint();$('#mesej').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 $('#waText').textContent=WA_SHOW;$$('.waNum').forEach(s=>s.textContent=WA_SHOW);
 paint();
 }
