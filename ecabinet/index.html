@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e.cabinet by Enoxin</title>
+<meta name="description" content="Kabinet custom untuk klinik, hospital, kafe dan pejabat. Dibina terus dari kilang, harga telus, warranty sehingga 10 tahun. Seluruh Semenanjung Malaysia.">
+<link rel="icon" type="image/png" href="assets/enoxin-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a premium trade showroom, calm and confident, made for business owners and ID/contractors
+   IDEA   the Enoxin E: its 45-degree chamfered bars become the counter grooves, the dividers and the motion
+   PICTURE a clinic reception counter that draws itself, then lights up, in front of a fluted feature wall and dispensary rack
+   COLOUR Enoxin navy #131439 ground, deep #0b0c27, brushed silver #b9bcc6 to #f5f6f8, cool LED white; paper #eef0f5 bands
+   TYPE   Figtree 800 display (echoes the e.cabinet wordmark), Figtree 400/600 text
+   LAYOUT laptop: copy left, scene bleeding right, figures strip below; phone: title, scene, buttons, 2x2 figures */
+:root{color-scheme:dark;--navy:#131439;--deep:#0b0c27;--panel:#1c1f50;--panel2:#24275f;--line:rgba(255,255,255,.13);--s1:#f5f6f8;--s2:#b9bcc6;--s3:#7e818e;--paper:#eef0f5;--led:#e3edff;--ink:#f5f6f8;--muted:#b4b8cc;--chrome:linear-gradient(100deg,#8c8f99 0%,#f5f6f8 45%,#c9ccd5 70%,#9a9daa 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--muted);max-width:60ch;margin-top:16px}
+.paper{background:var(--paper);color:var(--navy)}
+.paper .lede{color:#4a4e6e}
+.deep{background:var(--deep)}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:6px}
+.paper :focus-visible{outline-color:var(--navy)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--s1);color:var(--navy);box-shadow:inset 0 -2px 0 #c6c9d3}
+.btn-main:hover{background:#fff;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--s2)}
+.paper .btn-main{background:var(--navy);color:#fff;box-shadow:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(19,20,57,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px;padding-inline:max(5vw,16px)}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.lock svg{width:34px;height:auto}
+.lock img{height:36px;width:auto}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--muted);padding:8px 0}
+.links a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:400px){.lock img{height:30px}.nav .btn span{display:none}.nav .btn{padding:0 13px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 20%,#1f2259 0%,var(--navy) 55%,var(--deep) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);align-items:center;gap:32px;padding:clamp(32px,4vw,56px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(38px,4.6vw,60px);background:linear-gradient(100deg,#fff 0%,#fff 38%,#c3c7d3 50%,#fff 62%,#fff 100%);background-size:300% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:18px;font-weight:600;color:var(--s2);font-size:18px}
+.hero .lede{font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.scene{width:100%;height:auto;overflow:visible}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px}
+.figs div{padding:24px max(2vw,14px) 30px;border-left:1px solid var(--line)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font-size:clamp(24px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.figs span{color:var(--muted);font-size:15px}
+.figs small{font-size:13px;color:var(--s3)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{margin:0 auto;max-width:620px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){.hero .copy{order:0}.hero .scene{order:1}.hero .ctas{margin-top:22px}}
+
+/* hero scene animation (final state is the default; animation only adds the build-up) */
+.ln{fill:none;stroke:var(--s2);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+.led{opacity:1}
+.fl{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .go .ln{animation:draw 1.3s cubic-bezier(.6,0,.3,1) both;animation-delay:calc(var(--t0) + var(--i,0)*.06s)}
+ .go .fl{animation:fade .8s ease both;animation-delay:calc(var(--t0) + .9s + var(--i,0)*.05s)}
+ .go .led{animation:flick .9s steps(1) both;animation-delay:calc(var(--t0) + 1.9s)}
+ .go .hero h1{animation:up .8s cubic-bezier(.2,.7,.2,1) both,shine 1.6s ease both;animation-delay:var(--t0),calc(var(--t0) + 1.7s)}
+ .go .lift{animation:up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--t0) + var(--i,0)*.08s)}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flick{0%{opacity:0}30%{opacity:.6}40%{opacity:.1}55%{opacity:1}65%{opacity:.4}75%,100%{opacity:1}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:var(--navy)}
+.intro-on .intro{display:grid;animation:lift .7s cubic-bezier(.7,0,.2,1) 1.45s both}
+.intro .mk{display:flex;align-items:center;gap:22px}
+.intro svg{width:clamp(70px,12vw,110px);height:auto;overflow:visible}
+.intro img{height:clamp(52px,9vw,84px);width:auto;animation:fade .6s ease .55s both}
+.intro .b1{animation:inR .6s cubic-bezier(.2,.7,.2,1) .05s both}
+.intro .b2{animation:inL .6s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes inR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lift{to{clip-path:inset(0 0 100% 0)}}
+@media(max-width:520px){.intro .mk{flex-direction:column;gap:16px}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--deep);padding:18px 0}
+.marq-t{display:flex;width:max-content;gap:0;animation:slide 38s linear infinite}
+.marq-t span{display:flex;align-items:center;gap:28px;padding-right:28px;font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em;white-space:nowrap;color:var(--s2)}
+.marq-t i{display:block;width:26px;height:9px;background:var(--chrome);transform:skewX(-45deg);border-radius:1px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq-t{animation:none;flex-wrap:wrap;width:auto;padding-inline:16px}}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:40px}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* services rail */
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--panel2) transparent}
+.svc{flex:0 0 min(400px,84%);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.svc .pic{aspect-ratio:4/3;background:linear-gradient(160deg,#25286a,#15174a)}
+.svc .pic svg{width:100%;height:100%}
+.svc .tx{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc p{color:var(--muted);font-size:16px}
+.svc .ask{margin-top:auto;padding-top:8px;align-self:flex-start;background:none;border:0;color:var(--s1);font:600 15px Figtree,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--s3);min-height:44px;padding-inline:0}
+.svc .ask:hover{text-decoration-color:var(--s1)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{border-color:var(--s2)}
+.arrows svg{width:18px;height:18px}
+.note{font-size:14px;color:var(--s3);margin-top:16px}
+.paper .note{color:#6a6e88}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:2px solid var(--navy)}
+.why div{padding:28px 24px 8px 0}
+.why div+div{padding-left:24px;border-left:1px solid #cfd3df}
+.why .big{font-size:clamp(46px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:16px;white-space:nowrap}
+.why p{color:#4a4e6e;font-size:16px;margin-top:8px}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}.why div,.why div+div{border-left:0;padding-left:0;border-bottom:1px solid #cfd3df;padding-bottom:24px}}
+
+/* audience tabs */
+.aud{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tabs{display:inline-flex;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-top:28px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:600 16px Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--s1);color:var(--navy)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.4vw,40px)}
+.pane h3{font-size:clamp(24px,2.6vw,30px)}
+.pane>p{color:var(--muted);margin-top:12px}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px}
+.ticks li b{display:block;color:#fff;font-weight:600}
+.ticks li span{color:var(--muted)}
+.ticks svg{width:22px;height:9px;margin-top:8px}
+.home{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:860px){.aud{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ticks{grid-template-columns:minmax(0,1fr)}}
+
+/* tiers */
+.tierwrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#dde1ea;border-radius:16px}
+.seg button{min-height:64px;border:0;border-radius:11px;background:transparent;color:var(--navy);font:700 18px/1.1 Figtree,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.seg button small{font:500 13px Figtree,sans-serif;color:#5b5f7c}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button[aria-pressed=true] small{color:var(--s2)}
+.spec{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.spec th{text-align:left;font-weight:600;color:#5b5f7c;width:38%;padding:13px 12px 13px 0;vertical-align:top;border-bottom:1px solid #d3d7e2}
+.spec td{padding:13px 0;border-bottom:1px solid #d3d7e2;font-weight:600}
+.xsec{background:var(--navy);border-radius:22px;aspect-ratio:5/4;overflow:hidden}
+.xsec svg{width:100%;height:100%}
+.xsec text{font:600 14px Figtree,sans-serif;fill:var(--s1)}
+@media(max-width:860px){.tierwrap{grid-template-columns:minmax(0,1fr)}.xsec{order:-1}}
+@media(max-width:600px){.spec th{width:42%}}
+
+/* process */
+.proc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px)}
+.proc .side{position:sticky;top:110px;align-self:start}
+.meter{margin-top:36px;display:flex;align-items:baseline;gap:14px}
+.meter b{font-size:clamp(64px,8vw,104px);font-weight:800;line-height:.9;letter-spacing:-.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted)}
+.bar{height:4px;background:var(--panel2);border-radius:4px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:var(--chrome);transition:width .3s}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps li{position:relative;padding:0 0 56px 64px;transition:opacity .3s}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:21px;top:46px;bottom:6px;width:2px;background:var(--panel2)}
+.steps li:last-child::before{display:none}
+.steps .n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:1.5px solid var(--line);background:var(--navy);transition:background .3s,color .3s,border-color .3s}
+.steps li.on .n{background:var(--s1);color:var(--navy);border-color:var(--s1)}
+.steps h3{padding-top:8px}
+.steps p{color:var(--muted);margin-top:10px;max-width:52ch}
+.steps .when{display:inline-block;margin-top:12px;font-size:14px;color:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .side{position:static}.meter,.bar{display:none}}
+
+/* enoxin band */
+.eco{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.eco img{height:54px;width:auto}
+.eco p{color:var(--muted);max-width:62ch}
+.eco p b{color:#fff}
+@media(max-width:860px){.eco{grid-template-columns:minmax(0,1fr)}}
+
+/* area */
+.area{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.map{max-width:430px;width:100%;margin-inline:auto}
+.map .dot{fill:#fff;transition:r .2s}
+.map .ring{fill:none;stroke:var(--led);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0}
+@media(prefers-reduced-motion:no-preference){.map .ring{animation:ping 2.6s ease-out infinite;animation-delay:calc(var(--i)*.2s)}}
+.map .hot .dot{r:9px}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.states{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.states li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:default;transition:background .2s,color .2s}
+.states li:hover,.states li:focus{background:var(--s1);color:var(--navy);outline:none}
+.out{margin-top:22px;color:var(--s3);font-size:15px}
+@media(max-width:860px){.area{grid-template-columns:minmax(0,1fr)}.map{max-width:360px}}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid #cfd3df}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:700;font-size:19px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);position:relative;transition:transform .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#fff}
+.faq summary i::after{transform:rotate(90deg);transition:transform .3s}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 48px 24px 0;color:#4a4e6e}
+
+/* message builder */
+.build{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:40px}
+.fld{border:0;padding:0;margin:0 0 24px}
+.fld legend,.fld label.l{display:block;font-weight:600;margin-bottom:10px;font-size:16px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Figtree,sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--s2)}
+.chips button[aria-pressed=true]{background:var(--s1);color:var(--navy);border-color:var(--s1);font-weight:600}
+select,textarea{width:100%;font:16px Figtree,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+select{min-height:48px;max-width:320px}
+textarea{min-height:92px;resize:vertical}
+select:focus,textarea:focus{border-color:var(--s2);outline:none}
+.phone{position:sticky;top:96px;background:#0e1030;border:1px solid var(--line);border-radius:26px;padding:18px}
+.phone .top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.phone .top svg{width:36px;height:36px;padding:7px;background:var(--navy);border-radius:50%;border:1px solid var(--line)}
+.phone .top b{display:block;font-size:16px}
+.phone .top span{font-size:13px;color:var(--s3)}
+.bubble{margin:18px 0 18px auto;max-width:94%;background:#dfe6f7;color:#14173d;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.phone .btn{width:100%;justify-content:center}
+.copy-row{display:flex;justify-content:center;margin-top:8px}
+.copy-row button{background:none;border:0;color:var(--muted);font:500 15px Figtree,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.num{margin-top:10px;text-align:center;font-size:14px;color:var(--s3)}
+@media(max-width:860px){.build{grid-template-columns:minmax(0,1fr)}.phone{position:static}}
+
+/* footer */
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:32px}
+footer h4{margin:0 0 12px;font-size:15px;color:var(--s2);font-weight:600}
+footer p,footer a{color:var(--muted);font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--s3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* floating whatsapp */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--s1);color:var(--navy);font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(5,6,25,.45)}
+.fab svg{width:26px;height:26px}
+@media(max-width:600px){.fab span{display:none}.fab{width:56px;padding:0;justify-content:center}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#9a9da8"/><stop offset=".45" stop-color="#f7f8fa"/><stop offset=".75" stop-color="#d0d3db"/><stop offset="1" stop-color="#8f929d"/></linearGradient>
+  <symbol id="eTop" viewBox="0 0 252 160"><polygon points="70,0 251,0 225,26 44,26"/></symbol>
+  <symbol id="eBody" viewBox="0 0 252 160"><polygon points="19,51 200,51 173,78 44,78 69,103 146,103 90,159 0,69"/></symbol>
+  <symbol id="eIcon" viewBox="0 0 252 160"><polygon points="70,0 251,0 225,26 44,26"/><polygon points="19,51 200,51 173,78 44,78 69,103 146,103 90,159 0,69"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L3 21l4.4-1.1A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M9.1 7.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1 1.5 1.7 2 .5.4 1 .6 1.4.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.1-.6 1.4-.5.4-1.2.6-1.8.5-1-.2-2.3-.7-3.6-1.9-1.4-1.2-2.2-2.6-2.5-3.4-.3-.9 0-1.8.5-2.3.2-.3.4-.4.5-.4z"/></symbol>
+  <symbol id="arrowL" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="arrowR" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="bar" viewBox="0 0 22 9"><polygon points="7,0 22,0 15,9 0,9" fill="url(#chrome)"/></symbol>
+ </defs>
+</svg>
+
+<div class="intro" aria-hidden="true">
+ <div class="mk">
+  <svg viewBox="0 0 252 160"><g fill="url(#chrome)"><use class="b1" href="#eTop"/><use class="b2" href="#eBody"/></g></svg>
+  <img src="assets/ecabinet-wordmark.png" alt="">
+ </div>
+</div>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="lock" href="#top" aria-label="e.cabinet by Enoxin, ke atas">
+   <svg viewBox="0 0 252 160" aria-hidden="true"><use href="#eIcon" fill="url(#chrome)"/></svg>
+   <img src="assets/ecabinet-wordmark.png" alt="e.cabinet by Enoxin" width="129" height="36">
+  </a>
+  <nav class="links" aria-label="Seksyen">
+   <a href="#servis">Servis</a><a href="#kenapa">Kenapa kami</a><a href="#bahan">Pilihan bahan</a><a href="#proses">Proses</a><a href="#faq">Soalan lazim</a>
+  </nav>
+  <a class="btn btn-main" data-wa href="#mesej"><svg><use href="#wa"/></svg><span>WhatsApp kami</span></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="copy">
+   <h1 class="lift" style="--i:0">Kabinet custom untuk ruang komersial anda.</h1>
+   <p class="tag lift" style="--i:1">Custom built. Factory direct.</p>
+   <p class="lede lift" style="--i:2">Kaunter, bench, feature wall dan dispensary rack untuk klinik, hospital, kafe dan pejabat. Dibuat di kilang kami sendiri, dengan sebut harga yang telus dan warranty sehingga 10 tahun.</p>
+   <div class="ctas lift" style="--i:3">
+    <a class="btn btn-main" href="#mesej"><svg><use href="#wa"/></svg>Minta sebut harga</a>
+    <a class="btn btn-ghost" href="#servis">Lihat apa kami bina</a>
+   </div>
+  </div>
+  <svg class="scene" viewBox="0 0 640 500" role="img" aria-label="Ilustrasi kaunter reception klinik dengan feature wall, rak dispensary dan lampu LED">
+   <defs>
+    <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232662"/><stop offset="1" stop-color="#181a4c"/></linearGradient>
+    <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11133a"/><stop offset="1" stop-color="#0b0c27" stop-opacity="0"/></linearGradient>
+    <linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e6e"/><stop offset="1" stop-color="#1b1d52"/></linearGradient>
+    <linearGradient id="topG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9ccd5"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dbe2"/></linearGradient>
+    <linearGradient id="glowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3edff" stop-opacity=".55"/><stop offset="1" stop-color="#e3edff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fadeG" cx=".5" cy=".55" r=".62"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="roomM"><rect width="640" height="500" fill="url(#fadeG)"/></mask>
+    <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3edff" stop-opacity=".22"/><stop offset="1" stop-color="#e3edff" stop-opacity="0"/></linearGradient>
+   </defs>
+   <!-- room -->
+   <g class="fl" style="--i:0" mask="url(#roomM)"><rect x="0" y="0" width="640" height="360" fill="url(#wallG)"/><rect x="0" y="360" width="640" height="140" fill="url(#floorG)"/><line x1="0" y1="360" x2="640" y2="360" stroke="#7e818e" stroke-width="1.4"/></g>
+   <!-- feature wall with flutes -->
+   <g class="fl" style="--i:1" id="flutes"></g>
+   <rect class="ln" pathLength="1" x="170" y="44" width="300" height="316" style="--i:1"/>
+   <rect class="led" x="170" y="44" width="300" height="3" fill="#e3edff"/>
+   <rect class="led" x="170" y="47" width="300" height="70" fill="url(#glowG)"/>
+   <use class="fl" style="--i:3" href="#eIcon" x="272" y="140" width="96" height="61" fill="url(#chrome)"/>
+   <!-- tall cabinet left -->
+   <g class="fl" style="--i:2"><rect x="28" y="96" width="120" height="264" fill="#1f2258"/><line x1="88" y1="100" x2="88" y2="356" stroke="#151747" stroke-width="2"/><rect x="80" y="210" width="3" height="36" fill="#b9bcc6"/><rect x="93" y="210" width="3" height="36" fill="#b9bcc6"/></g>
+   <rect class="ln" pathLength="1" x="28" y="96" width="120" height="264" style="--i:2"/>
+   <!-- dispensary rack right -->
+   <g class="fl" style="--i:3" id="rack"><rect x="492" y="76" width="122" height="284" fill="#1a1c50"/></g>
+   <rect class="ln" pathLength="1" x="492" y="76" width="122" height="284" style="--i:3"/>
+   <!-- pendants -->
+   <g class="fl" style="--i:4">
+    <line x1="230" y1="0" x2="230" y2="66" stroke="#7e818e"/><line x1="410" y1="0" x2="410" y2="66" stroke="#7e818e"/>
+    <path d="M214 80a16 14 0 0 1 32 0z" fill="url(#chrome)"/><path d="M394 80a16 14 0 0 1 32 0z" fill="url(#chrome)"/>
+   </g>
+   <g class="led"><polygon points="216,80 244,80 290,250 170,250" fill="url(#coneG)"/><polygon points="396,80 424,80 470,250 350,250" fill="url(#coneG)"/></g>
+   <!-- monitor -->
+   <g class="fl" style="--i:5"><rect x="392" y="196" width="66" height="40" rx="3" fill="#0d0f2e" stroke="#7e818e"/><rect x="421" y="236" width="8" height="10" fill="#7e818e"/></g>
+   <!-- counter shadow -->
+   <polygon class="fl" style="--i:5" points="76,452 548,452 612,476 120,488" fill="#06071c" opacity=".55"/>
+   <!-- counter body -->
+   <g class="fl" style="--i:6">
+    <polygon points="548,256 576,232 576,428 548,452" fill="#14164a"/>
+    <rect x="92" y="256" width="456" height="196" fill="url(#frontG)"/>
+    <rect x="100" y="438" width="440" height="14" fill="#101238"/>
+   </g>
+   <g id="grooves" class="fl" style="--i:7"></g>
+   <rect class="ln" pathLength="1" x="92" y="256" width="456" height="196" style="--i:4"/>
+   <polyline class="ln" pathLength="1" points="548,256 576,232 576,428 548,452" style="--i:5"/>
+   <!-- ledge -->
+   <g class="fl" style="--i:8">
+    <polygon points="74,242 566,242 596,216 104,216" fill="url(#topG)"/>
+    <rect x="74" y="242" width="492" height="14" fill="#c4c7d1"/>
+    <polygon points="566,242 596,216 596,230 566,256" fill="#9da0ab"/>
+   </g>
+   <polyline class="ln" pathLength="1" points="74,256 74,242 104,216 596,216 596,230 566,256 74,256" style="--i:6"/>
+   <!-- LED under ledge -->
+   <rect class="led" x="92" y="256" width="456" height="3" fill="#e3edff"/>
+   <rect class="led" x="92" y="259" width="456" height="46" fill="url(#glowG)" opacity=".7"/>
+  </svg>
+ </div>
+ <div class="wrap" style="padding-top:0;display:block">
+  <div class="figs" style="padding-inline:0">
+   <div><b><em id="ten" style="font-style:normal">10</em> tahun</b><span>Warranty</span> <small>(tertakluk terma)</small></div>
+   <div><b>RM0</b><span>Caj tersembunyi</span></div>
+   <div><b>3 tahap</b><span>Pilihan bahan ikut bajet</span></div>
+   <div><b>Semenanjung</b><span>Seluruh negeri kami datang</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="marq" aria-label="Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, butik dan retail, salon dan spa, showroom">
+ <div class="marq-t" id="marq" aria-hidden="true"></div>
+</div>
+
+<section class="band" id="servis">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Apa yang kami bina</h2><p class="lede">Setiap unit diukur ikut ruang sebenar, dilukis dalam 3D, kemudian dipotong dan dipasang di kilang sebelum dihantar ke tapak.</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Servis sebelum"><svg><use href="#arrowL"/></svg></button><button type="button" id="next" aria-label="Servis seterusnya"><svg><use href="#arrowR"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Senarai servis"></div>
+  <p class="note">Gambar di atas ialah ilustrasi. Gambar projek sebenar e.cabinet akan dimasukkan di sini.</p>
+ </div>
+</section>
+
+<section class="band paper" id="kenapa">
+ <div class="wrap">
+  <h2>Kenapa pemilik premis pilih e.cabinet</h2>
+  <p class="lede">Kabinet komersial kena tahan guna harian, dan harganya kena jelas dari awal. Itu yang kami janjikan.</p>
+  <div class="why">
+   <div><div class="big">10 tahun</div><h3>Warranty yang panjang</h3><p>Kami fabrikasi dan pasang sendiri, jadi kami berani jamin hasil kerja kami. Skop penuh ditulis dalam sebut harga anda.</p></div>
+   <div><div class="big">RM0</div><h3>Tiada caj tersembunyi</h3><p>Sebut harga dipecahkan ikut item, bahan dan ukuran. Perubahan skop dipersetujui secara bertulis sebelum kerja dibuat.</p></div>
+   <div><div class="big">3 tahap</div><h3>Pilihan ikut bajet</h3><p>Bahan dan kemasan disusun ikut tahap. Anda pilih apa yang sesuai tanpa korbankan kekuatan binaan.</p></div>
+   <div><div class="big">Kilang</div><h3>Terus dari kilang</h3><p>Tiada orang tengah antara design, fabrikasi dan pemasangan. Lebih mudah dikawal, lebih jimat.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="untuk">
+ <div class="wrap aud">
+  <div>
+   <h2>Untuk pemilik bisnes, dan untuk pasukan yang membina premis mereka</h2>
+   <p class="lede">Sama ada anda yang buka premis atau anda yang reka dan bina untuk klien, kami jadi pasukan kabinet anda.</p>
+   <div class="tabs" role="tablist" aria-label="Siapa anda">
+    <button role="tab" id="t-own" aria-selected="true" aria-controls="aud-pane">Pemilik bisnes</button>
+    <button role="tab" id="t-pro" aria-selected="false" aria-controls="aud-pane">ID &amp; kontraktor</button>
+   </div>
+  </div>
+  <div class="pane" id="aud-pane" role="tabpanel" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band paper" id="bahan">
+ <div class="wrap">
+  <h2>Pilih tahap bahan, bukan tahap kualiti binaan</h2>
+  <p class="lede">Ketiga-tiga tahap dibina dengan cara yang sama di kilang yang sama. Yang berbeza ialah bahan, kemasan dan hardware.</p>
+  <div class="tierwrap" style="margin-top:40px">
+   <div>
+    <div class="seg" role="group" aria-label="Tahap bahan" id="seg"></div>
+    <table class="spec"><tbody id="spec"></tbody></table>
+    <p class="note">Spesifikasi di atas ialah contoh. Bahan sebenar dipilih bersama anda dan ditulis dalam sebut harga.</p>
+   </div>
+   <div class="xsec"><svg id="xsec" viewBox="0 0 500 400" role="img" aria-label="Keratan rentas kaunter mengikut tahap bahan yang dipilih"></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="proses">
+ <div class="wrap proc">
+  <div class="side">
+   <h2>Dari WhatsApp ke kaunter siap dipasang</h2>
+   <p class="lede">Lima langkah, satu pasukan. Anda tahu apa yang berlaku di setiap peringkat.</p>
+   <div class="meter"><b id="stepNo">1</b><span>daripada 5 langkah</span></div>
+   <div class="bar"><i id="barI"></i></div>
+  </div>
+  <ol class="steps" id="steps">
+   <li><span class="n">1</span><h3>WhatsApp kami</h3><p>Hantar gambar ruang, pelan lantai atau idea yang anda ada. Kami balas dengan soalan yang perlu dan anggaran awal.</p></li>
+   <li><span class="n">2</span><h3>Ukur tapak</h3><p>Pasukan kami datang ukur ruang sebenar, semak paip, soket dan laluan kabel supaya kabinet muat tepat.</p></li>
+   <li><span class="n">3</span><h3>Design 3D dan sebut harga</h3><p>Anda nampak rupa kabinet dalam 3D sebelum apa-apa dipotong. Sebut harga dipecahkan ikut item dan bahan.</p><span class="when">Anda sahkan sebelum fabrikasi bermula</span></li>
+   <li><span class="n">4</span><h3>Fabrikasi di kilang</h3><p>Panel dipotong dengan mesin dan dipasang awal di kilang. Kerja di tapak jadi lebih cepat dan lebih bersih.</p></li>
+   <li><span class="n">5</span><h3>Pasang dan serah</h3><p>Kabinet dipasang, dikemas dan diperiksa bersama anda. Warranty bermula pada hari serahan.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band deep">
+ <div class="wrap eco">
+  <img src="assets/enoxin-logo.png" alt="Enoxin, renovate like corporate, price like DIY" width="238" height="54">
+  <p><b>e.cabinet ialah sebahagian daripada ekosistem Enoxin.</b> Pasukan yang sama di sebalik lebih 50 klinik yang telah siap direnovasi oleh Enoxin Development Sdn Bhd. Kalau premis anda perlukan renovasi penuh, kerja kabinet dan renovasi boleh diurus oleh satu pasukan.</p>
+  <a class="btn btn-ghost" href="#mesej">Tanya pasal renovasi penuh</a>
+ </div>
+</section>
+
+<section class="band" id="kawasan">
+ <div class="wrap area">
+  <svg class="map" id="map" viewBox="0 0 540 600" role="img" aria-label="Peta Semenanjung Malaysia dengan 13 negeri dan wilayah yang kami servis"></svg>
+  <div>
+   <h2>Kami datang ke seluruh Semenanjung</h2>
+   <p class="lede">Ukur tapak, penghantaran dan pemasangan untuk semua negeri di Semenanjung Malaysia.</p>
+   <ul class="states" id="states"></ul>
+   <p class="out">Sabah dan Sarawak belum termasuk dalam kawasan servis buat masa ini.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band paper" id="faq">
+ <div class="wrap">
+  <h2>Soalan lazim</h2>
+  <div class="faq" style="margin-top:28px" id="faqList"></div>
+ </div>
+</section>
+
+<section class="band" id="mesej">
+ <div class="wrap">
+  <h2>Ceritakan ruang anda, kami balas di WhatsApp</h2>
+  <p class="lede">Pilih apa yang berkaitan. Kami susun mesej untuk anda, tekan hantar dan WhatsApp akan buka dengan mesej siap ditulis.</p>
+  <div class="build">
+   <form id="form" novalidate>
+    <fieldset class="fld"><legend>Saya ialah</legend><div class="chips" data-k="who" data-one></div></fieldset>
+    <fieldset class="fld"><legend>Jenis premis</legend><div class="chips" data-k="place" data-one></div></fieldset>
+    <fieldset class="fld"><legend>Kabinet yang diperlukan</legend><div class="chips" data-k="items"></div></fieldset>
+    <div class="fld"><label class="l" for="negeri">Negeri</label><select id="negeri"></select></div>
+    <div class="fld"><label class="l" for="nota">Nota tambahan (pilihan)</label><textarea id="nota" placeholder="Contoh: kaunter lebih kurang 3 meter, premis buka bulan Februari"></textarea></div>
+   </form>
+   <aside class="phone" aria-label="Pratonton mesej WhatsApp">
+    <div class="top"><svg viewBox="0 0 252 160" aria-hidden="true"><use href="#eIcon" fill="url(#chrome)"/></svg><div><b>e.cabinet by Enoxin</b><span>Biasanya membalas pada waktu pejabat</span></div></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <a class="btn btn-main" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Hantar di WhatsApp</a>
+    <div class="copy-row"><button type="button" id="copy">Salin mesej</button></div>
+    <p class="num">WhatsApp: <span id="waText"></span> (nombor contoh)</p>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <a class="lock" href="#top" aria-label="e.cabinet by Enoxin, ke atas"><svg viewBox="0 0 252 160" aria-hidden="true"><use href="#eIcon" fill="url(#chrome)"/></svg><img src="assets/ecabinet-wordmark.png" alt="e.cabinet by Enoxin" width="129" height="36"></a>
+   <p style="margin-top:16px;max-width:40ch">Kabinet custom untuk klinik, hospital, kafe, pejabat dan premis komersial di seluruh Semenanjung Malaysia.</p>
+  </div>
+  <div><h4>Servis</h4><ul id="fSvc"></ul></div>
+  <div><h4>Hubungi</h4><ul><li><a data-wa href="#mesej">WhatsApp <span class="waNum"></span></a></li><li><p>Isnin hingga Sabtu, waktu pejabat</p></li><li><a href="#kawasan">Kawasan servis</a></li></ul></div>
+ </div>
+ <div class="wrap legal"><span>e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295).</span><span>Warranty tertakluk kepada terma dalam sebut harga.</span></div>
+</footer>
+
+<a class="fab" data-wa href="#mesej" aria-label="WhatsApp e.cabinet"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
+
+<script>
+{
+const WA='60123456789', WA_SHOW='+60 12-345 6789';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* intro, once per visit */
+let seen=false;try{seen=sessionStorage.getItem('ecab-intro')==='1';sessionStorage.setItem('ecab-intro','1')}catch(e){}
+const root=document.documentElement;
+const intro=!reduce&&!seen;
+root.style.setProperty('--t0',intro?'1.55s':'.15s');
+if(intro){root.classList.add('intro-on');const end=()=>root.classList.remove('intro-on');setTimeout(end,2300);$('.intro').addEventListener('click',end)}
+root.classList.add('go');
+
+/* hero scene details */
+const fl=$('#flutes');let f='<rect x="170" y="44" width="300" height="316" fill="#1e2156"/>';
+for(let x=176;x<466;x+=14)f+=`<rect x="${x}" y="48" width="8" height="312" fill="#262a66"/><rect x="${x}" y="48" width="2" height="312" fill="#30347a"/>`;
+fl.innerHTML=f;
+let r='';const tones=['#b9bcc6','#e3edff','#8c8f99','#f5f6f8','#5d6290'];
+for(let s=0;s<5;s++){const y=76+s*57;r+=`<rect x="492" y="${y+52}" width="122" height="5" fill="#2c3070"/>`;let x=500;while(x<600){const w=8+Math.round(rnd()*12),h=20+Math.round(rnd()*24);if(x+w>606)break;r+=`<rect x="${x}" y="${y+52-h}" width="${w}" height="${h}" rx="2" fill="${tones[Math.floor(rnd()*5)]}" opacity=".85"/>`;x+=w+4}}
+$('#rack').insertAdjacentHTML('beforeend',r);
+let g='';[300,346,392].forEach((y,i)=>{const a=118+i*26;g+=`<polygon points="${a},${y} 530,${y} 520,${y+10} ${a-10},${y+10}" fill="url(#chrome)" opacity="${.9-i*.15}"/>`});
+$('#grooves').innerHTML=g;
+
+/* count-up */
+if(!reduce){const el=$('#ten');let n=0;setTimeout(()=>{const t=setInterval(()=>{el.textContent=++n;if(n>=10)clearInterval(t)},70)},intro?1900:500);el.textContent='0'}
+
+/* marquee */
+const places=['Klinik','Hospital','Farmasi','Klinik pergigian','Kafe','Pejabat','Butik dan retail','Salon dan spa','Showroom'];
+const one=places.map(p=>`<span>${p}<i></i></span>`).join('');$('#marq').innerHTML=one+one;
+
+/* services */
+const P=(b)=>`<svg viewBox="0 0 400 300" aria-hidden="true">${b}</svg>`;
+const floor='<rect x="0" y="230" width="400" height="70" fill="#0f1136" opacity=".7"/>';
+const svcs=[
+ ['Kaunter reception & bayaran','Muka premis anda. Ledge transaksi, laci tunai, ruang kabel dan lampu LED tersembunyi.',P(floor+'<rect x="60" y="120" width="280" height="110" fill="#2a2e6e"/><polygon points="48,112 352,112 368,98 64,98" fill="url(#chrome)"/><rect x="48" y="112" width="304" height="8" fill="#c4c7d1"/><rect x="60" y="120" width="280" height="2" fill="#e3edff"/><rect x="60" y="122" width="280" height="30" fill="url(#glowG)"/><polygon points="90,160 320,160 314,166 84,166" fill="url(#chrome)" opacity=".8"/><polygon points="104,186 320,186 314,192 98,192" fill="url(#chrome)" opacity=".6"/>'),'Kaunter'],
+ ['Fixed custom bench','Tempat duduk menunggu yang dibina terus ke dinding, ikut ukuran ruang, dengan storan di bawah.',P(floor+'<rect x="40" y="40" width="320" height="120" fill="#1f2258"/>'+Array.from({length:11},(_,i)=>`<rect x="${48+i*28}" y="44" width="16" height="112" fill="#272b68"/>`).join('')+'<rect x="40" y="160" width="320" height="22" rx="6" fill="#c9ccd5"/><rect x="40" y="182" width="320" height="48" fill="#2a2e6e"/>'+[0,1,2,3].map(i=>`<rect x="${52+i*78}" y="190" width="66" height="32" rx="3" fill="#1b1d52"/>`).join('')),'Fixed bench'],
+ ['Feature wall','Panel dinding fluted, kayu atau laminate dengan logo anda, untuk latar kaunter dan sudut foto.',P(floor+'<rect x="70" y="30" width="260" height="200" fill="#1e2156"/>'+Array.from({length:18},(_,i)=>`<rect x="${74+i*14.4}" y="34" width="8" height="196" fill="#2b2f70"/>`).join('')+'<rect x="70" y="30" width="260" height="3" fill="#e3edff"/><use href="#eIcon" x="160" y="100" width="80" height="51" fill="url(#chrome)"/>'),'Feature wall'],
+ ['Dispensary rack','Rak ubat dan storan farmasi yang disusun ikut cara kerja anda, mudah dicapai dan mudah dibersihkan.',P(floor+'<rect x="90" y="30" width="220" height="200" fill="#1a1c50"/>'+[0,1,2,3].map(s=>{let o=`<rect x="90" y="${74+s*48}" width="220" height="5" fill="#33377a"/>`;let x=98;let k=s*3;while(x<294){const w=10+((k*7)%14),h=18+((k*5)%20);o+=`<rect x="${x}" y="${74+s*48-h}" width="${w}" height="${h}" rx="2" fill="${tones[k%5]}" opacity=".85"/>`;x+=w+5;k++}return o}).join('')),'Dispensary rack'],
+ ['Countertop','Permukaan kaunter dan pantry dalam compact laminate, solid surface atau quartz, ikut bajet dan kegunaan.',P(floor+'<polygon points="40,150 330,150 370,110 80,110" fill="url(#chrome)"/><rect x="40" y="150" width="290" height="14" fill="#a9acb7"/><polygon points="330,150 370,110 370,124 330,164" fill="#8c8f99"/><path d="M120 128c40 -8 90 6 140 -4M90 140c60 -6 120 4 200 -6" stroke="#9a9da8" stroke-width="1.5" fill="none" opacity=".6"/><rect x="40" y="164" width="290" height="66" fill="#2a2e6e"/><polygon points="330,164 370,124 370,190 330,230" fill="#1b1d52"/>'),'Countertop'],
+ ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
+];
+$('#rail').innerHTML=svcs.map((s,i)=>`<article class="svc"><div class="pic">${s[2]}</div><div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="ask" data-item="${s[3]}">Tanya pasal ${s[0].toLowerCase()}</button></div></article>`).join('');
+$('#fSvc').innerHTML=svcs.map(s=>`<li><a href="#servis">${s[0]}</a></li>`).join('');
+const step=d=>{const c=$('#rail').querySelector('.svc');$('#rail').scrollBy({left:d*(c.offsetWidth+20),behavior:reduce?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* audience tabs */
+const bar='<svg aria-hidden="true"><use href="#bar"/></svg>';
+const aud={
+ own:['Anda nak buka premis baru atau naik taraf yang sedia ada','Hantar gambar atau pelan ruang. Kami cadangkan susun atur kabinet yang sesuai dengan cara premis anda beroperasi, kemudian uruskan semuanya hingga siap dipasang.',[['Ukur tapak','Pasukan kami datang ukur, anda tak perlu sediakan lukisan.'],['Nampak dulu dalam 3D','Setuju rupa dan susun atur sebelum fabrikasi.'],['Satu pasukan','Design, kilang dan pemasangan di bawah satu bumbung.'],['Boleh bersama renovasi','Gabungkan dengan renovasi penuh oleh Enoxin.']]],
+ pro:['Anda dah ada design dan klien. Kami jadi pasukan kabinet anda.','Untuk interior designer dan kontraktor yang perlukan pembekal kabinet custom yang ikut lukisan, ikut jadual dan beri harga yang jelas untuk BQ anda.',[['Ikut lukisan anda','Kami bina ikut shop drawing atau design yang anda beri.'],['Harga ikut item','Sebut harga terperinci, mudah dimasukkan ke BQ.'],['Selaras dengan tapak','Jadual fabrikasi disusun ikut kemajuan kerja di tapak.'],['Siap untuk serahan','Dipasang, dikemas dan diperiksa sebelum anda serah ke klien.']]]
+};
+const showAud=k=>{const a=aud[k];$('#aud-pane').innerHTML=`<h3>${a[0]}</h3><p>${a[1]}</p><ul class="ticks">${a[2].map(t=>`<li>${bar}<div><b>${t[0]}</b><span>${t[1]}</span></div></li>`).join('')}</ul><p class="home">Fokus kami ialah premis komersial. Untuk rumah kediaman, kami juga terima kerja atas permintaan.</p>`;$('#aud-pane').setAttribute('aria-labelledby',k==='own'?'t-own':'t-pro')};
+$$('[role=tab]').forEach(b=>b.onclick=()=>{$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));showAud(b.id==='t-own'?'own':'pro')});
+showAud('own');
+
+/* tiers */
+const tiers={
+ Essential:{sub:'Paling jimat',rows:[['Badan kabinet','Papan melamine (MFC) 18mm'],['Kemasan luar','Melamine warna padu'],['Countertop','Compact laminate'],['Engsel dan rel','Standard'],['Lampu','Pilihan tambahan'],['Sesuai untuk','Storan belakang, pantry staf, rak fail']],top:'#9fa3ae',vein:0,skin:'flat',led:0},
+ Signature:{sub:'Paling popular',rows:[['Badan kabinet','Plywood 18mm'],['Kemasan luar','Laminate HPL corak kayu, batu atau warna padu'],['Countertop','Solid surface'],['Engsel dan rel','Soft-close'],['Lampu','LED strip tersembunyi'],['Sesuai untuk','Kaunter depan, bench menunggu, dispensary rack']],top:'#eef0f4',vein:0,skin:'wood',led:1},
+ Premium:{sub:'Paling mewah',rows:[['Badan kabinet','Plywood 18mm'],['Kemasan luar','Veneer kayu, cat lacquer atau panel fluted'],['Countertop','Quartz'],['Engsel dan rel','Soft-close dan push-to-open premium'],['Lampu','LED dalam profil aluminium'],['Sesuai untuk','Lobi utama, feature wall, premis yang mahu nampak mewah']],top:'#f7f8fa',vein:1,skin:'flute',led:1}
+};
+$('#seg').innerHTML=Object.keys(tiers).map(k=>`<button type="button" data-t="${k}" aria-pressed="false">${k}<small>${tiers[k].sub}</small></button>`).join('');
+const drawX=k=>{const t=tiers[k];let s=`<rect width="500" height="400" fill="#131439"/>`;
+ s+=`<polygon points="70,120 400,120 440,84 110,84" fill="${t.top}"/><rect x="70" y="120" width="330" height="22" fill="${t.top}" opacity=".85"/><polygon points="400,120 440,84 440,106 400,142" fill="${t.top}" opacity=".6"/>`;
+ if(t.vein)s+=`<path d="M140 104c50-10 90 8 150-6s70 4 110-4M120 116c70-6 120 2 230-8" stroke="#9a9da8" stroke-width="1.4" fill="none" opacity=".7"/>`;
+ s+=`<rect x="82" y="142" width="306" height="196" fill="#2a2e6e"/><polygon points="388,142 428,106 428,302 388,338" fill="#1b1d52"/>`;
+ if(t.skin==='wood')for(let i=0;i<9;i++)s+=`<path d="M82 ${156+i*21}q80 ${i%2?6:-6} 153 0t153 0" stroke="#3a3f86" stroke-width="2" fill="none"/>`;
+ if(t.skin==='flute')for(let x=88;x<384;x+=14)s+=`<rect x="${x}" y="146" width="8" height="188" fill="#353a80"/>`;
+ s+=`<rect x="82" y="142" width="306" height="196" fill="none" stroke="#7e818e"/>`;
+ if(t.led)s+=`<rect x="82" y="142" width="306" height="3" fill="#e3edff"/><rect x="82" y="145" width="306" height="44" fill="url(#glowG)"/>`;
+ s+=`<rect x="82" y="338" width="306" height="10" fill="#0e1030"/>`;
+ const lab=[['Countertop',446,74,420,96],['Kemasan luar',470,230,388,230],['Badan kabinet',470,320,388,320]];
+ lab.forEach(l=>{s+=`<line x1="${l[3]}" y1="${l[4]}" x2="${l[1]-6}" y2="${l[2]-5}" stroke="#7e818e"/><text x="${l[1]}" y="${l[2]}" text-anchor="end" dy="-10">${l[0]}</text>`});
+ if(t.led)s+=`<text x="90" y="200" fill="#e3edff">LED</text>`;
+ $('#xsec').innerHTML=s};
+const setTier=k=>{$$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$('#spec').innerHTML=tiers[k].rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');drawX(k)};
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b)setTier(b.dataset.t)};
+setTier('Signature');
+
+/* process progress */
+const lis=$$('#steps li');let ticking=false;
+const prog=()=>{ticking=false;const mid=innerHeight*.5;let on=0;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<mid)on=i});lis.forEach((li,i)=>{li.classList.toggle('on',i<=on);li.style.opacity=i<=on+1?1:.45});$('#stepNo').textContent=on+1;$('#barI').style.width=((on+1)/lis.length*100)+'%'};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(prog)}},{passive:true});prog();
+
+/* map */
+const outline=[[100.13,6.45],[100.19,6.69],[100.38,6.55],[100.75,6.48],[101.05,6.25],[101.3,5.82],[101.6,5.82],[101.85,5.75],[102.1,6.22],[102.35,6.2],[102.6,5.95],[102.95,5.6],[103.25,5.25],[103.45,4.85],[103.5,4.3],[103.45,3.95],[103.48,3.6],[103.45,3.15],[103.5,2.75],[103.85,2.5],[104.05,2.1],[104.27,1.65],[104.25,1.4],[103.95,1.4],[103.75,1.43],[103.5,1.3],[103.38,1.32],[103.25,1.55],[102.95,1.8],[102.6,1.98],[102.25,2.15],[101.95,2.45],[101.75,2.6],[101.45,2.85],[101.3,3.05],[101.25,3.35],[100.95,3.8],[100.7,4.15],[100.6,4.45],[100.6,4.75],[100.4,5.05],[100.37,5.4],[100.38,5.65],[100.33,5.95],[100.3,6.2]];
+const px=([lo,la])=>[((lo-99.6)*100).toFixed(1),((6.85-la)*100+10).toFixed(1)];
+const cities=[['Perlis',100.2,6.44],['Kedah',100.37,6.12],['Pulau Pinang',100.3,5.4],['Perak',101.08,4.6],['Kelantan',102.24,6.08],['Terengganu',103.1,5.3],['Pahang',103.3,3.82],['Selangor',101.5,3.08],['Kuala Lumpur',101.69,3.15],['Putrajaya',101.69,2.93],['Negeri Sembilan',101.94,2.73],['Melaka',102.25,2.22],['Johor',103.72,1.52]];
+let m=`<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#7e818e"/></pattern></defs>`;
+const pts=outline.map(px).map(p=>p.join(',')).join(' ');
+m+=`<polygon points="${pts}" fill="#1c1f50"/><polygon points="${pts}" fill="url(#dots)" opacity=".7"/><polygon points="${pts}" fill="none" stroke="url(#chrome)" stroke-width="2" stroke-linejoin="round"/>`;
+const pg=px([100.28,5.38]);m+=`<ellipse cx="${pg[0]}" cy="${pg[1]}" rx="7" ry="10" fill="#1c1f50" stroke="#b9bcc6" stroke-width="1.5"/>`;
+const lk=px([99.8,6.35]);m+=`<ellipse cx="${lk[0]}" cy="${lk[1]}" rx="9" ry="8" fill="#1c1f50" stroke="#b9bcc6" stroke-width="1.5"/>`;
+cities.forEach((c,i)=>{const p=px([c[1],c[2]]);m+=`<g data-s="${i}" style="--i:${i}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5"/></g>`});
+m+=`<text x="24" y="560" fill="#b9bcc6" style="font:600 16px Figtree,sans-serif">Semenanjung Malaysia</text>`;
+$('#map').innerHTML=m;
+$('#states').innerHTML=cities.map((c,i)=>`<li tabindex="0" data-s="${i}">${c[0]}</li>`).join('');
+const hot=(i,on)=>{const g=$(`#map g[data-s="${i}"]`);if(g)g.classList.toggle('hot',on)};
+$$('#states li').forEach(li=>{['mouseenter','focus'].forEach(e=>li.addEventListener(e,()=>hot(li.dataset.s,1)));['mouseleave','blur'].forEach(e=>li.addEventListener(e,()=>hot(li.dataset.s,0)))});
+
+/* faq */
+const faq=[
+ ['Warranty 10 tahun meliputi apa?','Warranty diberi untuk kerja kabinet yang kami fabrikasi dan pasang. Skop penuh, termasuk apa yang dilindungi dan tempohnya, ditulis dalam sebut harga dan dokumen serahan anda. Tanya kami di WhatsApp untuk butiran.'],
+ ['Berapa lama dari sebut harga sampai siap pasang?','Bergantung pada saiz projek dan bahan yang dipilih. Anggaran tempoh fabrikasi dan pemasangan dinyatakan dalam sebut harga, sebelum anda sahkan.'],
+ ['Kawasan mana yang anda servis?','Seluruh Semenanjung Malaysia, termasuk Kuala Lumpur dan Putrajaya. Sabah dan Sarawak belum termasuk buat masa ini.'],
+ ['Saya interior designer. Boleh ikut design saya sendiri?','Boleh. Hantar lukisan atau shop drawing anda, kami bina ikut spesifikasi dan beri sebut harga terperinci ikut item untuk BQ anda.'],
+ ['Ada caj tersembunyi?','Tiada. Semua item, bahan dan ukuran ditulis dalam sebut harga. Kalau skop berubah, kami beri harga baharu dan dapatkan persetujuan anda secara bertulis dahulu.'],
+ ['Buat kabinet untuk rumah juga?','Fokus kami ialah premis komersial, tetapi kami juga terima kerja rumah kediaman atas permintaan.'],
+ ['Bagaimana cara bayaran?','Bayaran dibuat mengikut peringkat kerja. Jadual bayaran penuh dinyatakan dalam sebut harga anda.']
+];
+$('#faqList').innerHTML=faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}<i aria-hidden="true"></i></summary><p>${q[1]}</p></details>`).join('');
+
+/* message builder */
+const opts={who:['Pemilik bisnes','Interior designer','Kontraktor'],place:['Klinik','Hospital','Farmasi','Kafe','Pejabat','Retail','Rumah','Lain-lain'],items:svcs.map(s=>s[3])};
+const st={who:'Pemilik bisnes',place:'Klinik',items:new Set(['Kaunter','Dispensary rack'])};
+$$('.chips').forEach(c=>{const k=c.dataset.k;c.innerHTML=opts[k].map(o=>`<button type="button" data-v="${o}">${o}</button>`).join('');c.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(c.hasAttribute('data-one'))st[k]=v;else st.items.has(v)?st.items.delete(v):st.items.add(v);paint()}});
+const negeri=cities.map(c=>c[0]);$('#negeri').innerHTML=negeri.map(n=>`<option${n==='Selangor'?' selected':''}>${n}</option>`).join('');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
+const msg=()=>{const it=[...st.items];const n=$('#nota').value.trim();const place=st.place==='Lain-lain'?'premis':st.place.toLowerCase();
+ let t=`Salam e.cabinet. Saya ${st.who.toLowerCase()} dan perlukan sebut harga kabinet custom untuk ${place} di ${$('#negeri').value}.`;
+ t+=it.length?`\n\nKabinet yang diperlukan: ${list(it.map(x=>x.toLowerCase()))}.`:'\n\nSaya belum pasti kabinet apa yang sesuai, boleh bantu cadangkan?';
+ if(n)t+=`\n\nNota: ${n}`;return t};
+const paint=()=>{$$('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',k==='items'?st.items.has(b.dataset.v):st[k]===b.dataset.v))});const t=msg();$('#bubble').textContent=t;$('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`};
+$('#negeri').onchange=paint;$('#nota').oninput=paint;$('#form').onsubmit=e=>e.preventDefault();
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(msg());b.textContent='Mesej disalin'}catch(e){b.textContent='Tak dapat salin, sila pilih teks mesej'}setTimeout(()=>b.textContent='Salin mesej',2200)};
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;st.items=new Set([b.dataset.item]);paint();$('#mesej').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('#waText').textContent=WA_SHOW;$$('.waNum').forEach(s=>s.textContent=WA_SHOW);
+paint();
+}
+</script>
+</body>
+</html>
