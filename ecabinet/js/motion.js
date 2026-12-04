@@ -5,6 +5,7 @@
    wanted. Large screens fetch it once the page is idle; phones, touch screens
    and Save-Data connections keep the SVG and offer a "Lihat dalam 3D" button. */
 {
+const T_=(k,d)=>window.ecabT?window.ecabT(k):d;
 const G = window.gsap, ST = window.ScrollTrigger;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
@@ -218,7 +219,7 @@ const makeKit = T => {
       let open = false;
       const btn = $('#xback');
       const turn = o => {
-        open = o; btn.setAttribute('aria-pressed', o); btn.textContent = o ? 'Tutup laci dan pusing ke depan' : 'Lihat belakang dan buka laci';
+        open = o; btn.setAttribute('aria-pressed', o); btn.dataset.i = o ? 'xclose' : 'xopen'; btn.textContent = T_(btn.dataset.i, o ? 'Tutup laci dan pusing ke depan' : 'Lihat belakang dan buka laci');
         const base = o ? Math.PI + .15 : .15; m.st.target = base + Math.PI * 2 * Math.round((m.st.rot - base) / (Math.PI * 2));
         c.drawers.forEach((d, i) => { const z = o ? -.26 - .34 : -.26; if (animate) G.to(d.position, { z, duration: .7, delay: o ? .55 + (i % 3) * .1 : (i % 3) * .05, ease: 'power3.inOut' }); else d.position.z = z });
       };
@@ -253,10 +254,10 @@ if (hasGL) {
     stages.forEach(([sel, which]) => {
       const el = $(sel); if (!el) return;
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'go3d'; b.textContent = 'Lihat dalam 3D';
+      b.type = 'button'; b.className = 'go3d'; b.dataset.i = 'go3d'; b.textContent = T_('go3d', 'Lihat dalam 3D');
       b.addEventListener('click', () => {
-        b.disabled = true; b.textContent = 'Memuatkan 3D…';
-        run3D(which).then(() => b.remove()).catch(() => { b.textContent = '3D tidak dapat dimuat' });
+        b.disabled = true; b.dataset.i = 'go3dLoading'; b.textContent = T_('go3dLoading', 'Memuatkan 3D…');
+        run3D(which).then(() => b.remove()).catch(() => { b.dataset.i = 'go3dFail'; b.textContent = T_('go3dFail', '3D tidak dapat dimuat') });
       });
       el.appendChild(b);
     });
