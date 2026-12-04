@@ -1,8 +1,11 @@
 /* e.cabinet: 3D counter (Three.js r147) + scroll motion (GSAP 3 + ScrollTrigger).
    Everything here is an enhancement: if WebGL or a library is missing the SVG
-   illustrations and CSS animations already on the page stay in place. */
+   illustrations and CSS animations already on the page stay in place.
+   Three.js (~600KB) is not in the page: it is fetched only when a 3D stage is
+   wanted. Large screens fetch it once the page is idle; phones, touch screens
+   and Save-Data connections keep the SVG and offer a "Lihat dalam 3D" button. */
 {
-const T = window.THREE, G = window.gsap, ST = window.ScrollTrigger;
+const G = window.gsap, ST = window.ScrollTrigger;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 const t0 = parseFloat(getComputedStyle(root).getPropertyValue('--t0')) || .2;
@@ -13,7 +16,7 @@ const animate = !!G && !reduce;
 if (G && ST) G.registerPlugin(ST);
 
 /* ---------- 3D ---------- */
-if (T && hasGL) {
+const makeKit = T => {
   if (T.ColorManagement) T.ColorManagement.legacyMode = false;
   const ctex = (w, h, fn, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t };
   const woodTex = (b, d, l) => ctex(1024, 256, (g, w, h) => {
@@ -177,9 +180,10 @@ if (T && hasGL) {
   };
 
   /* hero */
+  const startHero = () => {
   const heroEl = $('#heroStage');
   try {
-    if (heroEl) {
+    if (heroEl && !heroEl.classList.contains('has3d')) {
       const h = stage(heroEl, 'hero'), c = h.c, x = h.extra;
       if (animate) {
         const tl = G.timeline({ delay: t0 });
@@ -200,11 +204,13 @@ if (T && hasGL) {
       }
     }
   } catch (e) { heroEl && heroEl.classList.remove('has3d'); heroEl && heroEl.querySelector('.gl')?.remove(); console.warn('3D hero off', e) }
+  };
 
   /* materials */
+  const startMat = () => {
   const matEl = $('#xsec3d');
   try {
-    if (matEl) {
+    if (matEl && !matEl.classList.contains('has3d')) {
       const m = stage(matEl, 'mat'), c = m.c, cache = {};
       const get = k => cache[k] || (cache[k] = mats(k));
       const cur = () => ($('#seg [aria-pressed="true"]') || {}).dataset?.t || 'Signature';
@@ -220,6 +226,41 @@ if (T && hasGL) {
       window.ecab3d = { tier: k => { const tm = get(k); const v = tm.led; c.apply(tm); if (animate) { c.setLed(0); G.to(c.ledState, { v, duration: .6, delay: .15, onUpdate: () => c.setLed(c.ledState.v) }); G.fromTo(c.g.scale, { x: .96, y: .96, z: .96 }, { x: 1, y: 1, z: 1, duration: .7, ease: 'back.out(2)' }) } } };
     }
   } catch (e) { matEl && matEl.classList.remove('has3d'); matEl && matEl.querySelector('.gl')?.remove(); console.warn('3D materials off', e) }
+  };
+
+  return { hero: startHero, mat: startMat };
+};
+
+/* fetch Three.js on demand, once */
+let lib = null, kit = null;
+const loadLib = () => lib || (lib = new Promise((ok, no) => {
+  const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = () => no(new Error('cannot load ' + src)); document.head.appendChild(s) };
+  add('vendor/three.min.js', () => add('vendor/RoomEnvironment.js', () => ok(window.THREE)));
+}));
+const run3D = which => loadLib().then(T => { kit = kit || makeKit(T); kit[which]() });
+
+if (hasGL) {
+  const light = matchMedia('(max-width: 860px), (pointer: coarse)').matches || !!(navigator.connection && navigator.connection.saveData);
+  const stages = [['#heroStage', 'hero'], ['#xsec3d', 'mat']];
+  if (!light) {
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+    idle(() => {
+      run3D('hero').catch(e => console.warn('3D off', e));
+      const me = $('#xsec3d');
+      if (me) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); run3D('mat').catch(e => console.warn('3D off', e)) } }, { rootMargin: '600px 0px' }); io.observe(me) }
+    }, { timeout: 1500 });
+  } else {
+    stages.forEach(([sel, which]) => {
+      const el = $(sel); if (!el) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'go3d'; b.textContent = 'Lihat dalam 3D';
+      b.addEventListener('click', () => {
+        b.disabled = true; b.textContent = 'Memuatkan 3D…';
+        run3D(which).then(() => b.remove()).catch(() => { b.textContent = '3D tidak dapat dimuat' });
+      });
+      el.appendChild(b);
+    });
+  }
 }
 
 /* ---------- scroll motion ---------- */
