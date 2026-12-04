@@ -64,15 +64,30 @@ p{margin:0}
 .tag{margin-top:18px;font-weight:600;color:var(--s2);font-size:18px}
 .hero .lede{font-size:18px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.scene{width:100%;height:auto;overflow:visible}
+.stage{position:relative;width:100%;aspect-ratio:64/50}
+.stage>svg,.xsec>svg{position:absolute;inset:0;width:100%;height:100%}
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.grab .gl{cursor:grabbing}
+#heroStage .gl{-webkit-mask-image:radial-gradient(ellipse 60% 58% at 55% 48%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 55% 48%,#000 58%,transparent 100%)}
+.has3d>svg{visibility:hidden}
+.hint{position:absolute;right:12px;top:12px;font-size:13px;color:var(--s2);background:rgba(11,12,39,.65);padding:6px 12px;border-radius:999px;display:none;pointer-events:none}
+.has3d .hint{display:block}
+.xbtn,.hint{z-index:2}
+.xbtn{position:absolute;left:14px;bottom:12px;display:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--s1);color:var(--navy);font:600 14px Figtree,sans-serif;cursor:pointer}
+.has3d .xbtn{display:block}
+.track{display:flex;gap:20px}
+.pinmode .rail{overflow:hidden}
+.pinmode .arrows{display:none}
+.pinmode .svc{flex-basis:360px}
+.pinmode.band{padding-block:40px}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px}
 .figs div{padding:24px max(2vw,14px) 30px;border-left:1px solid var(--line)}
 .figs div:first-child{border-left:0;padding-left:0}
 .figs b{display:block;font-size:clamp(24px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .figs span{color:var(--muted);font-size:15px}
 .figs small{font-size:13px;color:var(--s3)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{margin:0 auto;max-width:620px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:820px){.hero .copy{order:0}.hero .scene{order:1}.hero .ctas{margin-top:22px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{margin:0 auto;max-width:620px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){.hero .copy{order:0}.hero .stage{order:1}.hero .ctas{margin-top:22px}}
 
 /* hero scene animation (final state is the default; animation only adds the build-up) */
 .ln{fill:none;stroke:var(--s2);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
@@ -118,7 +133,7 @@ p{margin:0}
 
 /* services rail */
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--panel2) transparent}
-.svc{flex:0 0 min(400px,84%);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.svc{flex:0 0 min(400px,78vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .svc .pic{aspect-ratio:4/3;background:linear-gradient(160deg,#25286a,#15174a)}
 .svc .pic svg{width:100%;height:100%}
 .svc .tx{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -168,7 +183,7 @@ p{margin:0}
 .spec{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
 .spec th{text-align:left;font-weight:600;color:#5b5f7c;width:38%;padding:13px 12px 13px 0;vertical-align:top;border-bottom:1px solid #d3d7e2}
 .spec td{padding:13px 0;border-bottom:1px solid #d3d7e2;font-weight:600}
-.xsec{background:var(--navy);border-radius:22px;aspect-ratio:5/4;overflow:hidden}
+.xsec{position:relative;background:radial-gradient(90% 80% at 50% 40%,#1f2259,var(--navy));border-radius:22px;aspect-ratio:5/4;overflow:hidden}
 .xsec svg{width:100%;height:100%}
 .xsec text{font:600 14px Figtree,sans-serif;fill:var(--s1)}
 @media(max-width:860px){.tierwrap{grid-template-columns:minmax(0,1fr)}.xsec{order:-1}}
@@ -314,6 +329,7 @@ footer a:hover{color:#fff}
     <a class="btn btn-ghost" href="#servis">Lihat apa kami bina</a>
    </div>
   </div>
+  <div class="stage" id="heroStage">
   <svg class="scene" viewBox="0 0 640 500" role="img" aria-label="Ilustrasi kaunter reception klinik dengan feature wall, rak dispensary dan lampu LED">
    <defs>
     <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232662"/><stop offset="1" stop-color="#181a4c"/></linearGradient>
@@ -368,6 +384,8 @@ footer a:hover{color:#fff}
    <rect class="led" x="92" y="256" width="456" height="3" fill="#e3edff"/>
    <rect class="led" x="92" y="259" width="456" height="46" fill="url(#glowG)" opacity=".7"/>
   </svg>
+  <span class="hint">Seret untuk pusing</span>
+  </div>
  </div>
  <div class="wrap" style="padding-top:0;display:block">
   <div class="figs" style="padding-inline:0">
@@ -399,7 +417,7 @@ footer a:hover{color:#fff}
   <h2>Kenapa pemilik premis pilih e.cabinet</h2>
   <p class="lede">Kabinet komersial kena tahan guna harian, dan harganya kena jelas dari awal. Itu yang kami janjikan.</p>
   <div class="why">
-   <div><div class="big">10 tahun</div><h3>Warranty yang panjang</h3><p>Kami fabrikasi dan pasang sendiri, jadi kami berani jamin hasil kerja kami. Skop penuh ditulis dalam sebut harga anda.</p></div>
+   <div><div class="big"><span class="cnt">10</span> tahun</div><h3>Warranty yang panjang</h3><p>Kami fabrikasi dan pasang sendiri, jadi kami berani jamin hasil kerja kami. Skop penuh ditulis dalam sebut harga anda.</p></div>
    <div><div class="big">RM0</div><h3>Tiada caj tersembunyi</h3><p>Sebut harga dipecahkan ikut item, bahan dan ukuran. Perubahan skop dipersetujui secara bertulis sebelum kerja dibuat.</p></div>
    <div><div class="big">3 tahap</div><h3>Pilihan ikut bajet</h3><p>Bahan dan kemasan disusun ikut tahap. Anda pilih apa yang sesuai tanpa korbankan kekuatan binaan.</p></div>
    <div><div class="big">Kilang</div><h3>Terus dari kilang</h3><p>Tiada orang tengah antara design, fabrikasi dan pemasangan. Lebih mudah dikawal, lebih jimat.</p></div>
@@ -431,7 +449,7 @@ footer a:hover{color:#fff}
     <table class="spec"><tbody id="spec"></tbody></table>
     <p class="note">Spesifikasi di atas ialah contoh. Bahan sebenar dipilih bersama anda dan ditulis dalam sebut harga.</p>
    </div>
-   <div class="xsec"><svg id="xsec" viewBox="0 0 500 400" role="img" aria-label="Keratan rentas kaunter mengikut tahap bahan yang dipilih"></svg></div>
+   <div class="xsec" id="xsec3d"><svg id="xsec" viewBox="0 0 500 400" role="img" aria-label="Keratan rentas kaunter mengikut tahap bahan yang dipilih"></svg><button type="button" class="xbtn" id="xback" aria-pressed="false">Lihat belakang dan buka laci</button><span class="hint">Seret untuk pusing</span></div>
   </div>
  </div>
 </section>
@@ -564,7 +582,7 @@ const svcs=[
  ['Event booth & pameran','Booth custom untuk expo, pameran dan event: backdrop berlogo, kaunter info dan rak display, dibina ikut saiz lot anda.',P('<rect x="0" y="236" width="400" height="64" fill="#0f1136" opacity=".7"/><polygon points="40,236 360,236 384,252 16,252" fill="#c9ccd5"/><rect x="16" y="252" width="368" height="8" fill="#8c8f99"/><rect x="70" y="56" width="260" height="180" fill="#1e2156"/>'+Array.from({length:6},(_,i)=>`<rect x="${78+i*42}" y="64" width="34" height="164" fill="#24276a"/>`).join('')+'<rect x="60" y="34" width="280" height="24" fill="url(#chrome)"/><use href="#eIcon" x="166" y="100" width="68" height="43" fill="url(#chrome)"/><polygon points="40,46 70,56 70,236 40,236" fill="#181a4c"/>'+[0,1,2].map(i=>`<rect x="44" y="${96+i*44}" width="22" height="4" fill="#b9bcc6"/><rect x="48" y="${80+i*44}" width="7" height="16" rx="2" fill="#e3edff" opacity=".8"/><rect x="57" y="${84+i*44}" width="6" height="12" rx="2" fill="#7e818e"/>`).join('')+'<line x1="110" y1="34" x2="124" y2="18" stroke="#7e818e" stroke-width="2"/><line x1="290" y1="34" x2="276" y2="18" stroke="#7e818e" stroke-width="2"/><polygon points="118,22 130,22 160,120 92,120" fill="url(#coneG)"/><polygon points="270,22 282,22 308,120 240,120" fill="url(#coneG)"/><rect x="214" y="168" width="130" height="68" fill="#2a2e6e"/><polygon points="206,160 352,160 360,152 214,152" fill="url(#chrome)"/><rect x="206" y="160" width="146" height="8" fill="#c4c7d1"/><polygon points="226,190 334,190 330,196 222,196" fill="url(#chrome)" opacity=".8"/>'),'Event booth'],
  ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
 ];
-$('#rail').innerHTML=svcs.map((s,i)=>`<article class="svc"><div class="pic">${s[2]}</div><div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="ask" data-item="${s[3]}">Tanya pasal ${s[0].toLowerCase()}</button></div></article>`).join('');
+$('#rail').innerHTML='<div class="track">'+svcs.map((s,i)=>`<article class="svc"><div class="pic">${s[2]}</div><div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="ask" data-item="${s[3]}">Tanya pasal ${s[0].toLowerCase()}</button></div></article>`).join('')+'</div>';
 $('#fSvc').innerHTML=svcs.map(s=>`<li><a href="#servis">${s[0]}</a></li>`).join('');
 const step=d=>{const c=$('#rail').querySelector('.svc');$('#rail').scrollBy({left:d*(c.offsetWidth+20),behavior:reduce?'auto':'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
@@ -600,7 +618,7 @@ const drawX=k=>{const t=tiers[k];let s=`<rect width="500" height="400" fill="#13
  lab.forEach(l=>{s+=`<line x1="${l[3]}" y1="${l[4]}" x2="${l[1]-6}" y2="${l[2]-5}" stroke="#7e818e"/><text x="${l[1]}" y="${l[2]}" text-anchor="end" dy="-10">${l[0]}</text>`});
  if(t.led)s+=`<text x="90" y="200" fill="#e3edff">LED</text>`;
  $('#xsec').innerHTML=s};
-const setTier=k=>{$$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$('#spec').innerHTML=tiers[k].rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');drawX(k)};
+const setTier=k=>{$$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$('#spec').innerHTML=tiers[k].rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');drawX(k);window.ecab3d&&window.ecab3d.tier(k)};
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(b)setTier(b.dataset.t)};
 setTier('Signature');
 
@@ -615,7 +633,7 @@ const px=([lo,la])=>[((lo-99.6)*100).toFixed(1),((6.85-la)*100+10).toFixed(1)];
 const cities=[['Perlis',100.2,6.44],['Kedah',100.37,6.12],['Pulau Pinang',100.3,5.4],['Perak',101.08,4.6],['Kelantan',102.24,6.08],['Terengganu',103.1,5.3],['Pahang',103.3,3.82],['Selangor',101.5,3.08],['Kuala Lumpur',101.69,3.15],['Putrajaya',101.69,2.93],['Negeri Sembilan',101.94,2.73],['Melaka',102.25,2.22],['Johor',103.72,1.52]];
 let m=`<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#7e818e"/></pattern></defs>`;
 const pts=outline.map(px).map(p=>p.join(',')).join(' ');
-m+=`<polygon points="${pts}" fill="#1c1f50"/><polygon points="${pts}" fill="url(#dots)" opacity=".7"/><polygon points="${pts}" fill="none" stroke="url(#chrome)" stroke-width="2" stroke-linejoin="round"/>`;
+m+=`<polygon points="${pts}" fill="#1c1f50"/><polygon points="${pts}" fill="url(#dots)" opacity=".7"/><polygon class="edge" pathLength="1" points="${pts}" fill="none" stroke="url(#chrome)" stroke-width="2" stroke-linejoin="round"/>`;
 const pg=px([100.28,5.38]);m+=`<ellipse cx="${pg[0]}" cy="${pg[1]}" rx="7" ry="10" fill="#1c1f50" stroke="#b9bcc6" stroke-width="1.5"/>`;
 const lk=px([99.8,6.35]);m+=`<ellipse cx="${lk[0]}" cy="${lk[1]}" rx="9" ry="8" fill="#1c1f50" stroke="#b9bcc6" stroke-width="1.5"/>`;
 cities.forEach((c,i)=>{const p=px([c[1],c[2]]);m+=`<g data-s="${i}" style="--i:${i}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5"/></g>`});
@@ -656,5 +674,10 @@ $('#waText').textContent=WA_SHOW;$$('.waNum').forEach(s=>s.textContent=WA_SHOW);
 paint();
 }
 </script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/RoomEnvironment.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>
