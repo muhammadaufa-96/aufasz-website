@@ -89,7 +89,10 @@ p{margin:0}
  .links a{padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}
  .links a:last-child{border-bottom:0}
 }
-@media(max-width:400px){.lock img{height:30px}.nav .btn span{display:none}.nav .btn{padding:0 13px}.nav .wrap{gap:12px}}
+@media(max-width:579px){.nav .btn span{display:none}.nav .btn{padding:0 13px}.nav .wrap{gap:12px}}
+@media(max-width:400px){.lock img{height:30px}}
+@media(max-width:359px){.lock img{height:24px}.nav .wrap{gap:8px}.menu{padding:0 12px;gap:8px}.nav .btn{padding:0 12px}}
+.menu,.nav .btn,.bars{flex-shrink:0}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 20%,#1f2259 0%,var(--navy) 55%,var(--deep) 100%)}
