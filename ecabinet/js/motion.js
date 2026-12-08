@@ -109,6 +109,68 @@ const makeKit = T => {
     return { g, apply, setLed, ledState, drawers, grooves, parts: { plinth, desk, wall, ledge } };
   };
 
+  /* hero: a reception counter as we build them on site. White solid-surface cap,
+     oak front, warm LED hidden under the cap, rounded end, staff desk behind. */
+  const LED_W = new T.Color(0xffe9cc);
+  const heroCounter = () => {
+    const g = new T.Group(), R = .3, X0 = -1.2, X1 = .9;
+    const plan = off => { const s = new T.Shape(), r = R + off; s.moveTo(X0 - off, -r); s.lineTo(X1, -r); s.absarc(X1, 0, r, -Math.PI / 2, Math.PI / 2, false); s.lineTo(X0 - off, r); s.closePath(); return s };
+    const slab = (off, y0, h, m, b = 0) => { const geo = new T.ExtrudeGeometry(plan(off - b), { depth: h - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 56 }); geo.rotateX(-Math.PI / 2); const me = new T.Mesh(geo, m); me.position.y = y0 + b; me.castShadow = me.receiveShadow = true; return me };
+    const box = (w, h, d, m) => { const me = new T.Mesh(new T.BoxGeometry(w, h, d), m); me.castShadow = me.receiveShadow = true; return me };
+    const oakT = woodTex('#c79c6a', '#8a5f38', '#e6c69d'); oakT.wrapS = oakT.wrapT = T.RepeatWrapping; oakT.repeat.set(.42, 1.3);
+    const qT = quartzTex(); qT.wrapS = qT.wrapT = T.RepeatWrapping; qT.repeat.set(.42, .9);
+    const white = P({ color: 0xf2f0eb, roughness: .3, clearcoat: .45, clearcoatRoughness: .22 });
+    const oak = P({ map: oakT, roughness: .55 });
+    const quartz = P({ map: qT, roughness: .14, clearcoat: 1, clearcoatRoughness: .05 });
+    const dark = P({ color: 0x17171c, roughness: .85 });
+    const metal = P({ color: 0xc9c7c2, metalness: 1, roughness: .3 });
+    const plinth = slab(-.075, 0, .08, dark); g.add(plinth);
+    const body = new T.Group(); body.add(slab(-.03, .08, .72, oak)); g.add(body);
+    const cap = new T.Group(); cap.add(slab(.008, .80, .23, white, .012)); g.add(cap);
+    const top = slab(.022, 1.03, .026, quartz, .006); g.add(top);
+    /* LED strip under the cap and its glow washing down the oak */
+    const ledM = new T.MeshBasicMaterial({ color: LED_W.clone(), toneMapped: false });
+    const ring = plan(-.004); ring.holes.push(plan(-.022));
+    const lg = new T.ExtrudeGeometry(ring, { depth: .008, bevelEnabled: false, curveSegments: 56 }); lg.rotateX(-Math.PI / 2);
+    const led = new T.Mesh(lg, ledM); led.position.y = .79; g.add(led);
+    const r = R - .03 + .004, pts = [];
+    for (let i = 0; i < 10; i++) pts.push([X0 + .03 - .004, -r + 2 * r * i / 10]);
+    for (let i = 0; i <= 24; i++) pts.push([X0 + .03 + (X1 - X0 - .03) * i / 24, r]);
+    for (let i = 1; i <= 40; i++) { const a = Math.PI / 2 - Math.PI * i / 40; pts.push([X1 + r * Math.cos(a), r * Math.sin(a)]) }
+    const pos = [], uv = [], idx = [], n = pts.length;
+    pts.forEach(([x, z], i) => { pos.push(x, .79, z, x, .79 - .46, z); uv.push(i / (n - 1), 1, i / (n - 1), 0); if (i < n - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) } });
+    const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); rg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); rg.setIndex(idx);
+    const glowM = glowMat(); glowM.color.set(0xffd9a8); glowM.side = T.DoubleSide; const glow = new T.Mesh(rg, glowM); g.add(glow);
+    const washes = [[-.55, .3], [.45, .3], [1.12, .05]].map(([x, z]) => { const w = new T.SpotLight(0xffdcae, 1.5, 1.4, 1.1, .9, 1.6); w.position.set(x, .78, z + .14); w.target.position.set(x, .05, z + .1); g.add(w, w.target); return w });
+    /* staff side, built into the counter: a full-length low desk fixed to the back
+       of the high front, end panels down to the floor, drawers on the right */
+    const back = new T.Group(); g.add(back);
+    const skin = box(X1 - X0 - .03, .72, .008, P({ color: 0xcfccc6, roughness: .7 })); skin.position.set((X0 + .03 + X1) / 2, .44, -(R - .03) - .004); back.add(skin);
+    const D = .5, zc = -R - D / 2, dw = X1 - X0;
+    const desk = box(dw, .03, D, white); desk.position.set((X0 + X1) / 2, .735, zc); back.add(desk);
+    [X0 + .0125, X1 - .0125].forEach(x => { const e = box(.025, .72, D, white); e.position.set(x, .36, zc); back.add(e) });
+    const pw = .46, px = X1 - .025 - pw / 2;
+    const ped = box(pw, .64, D - .04, white); ped.position.set(px, .4, zc + .01); back.add(ped);
+    const kick = box(pw, .08, D - .08, dark); kick.position.set(px, .04, zc + .03); back.add(kick);
+    const under = box(dw - pw - .05, .012, D - .02, P({ color: 0xb9b6b0, roughness: .8 })); under.position.set(X0 + .025 + (dw - pw - .05) / 2, .714, zc); back.add(under);
+    const drawers = [];
+    for (let k = 0; k < 3; k++) {
+      const dg = new T.Group();
+      const fr = box(pw - .02, .2, .014, white); dg.add(fr);
+      const hd = box(.16, .012, .02, metal); hd.position.set(0, .07, -.016); dg.add(hd);
+      dg.position.set(px, .62 - k * .212, -R - D + .005); back.add(dg); drawers.push(dg);
+    }
+    const mon = new T.Group(); back.add(mon);
+    const scr = box(.56, .33, .025, P({ color: 0x101014, roughness: .4 })); scr.position.y = .27; mon.add(scr);
+    const glass = new T.Mesh(new T.PlaneGeometry(.53, .3), new T.MeshBasicMaterial({ color: 0x1e2a44, toneMapped: false })); glass.position.set(0, .27, -.0135); glass.rotation.y = Math.PI; mon.add(glass);
+    const arm = box(.03, .14, .03, metal); arm.position.y = .07; mon.add(arm);
+    const foot = box(.18, .012, .14, metal); mon.add(foot);
+    mon.position.set(-.35, .75, -R - .16);
+    const ledState = { v: 1 };
+    const setLed = v => { ledState.v = v; ledM.color.copy(LED_OFF).lerp(LED_W, Math.min(v, 1)); glowM.opacity = .6 * v; washes.forEach(w => w.intensity = 1.5 * v) };
+    return { g, setLed, ledState, drawers, grooves: [], parts: { plinth, body, cap, top, back } };
+  };
+
   const stage = (el, kind) => {
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
@@ -117,37 +179,41 @@ const makeKit = T => {
     const cv = renderer.domElement; cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
     const scene = new T.Scene();
     const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose();
-    scene.add(new T.HemisphereLight(0xaab8ff, 0x0b0c27, .12));
-    const key = new T.DirectionalLight(0xffffff, .95); key.position.set(-2.5, 4.2, 3.2); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    scene.add(kind === 'hero' ? new T.HemisphereLight(0xfff1e0, 0x1b1c30, .3) : new T.HemisphereLight(0xaab8ff, 0x0b0c27, .12));
+    const key = new T.DirectionalLight(kind === 'hero' ? 0xfff3e4 : 0xffffff, .95); key.position.set(-2.5, 4.2, 3.2); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: .5, far: 14 }); key.shadow.radius = 4; key.shadow.bias = -.0004; scene.add(key);
     const rim = new T.DirectionalLight(0x8fa4ff, .55); rim.position.set(2.5, 2.4, -3.5); scene.add(rim);
-    const floor = new T.Mesh(new T.PlaneGeometry(9, 9), new T.MeshStandardMaterial({ color: 0x0a0b2a, roughness: .62, alphaMap: floorAlpha, transparent: true, depthWrite: false }));
+    const floor = new T.Mesh(new T.PlaneGeometry(9, 9), new T.MeshStandardMaterial({ color: kind === 'hero' ? 0xb9b4ac : 0x0a0b2a, roughness: kind === 'hero' ? .4 : .62, alphaMap: floorAlpha, transparent: true, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const c = counter(kind); scene.add(c.g);
+    const c = kind === 'hero' ? heroCounter() : counter(kind); scene.add(c.g);
     const extra = {};
     if (kind === 'hero') {
-      c.apply(mats('Hero'));
       const bw = new T.Group(); bw.position.z = -1.15; scene.add(bw);
-      const base = new T.Mesh(new T.BoxGeometry(7.5, 2.7, .04), P({ color: 0x0f1138, roughness: .8 })); base.position.y = 1.35; base.receiveShadow = true; bw.add(base);
+      const base = new T.Mesh(new T.BoxGeometry(7.5, 2.7, .04), P({ color: 0x2a2d47, roughness: .88 })); base.position.y = 1.35; base.receiveShadow = true; bw.add(base);
+      /* walnut slat feature wall with a backlit logo and a warm cove light */
       const sl = new T.Group(); bw.add(sl);
-      const ns = 98, sg = new T.InstancedMesh(new T.BoxGeometry(.045, 2.6, .035), P({ color: 0x1b1e5a, roughness: .45, clearcoat: .4 }), ns), d = new T.Object3D();
-      for (let i = 0; i < ns; i++) { d.position.set(-3.64 + i * .075, 1.3, .035); d.updateMatrix(); sg.setMatrixAt(i, d.matrix) }
-      sg.receiveShadow = true; sl.add(sg);
-      const coveM = new T.MeshBasicMaterial({ color: LED_ON.clone(), toneMapped: false }), coveG = glowMat();
-      const cove = new T.Mesh(new T.BoxGeometry(7.3, .01, .02), coveM); cove.position.set(0, 2.64, .07); bw.add(cove);
-      const cg = new T.Mesh(new T.PlaneGeometry(7.3, 1.3), coveG); cg.position.set(0, 2.0, .06); bw.add(cg);
-      const logo = logoMesh(P({ color: 0xeef0f4, metalness: 1, roughness: .2 })); logo.position.set(0, 1.62, .09); bw.add(logo);
+      const backing = new T.Mesh(new T.BoxGeometry(2.9, 2.5, .02), P({ color: 0x120e0b, roughness: .9 })); backing.position.set(0, 1.25, .03); backing.receiveShadow = true; sl.add(backing);
+      const wT = woodTex('#6e4629', '#3a2414', '#946743'); wT.center.set(.5, .5); wT.rotation = Math.PI / 2;
+      const ns = 44, sg = new T.InstancedMesh(new T.BoxGeometry(.042, 2.5, .03), P({ map: wT, roughness: .5, clearcoat: .25 }), ns), d = new T.Object3D();
+      for (let i = 0; i < ns; i++) { d.position.set(-1.45 + .021 + i * (2.9 - .042) / (ns - 1), 1.25, .055); d.updateMatrix(); sg.setMatrixAt(i, d.matrix) }
+      sg.castShadow = sg.receiveShadow = true; sl.add(sg);
+      const coveM = new T.MeshBasicMaterial({ color: LED_W.clone(), toneMapped: false }), coveG = glowMat(); coveG.color.set(0xffd9a8);
+      const cove = new T.Mesh(new T.BoxGeometry(2.9, .012, .02), coveM); cove.position.set(0, 2.5, .09); bw.add(cove);
+      const cg = new T.Mesh(new T.PlaneGeometry(2.9, 1.4), coveG); cg.position.set(0, 1.8, .075); bw.add(cg);
+      const haloT = ctex(256, 256, (g2, w, h) => { const gr = g2.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.45, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, w, h) });
+      const halo = new T.Mesh(new T.PlaneGeometry(1.2, .8), new T.MeshBasicMaterial({ map: haloT, color: 0xffd6a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .5 })); halo.position.set(0, 1.66, .08); bw.add(halo);
+      const logo = logoMesh(P({ color: 0xe9e6df, metalness: 1, roughness: .28 })); logo.position.set(0, 1.66, .11); bw.add(logo);
       const pend = [];
       [-.62, .62].forEach(x => {
         const p = new T.Group();
-        const cord = new T.Mesh(new T.CylinderGeometry(.004, .004, 1.4, 6), P({ color: 0x222233, roughness: .6 })); cord.position.y = .78; p.add(cord);
-        p.add(new T.Mesh(new T.CylinderGeometry(.06, .14, .16, 40, 1, true), P({ color: 0xe8e9ee, metalness: 1, roughness: .22, side: T.DoubleSide })));
-        const bulb = new T.Mesh(new T.SphereGeometry(.05, 20, 12), new T.MeshBasicMaterial({ color: 0xfff4e0, toneMapped: false })); bulb.position.y = -.05; p.add(bulb);
+        const cord = new T.Mesh(new T.CylinderGeometry(.004, .004, 1.4, 6), P({ color: 0x111114, roughness: .6 })); cord.position.y = .78; p.add(cord);
+        const shade = new T.Mesh(new T.CylinderGeometry(.065, .065, .3, 32), P({ color: 0x18181c, roughness: .55, metalness: .2 })); p.add(shade);
+        const bulb = new T.Mesh(new T.CircleGeometry(.055, 24), new T.MeshBasicMaterial({ color: 0xfff1da, toneMapped: false })); bulb.rotation.x = Math.PI / 2; bulb.position.y = -.151; p.add(bulb);
         p.position.set(x, 2.05, .33); scene.add(p); pend.push(p);
-        const sp = new T.SpotLight(0xfff1de, 1.4, 3, .55, .6, 1.4); sp.position.set(x, 1.98, .33); sp.target.position.set(x, 1.1, .33); scene.add(sp, sp.target);
+        const sp = new T.SpotLight(0xffe6c4, 1.6, 3, .5, .6, 1.4); sp.position.set(x, 1.88, .33); sp.target.position.set(x, 1.0, .33); scene.add(sp, sp.target);
       });
       const cove1 = { v: 1 };
-      Object.assign(extra, { slats: sl, logo, pend, cove: cove1, setCove: v => { cove1.v = v; coveM.color.copy(LED_OFF).lerp(LED_ON, Math.min(v, 1)); coveG.opacity = .5 * v } });
+      Object.assign(extra, { slats: sl, logo, pend, cove: cove1, setCove: v => { cove1.v = v; coveM.color.copy(LED_OFF).lerp(LED_W, Math.min(v, 1)); coveG.opacity = .5 * v; halo.material.opacity = .5 * v } });
     }
     const cam = new T.PerspectiveCamera(kind === 'hero' ? 28 : 30, 1, .1, 60);
     const camBase = kind === 'hero' ? new T.Vector3(3.1, 1.85, 4.9) : new T.Vector3(3.0, 2.1, 4.6);
@@ -160,7 +226,7 @@ const makeKit = T => {
     cv.style.touchAction = 'pan-y';
     let px = 0;
     cv.addEventListener('pointerdown', e => { st.drag = true; px = e.clientX; try { cv.setPointerCapture(e.pointerId) } catch (er) { } el.classList.add('grab') });
-    cv.addEventListener('pointermove', e => { if (!st.drag) return; st.target += (e.clientX - px) * .008; px = e.clientX; st.last = performance.now(); if (kind === 'hero') st.target = Math.max(-1.3, Math.min(1.3, st.target)) });
+    cv.addEventListener('pointermove', e => { if (!st.drag) return; st.target += (e.clientX - px) * .008; px = e.clientX; st.last = performance.now() });
     const up = () => { st.drag = false; el.classList.remove('grab') }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting }); io.observe(el);
     const clock = new T.Clock();
@@ -192,10 +258,10 @@ const makeKit = T => {
         tl.from(h.camOff, { d: 1.45, y: .6, duration: 2.8, ease: 'power3.out' }, 0)
           .from(x.slats.scale, { y: .001, duration: 1.2, ease: 'power3.inOut' }, 0)
           .from(c.parts.plinth.position, { y: -.6, duration: .7, ease: 'power3.out' }, .2)
-          .from(c.parts.desk.position, { y: -1.2, duration: .9, ease: 'power3.out' }, .25)
-          .from(c.parts.wall.position, { x: -4.5, duration: 1.05, ease: 'power4.out' }, .45)
-          .from(c.grooves.map(g => g.position), { x: '+=3.6', duration: .85, ease: 'power4.out', stagger: .12 }, .95)
-          .from(c.parts.ledge.position, { y: '+=1.5', duration: .85, ease: 'back.out(1.3)' }, 1.1)
+          .from(c.parts.body.position, { y: -1.2, duration: .9, ease: 'power3.out' }, .3)
+          .from(c.parts.back.position, { y: -1.2, duration: .9, ease: 'power3.out' }, .4)
+          .from(c.parts.cap.position, { y: '+=1.4', duration: .85, ease: 'back.out(1.3)' }, .85)
+          .from(c.parts.top.position, { y: '+=1.4', duration: .85, ease: 'back.out(1.3)' }, 1.0)
           .from(x.pend.map(p => p.position), { y: '+=1.2', duration: 1, ease: 'power3.out', stagger: .1 }, .6)
           .from(x.logo.children[0].position, { x: .9, duration: .8, ease: 'power4.out' }, 1.4)
           .from(x.logo.children[1].position, { x: -.9, duration: .8, ease: 'power4.out' }, 1.5)
