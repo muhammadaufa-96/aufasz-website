@@ -662,7 +662,7 @@ const I18N={
  g6:['Panel dinding dan pintu kemasan kayu','Timber-finish wall panels and doors'],
  g7:['Kabinet pantri dengan pintu melengkung','Pantry cabinet with curved doors'],
  g8:['Laluan berbingkai lengkung dengan lampu LED','Arched entrance frame with LED lighting'],
- vPlay:['Main video','Play video'],vPause:['Jeda video','Pause video'],illusTag:['Ilustrasi','Illustration'],
+ vPlay:['Main video','Play video'],vPause:['Jeda video','Pause video'],illusTag:['Ilustrasi','Illustration'],conceptTag:['Konsep 3D','3D concept'],
  s3alt:['Lukisan elevation dengan ukuran untuk dinding display butik','Dimensioned elevation drawing for a boutique display wall'],
  s3cap:['Contoh lukisan dengan ukuran yang anda semak sebelum kerja bermula.','A sample dimensioned drawing you review before work starts.'],
  s5alt1:['Pemasang menyusun kabinet bawah di tapak','Installer setting out base cabinets on site'],
@@ -751,7 +751,8 @@ const svcs=[
  ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
 ];
 const svcId=['counter','bench','wall','rack','top','booth','other'];
-const svcImg={counter:'svc-kaunter',wall:'svc-feature-wall',rack:'svc-dispensary',top:'svc-countertop',other:'svc-kabinet'};
+const svcImg={counter:'svc-kaunter',wall:'svc-feature-wall',rack:'svc-dispensary',top:'svc-countertop',booth:'svc-booth-konsep',other:'svc-kabinet'};
+const svcTag={bench:'illusTag',booth:'conceptTag'};
 const svcEN=[
  ['Reception & payment counter','The face of your premises. Transaction ledge, cash drawers, cable space and hidden LED lighting.','Counter'],
  ['Fixed custom bench','Waiting seating built into the wall to the size of your space, with storage underneath.','Fixed bench'],
@@ -762,8 +763,8 @@ const svcEN=[
  ['Other cabinets & storage','Pantry cabinets, filing cabinets, display racks and anything else your space needs. Homes too, on request.','Other cabinets']
 ];
 const sName=i=>lang==='en'?svcEN[i][0]:svcs[i][0], sDesc=i=>lang==='en'?svcEN[i][1]:svcs[i][1];
-$('#rail').innerHTML='<div class="track">'+svcs.map((s,i)=>`<article class="svc"><div class="pic">${svcImg[svcId[i]]?`<img src="assets/projek/${svcImg[svcId[i]]}.webp" alt="" width="800" height="600" loading="lazy" decoding="async">`:s[2]+'<span class="badge"></span>'}</div><div class="tx"><h3></h3><p></p><button type="button" class="ask" data-item="${svcId[i]}"></button></div></article>`).join('')+'</div>';
-const paintSvc=()=>{$$('#rail .svc').forEach((a,i)=>{a.querySelector('h3').textContent=sName(i);a.querySelector('p').textContent=sDesc(i);a.querySelector('.ask').textContent=t('askAbout')+' '+sName(i).toLowerCase();const im=a.querySelector('.pic img'),bd=a.querySelector('.badge');if(im)im.alt=sName(i)+(lang==='en'?', completed project':', projek yang dah siap');if(bd)bd.textContent=t('illusTag')});$('#fSvc').innerHTML=svcs.map((s,i)=>`<li><a href="#servis"></a></li>`).join('');$$('#fSvc a').forEach((a,i)=>a.textContent=sName(i))};
+$('#rail').innerHTML='<div class="track">'+svcs.map((s,i)=>`<article class="svc"><div class="pic">${svcImg[svcId[i]]?`<img src="assets/projek/${svcImg[svcId[i]]}.webp" alt="" width="800" height="600" loading="lazy" decoding="async">`:s[2]}${svcTag[svcId[i]]?'<span class="badge"></span>':''}</div><div class="tx"><h3></h3><p></p><button type="button" class="ask" data-item="${svcId[i]}"></button></div></article>`).join('')+'</div>';
+const paintSvc=()=>{$$('#rail .svc').forEach((a,i)=>{a.querySelector('h3').textContent=sName(i);a.querySelector('p').textContent=sDesc(i);a.querySelector('.ask').textContent=t('askAbout')+' '+sName(i).toLowerCase();const im=a.querySelector('.pic img'),bd=a.querySelector('.badge');const tg=svcTag[svcId[i]];if(im)im.alt=sName(i)+(tg?(lang==='en'?', 3D concept render':', render konsep 3D'):(lang==='en'?', completed project':', projek yang dah siap'));if(bd)bd.textContent=t(tg)});$('#fSvc').innerHTML=svcs.map((s,i)=>`<li><a href="#servis"></a></li>`).join('');$$('#fSvc a').forEach((a,i)=>a.textContent=sName(i))};
 const step=d=>{const c=$('#rail').querySelector('.svc');$('#rail').scrollBy({left:d*(c.offsetWidth+20),behavior:reduce?'auto':'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
