@@ -59,13 +59,13 @@ p{margin:0}
 /* nav */
 .nav{position:sticky;top:0;z-index:30;background:rgba(19,20,57,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px;padding-inline:max(5vw,16px)}
-.lock{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.lock{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;flex:none}
 .lock svg{width:34px;height:auto}
 .lock img{height:36px;width:auto}
 .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
-.links a{text-decoration:none;color:var(--muted);padding:8px 0;white-space:nowrap}
+.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted);padding:8px 0;white-space:nowrap}
 .links a:hover{color:#fff}
-.nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
 .links .m-only,.menu{display:none}
 .menu{align-items:center;gap:10px;margin-left:auto;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
 .bars{position:relative;width:16px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
@@ -77,12 +77,13 @@ p{margin:0}
 .lang{display:inline-flex;gap:2px;padding:3px;border:1.5px solid var(--line);border-radius:999px}
 .lang button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 14px Figtree,sans-serif;cursor:pointer}
 .lang button:hover{color:#fff}
+@media(pointer:coarse){.lang button{min-height:44px;min-width:48px}}
 .lang button[aria-pressed=true]{background:var(--s1);color:var(--navy)}
 @media(max-width:1080px){
  .menu{display:inline-flex}
  .langbox{justify-content:space-between;padding:18px 0 4px}
  .lang-l{display:block;color:var(--muted);font-size:16px}
- .lang button{min-height:40px;min-width:52px;font-size:16px}
+ .lang button{min-height:44px;min-width:56px;font-size:16px}
  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:8px max(5vw,16px) 20px;background:var(--deep);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(5,6,25,.5);font-size:18px}
  .nav.open .links{display:flex}
  .links .m-only{display:block}
@@ -210,7 +211,7 @@ p{margin:0}
 .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:2px solid var(--navy)}
 .why div{padding:28px 24px 8px 0}
 .why div+div{padding-left:24px;border-left:1px solid #cfd3df}
-.why .big{font-size:clamp(46px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:16px;white-space:nowrap}
+.why .big{font-size:clamp(30px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:18px;color:#3a3f86;font-variant-numeric:tabular-nums}
 .why p{color:#4a4e6e;font-size:16px;margin-top:8px}
 @media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why div:nth-child(3){border-left:0;padding-left:0}}
 @media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}.why div,.why div+div{border-left:0;padding-left:0;border-bottom:1px solid #cfd3df;padding-bottom:24px}}
@@ -327,11 +328,13 @@ select:focus-visible,textarea:focus-visible{outline:3px solid var(--led);outline
 
 /* footer */
 footer{border-top:1px solid var(--line)}
+footer .lock{align-self:flex-start;display:inline-flex}
 footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:32px}
-footer h4{margin:0 0 12px;font-size:16px;color:var(--s2);font-weight:600}
+footer .fh{margin:0 0 4px;font-size:16px;line-height:1.4;letter-spacing:0;color:var(--s2);font-weight:600}
 footer p,footer a{color:var(--muted);font-size:16px}
-footer li a{display:inline-block;padding:4px 0}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer li a{display:inline-flex;align-items:center;min-height:44px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:0}
+footer li p{margin:10px 0}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 .legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--s3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -375,7 +378,7 @@ footer a:hover{color:#fff}
   </a>
   <nav class="links" id="mnav" aria-label="Seksyen" data-i-aria="sections">
    <a href="#servis" data-i="nSvc">Servis</a><a href="#projek" data-i="nProj">Projek</a><a href="#kenapa" data-i="nWhy">Kenapa kami</a><a href="#bahan" data-i="nMat">Pilihan bahan</a><a href="#proses" data-i="nProc">Proses</a><a class="m-only" href="#kawasan" data-i="area">Kawasan servis</a><a href="#faq" data-i="nFaq">Soalan lazim</a><a class="m-only" href="#mesej" data-i="quote">Minta sebut harga</a>
-   <div class="langbox"><span class="lang-l" aria-hidden="true">Bahasa / Language</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true" lang="ms" aria-label="Bahasa Melayu">BM</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div></div>
+   <div class="langbox"><span class="lang-l" aria-hidden="true">Bahasa / Language</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true" lang="ms">BM<span class="sr"> Bahasa Melayu</span></button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN<span class="sr"> English</span></button></div></div>
   </nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"></span>Menu</button>
   <a class="btn btn-main" data-wa href="#mesej" aria-label="WhatsApp kami" data-i-aria="waUs"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i="waUs">WhatsApp kami</span></a>
@@ -455,14 +458,15 @@ footer a:hover{color:#fff}
  <div class="wrap" style="padding-top:0;display:block">
   <div class="figs" style="padding-inline:0">
    <div><b><em id="ten" style="font-style:normal">10</em> <span data-i="yrs">tahun</span></b><span>Warranty</span> <small data-i="terms">(tertakluk terma)</small></div>
-   <div><b>RM0</b><span data-i="hidden">Caj tersembunyi</span></div>
+   <div><b data-i="figQ">Terperinci</b><span data-i="figQs">Sebut harga, tiada caj tersembunyi</span></div>
    <div><b data-i="tiers3">3 tahap</b><span data-i="figTier">Pilihan bahan ikut bajet</span></div>
    <div><b data-i="pen">Semenanjung</b><span data-i="figPen">Seluruh negeri kami datang</span></div>
   </div>
  </div>
 </section>
 
-<div class="marq" data-i-aria="marq" aria-label="Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, booth pameran, butik dan retail, salon dan spa, showroom">
+<div class="marq">
+ <p class="sr" data-i="marq">Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, booth pameran, butik dan retail, salon dan spa, showroom</p>
  <div class="marq-t" id="marq" aria-hidden="true"></div>
 </div>
 
@@ -498,10 +502,10 @@ footer a:hover{color:#fff}
   <h2 data-i="whyH">Kenapa pemilik premis pilih e.cabinet</h2>
   <p class="lede" data-i="whyLede">Kabinet komersial kena tahan guna harian, dan harganya kena jelas dari awal. Itu yang kami janjikan.</p>
   <div class="why">
-   <div><div class="big"><span class="cnt">10</span> <span data-i="yrs">tahun</span></div><h3 data-i="w1h">Warranty yang panjang</h3><p data-i="w1p">Kami fabrikasi dan pasang sendiri, jadi kami berani jamin hasil kerja kami. Skop penuh ditulis dalam sebut harga anda.</p></div>
-   <div><div class="big">RM0</div><h3 data-i="w2h">Tiada caj tersembunyi</h3><p data-i="w2p">Sebut harga dipecahkan ikut item, bahan dan ukuran. Perubahan skop dipersetujui secara bertulis sebelum kerja dibuat.</p></div>
-   <div><div class="big" data-i="tiers3">3 tahap</div><h3 data-i="w3h">Pilihan ikut bajet</h3><p data-i="w3p">Bahan dan kemasan disusun ikut tahap. Anda pilih apa yang sesuai tanpa korbankan kekuatan binaan.</p></div>
-   <div><div class="big" data-i="fac">Kilang</div><h3 data-i="w4h">Terus dari kilang</h3><p data-i="w4p">Tiada orang tengah antara design, fabrikasi dan pemasangan. Lebih mudah dikawal, lebih jimat.</p></div>
+   <div><div class="big" aria-hidden="true">01</div><h3 data-i="w1h">Warranty yang panjang</h3><p data-i="w1p">Kami fabrikasi dan pasang sendiri, jadi kami berani jamin hasil kerja kami. Skop penuh ditulis dalam sebut harga anda.</p></div>
+   <div><div class="big" aria-hidden="true">02</div><h3 data-i="w2h">Tiada caj tersembunyi</h3><p data-i="w2p">Sebut harga dipecahkan ikut item, bahan dan ukuran. Perubahan skop dipersetujui secara bertulis sebelum kerja dibuat.</p></div>
+   <div><div class="big" aria-hidden="true">03</div><h3 data-i="w3h">Pilihan ikut bajet</h3><p data-i="w3p">Bahan dan kemasan disusun ikut tahap. Anda pilih apa yang sesuai tanpa korbankan kekuatan binaan.</p></div>
+   <div><div class="big" aria-hidden="true">04</div><h3 data-i="w4h">Terus dari kilang</h3><p data-i="w4p">Tiada orang tengah antara design, fabrikasi dan pemasangan. Lebih mudah dikawal, lebih jimat.</p></div>
   </div>
  </div>
 </section>
@@ -597,7 +601,7 @@ footer a:hover{color:#fff}
     <div class="bubble" id="bubble" aria-live="polite"></div>
     <a class="btn btn-main" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-i="send">Hantar di WhatsApp</span></a>
     <div class="copy-row"><button type="button" id="copy" data-i="copy">Salin mesej</button></div>
-    <p class="num">WhatsApp: <span id="waText"></span></p>
+    <p class="num">WhatsApp: <span id="waText"></span><br><span data-i="orCall">Atau telefon</span>: <a href="tel:+601158547313">+60 11-5854 7313</a></p>
    </aside>
   </div>
  </div>
@@ -610,8 +614,8 @@ footer a:hover{color:#fff}
    <a class="lock" href="#top" aria-label="e.cabinet by Enoxin, ke atas" data-i-aria="top"><svg viewBox="0 0 252 160" aria-hidden="true"><use href="#eIcon" fill="url(#chrome)"/></svg><img src="assets/ecabinet-wordmark.webp" alt="e.cabinet by Enoxin" width="129" height="36"></a>
    <p style="margin-top:16px;max-width:40ch" data-i="footP">Kabinet custom untuk klinik, hospital, kafe, pejabat dan premis komersial di seluruh Semenanjung Malaysia.</p>
   </div>
-  <div><h4 data-i="nSvc">Servis</h4><ul id="fSvc"></ul></div>
-  <div><h4 data-i="contact">Hubungi</h4><ul><li><a data-wa href="#mesej">WhatsApp <span class="waNum"></span></a></li><li><p data-i="hours">Isnin hingga Sabtu, waktu pejabat</p></li><li><a href="#kawasan" data-i="area">Kawasan servis</a></li></ul></div>
+  <div><h2 class="fh" data-i="nSvc">Servis</h2><ul id="fSvc"></ul></div>
+  <div><h2 class="fh" data-i="contact">Hubungi</h2><ul><li><a data-wa href="#mesej">WhatsApp&nbsp;<span class="waNum"></span></a></li><li><a href="tel:+601158547313"><span data-i="tel">Telefon</span>&nbsp;+60 11-5854 7313</a></li><li><p data-i="hours">Isnin hingga Sabtu, waktu pejabat</p></li><li><a href="#kawasan" data-i="area">Kawasan servis</a></li></ul></div>
  </div>
  <div class="wrap legal"><span data-i="legal1">e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295).</span><span data-i="legal2">Warranty tertakluk kepada terma dalam sebut harga.</span></div>
 </footer>
@@ -673,7 +677,7 @@ const I18N={
  seeWhat:['Lihat apa kami bina','See what we build'],
  heroSvg:['Ilustrasi kaunter reception klinik dengan feature wall, rak dispensary dan lampu LED','Illustration of a clinic reception counter with a feature wall, dispensary rack and LED lighting'],
  drag:['Seret untuk pusing','Drag to rotate'],
- yrs:['tahun','years'],terms:['(tertakluk terma)','(terms apply)'],hidden:['Caj tersembunyi','Hidden charges'],
+ yrs:['tahun','years'],terms:['(tertakluk terma)','(terms apply)'],figQ:['Terperinci','Itemised'],figQs:['Sebut harga, tiada caj tersembunyi','Quotes, no hidden charges'],tel:['Telefon','Phone'],orCall:['Atau telefon','Or call'],
  tiers3:['3 tahap','3 tiers'],figTier:['Pilihan bahan ikut bajet','Materials for every budget'],
  pen:['Semenanjung','Peninsular'],figPen:['Seluruh negeri kami datang','We cover every state'],
  marq:['Jenis premis: klinik, hospital, farmasi, klinik pergigian, kafe, pejabat, booth pameran, butik dan retail, salon dan spa, showroom','Types of premises: clinics, hospitals, pharmacies, dental clinics, cafés, offices, exhibition booths, boutiques and retail, salons and spas, showrooms'],
@@ -818,7 +822,7 @@ paintSeg();setTier('Signature');
 
 /* process progress */
 const lis=$$('#steps li');let ticking=false;
-const prog=()=>{ticking=false;const mid=innerHeight*.5;let on=0;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<mid)on=i});lis.forEach((li,i)=>{li.classList.toggle('on',i<=on);li.style.opacity=i<=on+1?1:.45});$('#stepNo').textContent=on+1;$('#barI').style.width=((on+1)/lis.length*100)+'%'};
+const prog=()=>{ticking=false;const mid=innerHeight*.5;let on=0;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<mid)on=i});lis.forEach((li,i)=>{li.classList.toggle('on',i<=on)});$('#stepNo').textContent=on+1;$('#barI').style.width=((on+1)/lis.length*100)+'%'};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(prog)}},{passive:true});prog();
 
 /* map */
