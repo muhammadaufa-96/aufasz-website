@@ -185,6 +185,25 @@ p{margin:0}
 .arrows button:hover{border-color:var(--s2)}
 .arrows svg{width:18px;height:18px}
 .note{font-size:15px;color:var(--s3);margin-top:16px}
+.svc .pic{position:relative}
+.svc .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;line-height:1;color:var(--s1);background:rgba(11,12,39,.85);padding:7px 11px;border-radius:999px}
+/* finished projects */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.gal figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--panel)}
+.gal img,.gal video{display:block;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 14px;font-size:15px;line-height:1.35;font-weight:600;color:#fff;background:linear-gradient(rgba(5,6,25,0),rgba(5,6,25,.88))}
+.vtog{position:absolute;right:10px;top:10px;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,12,39,.8);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vtog svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:420px){.gal figcaption{font-size:14px;padding:36px 10px 10px}}
+/* process photos */
+.sm{display:flex;gap:12px;margin-top:18px;max-width:460px}
+.sm figure{position:relative;margin:0;flex:1;border-radius:12px;overflow:hidden;background:var(--panel)}
+.sm img,.sm video{display:block;width:100%;height:100%;object-fit:cover}
+.sm .tall{aspect-ratio:3/4}
+.sm .wide{aspect-ratio:960/552;background:#fff}
+.sm+.cap{font-size:14px;color:var(--s3);margin-top:8px;max-width:460px}
 .paper .note{color:#5b5f7c}
 
 /* why */
@@ -355,7 +374,7 @@ footer a:hover{color:#fff}
    <img src="assets/ecabinet-wordmark.webp" alt="e.cabinet by Enoxin" width="129" height="36">
   </a>
   <nav class="links" id="mnav" aria-label="Seksyen" data-i-aria="sections">
-   <a href="#servis" data-i="nSvc">Servis</a><a href="#kenapa" data-i="nWhy">Kenapa kami</a><a href="#bahan" data-i="nMat">Pilihan bahan</a><a href="#proses" data-i="nProc">Proses</a><a class="m-only" href="#kawasan" data-i="area">Kawasan servis</a><a href="#faq" data-i="nFaq">Soalan lazim</a><a class="m-only" href="#mesej" data-i="quote">Minta sebut harga</a>
+   <a href="#servis" data-i="nSvc">Servis</a><a href="#projek" data-i="nProj">Projek</a><a href="#kenapa" data-i="nWhy">Kenapa kami</a><a href="#bahan" data-i="nMat">Pilihan bahan</a><a href="#proses" data-i="nProc">Proses</a><a class="m-only" href="#kawasan" data-i="area">Kawasan servis</a><a href="#faq" data-i="nFaq">Soalan lazim</a><a class="m-only" href="#mesej" data-i="quote">Minta sebut harga</a>
    <div class="langbox"><span class="lang-l" aria-hidden="true">Bahasa / Language</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true" lang="ms" aria-label="Bahasa Melayu">BM</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div></div>
   </nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"></span>Menu</button>
@@ -454,7 +473,23 @@ footer a:hover{color:#fff}
    <div class="arrows"><button type="button" id="prev" aria-label="Servis sebelum" data-i-aria="prev"><svg><use href="#arrowL"/></svg></button><button type="button" id="next" aria-label="Servis seterusnya" data-i-aria="next"><svg><use href="#arrowR"/></svg></button></div>
   </div>
   <div class="rail" id="rail" tabindex="0" aria-label="Senarai servis" data-i-aria="svcList"></div>
-  <p class="note" data-i="illus">Gambar di atas ialah ilustrasi. Gambar projek sebenar e.cabinet akan dimasukkan di sini.</p>
+ </div>
+</section>
+
+<section class="band deep" id="projek">
+ <div class="wrap">
+  <h2 data-i="projH">Projek yang dah siap</h2>
+  <p class="lede" data-i="projLede"></p>
+  <div class="gal">
+   <figure><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/kaunter-pearlcare-poster.webp" data-src="assets/projek/kaunter-pearlcare.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button><figcaption data-i="g1"></figcaption></figure>
+   <figure><img src="assets/projek/g-klinik-estetik.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g2"></figcaption></figure>
+   <figure><img src="assets/projek/g-kaunter-hijau.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g3"></figcaption></figure>
+   <figure><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/kaunter-lengkung-poster.webp" data-src="assets/projek/kaunter-lengkung.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button><figcaption data-i="g4"></figcaption></figure>
+   <figure><img src="assets/projek/g-mediq.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g5"></figcaption></figure>
+   <figure><img src="assets/projek/g-koridor.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g6"></figcaption></figure>
+   <figure><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/pintu-lengkung-poster.webp" data-src="assets/projek/pintu-lengkung.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button><figcaption data-i="g7"></figcaption></figure>
+   <figure><img src="assets/projek/g-laluan-lengkung.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g8"></figcaption></figure>
+  </div>
  </div>
 </section>
 
@@ -511,9 +546,9 @@ footer a:hover{color:#fff}
   <ol class="steps" id="steps">
    <li><span class="n">1</span><h3 data-i="s1h">WhatsApp kami</h3><p data-i="s1p">Hantar gambar ruang, pelan lantai atau idea yang anda ada. Kami balas dengan soalan yang perlu dan anggaran awal.</p></li>
    <li><span class="n">2</span><h3 data-i="s2h">Ukur tapak</h3><p data-i="s2p">Pasukan kami datang ukur ruang sebenar, semak paip, soket dan laluan kabel supaya kabinet muat tepat.</p></li>
-   <li><span class="n">3</span><h3 data-i="s3h">Design 3D dan sebut harga</h3><p data-i="s3p">Anda nampak rupa kabinet dalam 3D sebelum apa-apa dipotong. Sebut harga dipecahkan ikut item dan bahan.</p><span class="when" data-i="s3w">Anda sahkan sebelum fabrikasi bermula</span></li>
+   <li><span class="n">3</span><h3 data-i="s3h">Design 3D dan sebut harga</h3><p data-i="s3p">Anda nampak rupa kabinet dalam 3D sebelum apa-apa dipotong. Sebut harga dipecahkan ikut item dan bahan.</p><span class="when" data-i="s3w">Anda sahkan sebelum fabrikasi bermula</span><div class="sm"><figure class="wide"><img src="assets/projek/p-design.webp" alt="" data-i-alt="s3alt" width="960" height="552" loading="lazy" decoding="async"></figure></div><p class="cap" data-i="s3cap"></p></li>
    <li><span class="n">4</span><h3 data-i="s4h">Fabrikasi di kilang</h3><p data-i="s4p">Panel dipotong dengan mesin dan dipasang awal di kilang. Kerja di tapak jadi lebih cepat dan lebih bersih.</p></li>
-   <li><span class="n">5</span><h3 data-i="s5h">Pasang dan serah</h3><p data-i="s5p">Kabinet dipasang, dikemas dan diperiksa bersama anda. Warranty bermula pada hari serahan.</p></li>
+   <li><span class="n">5</span><h3 data-i="s5h">Pasang dan serah</h3><p data-i="s5p">Kabinet dipasang, dikemas dan diperiksa bersama anda. Warranty bermula pada hari serahan.</p><div class="sm"><figure class="tall"><img src="assets/projek/p-pasang.webp" alt="" data-i-alt="s5alt1" width="720" height="960" loading="lazy" decoding="async"></figure><figure class="tall"><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/potong-countertop-poster.webp" data-src="assets/projek/potong-countertop.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button></figure></div><p class="cap" data-i="s5cap"></p></li>
   </ol>
  </div>
 </section>
@@ -616,7 +651,22 @@ if(!reduce){const el=$('#ten');let n=0;setTimeout(()=>{const t=setInterval(()=>{
 const I18N={
  top:['e.cabinet by Enoxin, ke atas','e.cabinet by Enoxin, back to top'],
  sections:['Seksyen','Sections'],
- nSvc:['Servis','Services'],nWhy:['Kenapa kami','Why us'],nMat:['Pilihan bahan','Materials'],nProc:['Proses','Process'],nFaq:['Soalan lazim','FAQ'],
+ nSvc:['Servis','Services'],nProj:['Projek','Projects'],
+ projH:['Projek yang dah siap','Finished projects'],
+ projLede:['Sebahagian kerja yang kami siapkan untuk klinik dan premis komersial. Video dirakam di tapak selepas pemasangan.','Some of the work we have finished for clinics and commercial premises. The videos were filmed on site after installation.'],
+ g1:['Kaunter reception melengkung, klinik pergigian','Curved reception counter, dental clinic'],
+ g2:['Kaunter reception dan koridor, klinik estetik','Reception counter and corridor, aesthetic clinic'],
+ g3:['Kaunter pendaftaran dan farmasi, klinik','Registration and pharmacy counter, clinic'],
+ g4:['Kaunter melengkung dan panel dinding bercahaya','Curved counter and lit wall panels'],
+ g5:['Kaunter reception dan feature wall berlogo','Reception counter and logo feature wall'],
+ g6:['Panel dinding dan pintu kemasan kayu','Timber-finish wall panels and doors'],
+ g7:['Kabinet pantri dengan pintu melengkung','Pantry cabinet with curved doors'],
+ g8:['Laluan berbingkai lengkung dengan lampu LED','Arched entrance frame with LED lighting'],
+ vPlay:['Main video','Play video'],vPause:['Jeda video','Pause video'],illusTag:['Ilustrasi','Illustration'],
+ s3alt:['Lukisan elevation dengan ukuran untuk dinding display butik','Dimensioned elevation drawing for a boutique display wall'],
+ s3cap:['Contoh lukisan dengan ukuran yang anda semak sebelum kerja bermula.','A sample dimensioned drawing you review before work starts.'],
+ s5alt1:['Pemasang menyusun kabinet bawah di tapak','Installer setting out base cabinets on site'],
+ s5cap:['Kabinet disusun dan countertop dipotong ikut sinki di tapak.','Cabinets set out and the countertop cut to fit the sink on site.'],nWhy:['Kenapa kami','Why us'],nMat:['Pilihan bahan','Materials'],nProc:['Proses','Process'],nFaq:['Soalan lazim','FAQ'],
  area:['Kawasan servis','Service area'],quote:['Minta sebut harga','Get a quote'],waUs:['WhatsApp kami','WhatsApp us'],
  h1:['Kabinet custom untuk ruang komersial anda.','Custom cabinetry for your commercial space.'],
  heroLede:['Kaunter, bench, feature wall, dispensary rack dan booth pameran untuk klinik, hospital, kafe, pejabat dan event. Dibuat di kilang kami sendiri, dengan sebut harga yang telus dan warranty sehingga 10 tahun.','Counters, benches, feature walls, dispensary racks and exhibition booths for clinics, hospitals, cafés, offices and events. Made in our own factory, with transparent quotes and up to a 10-year warranty.'],
@@ -630,7 +680,6 @@ const I18N={
  svcH:['Apa yang kami bina','What we build'],
  svcLede:['Setiap unit diukur ikut ruang sebenar, dilukis dalam 3D, kemudian dipotong dan dipasang di kilang sebelum dihantar ke tapak.','Every unit is measured to your actual space, drawn in 3D, then cut and pre-assembled in our factory before it goes to site.'],
  prev:['Servis sebelum','Previous service'],next:['Servis seterusnya','Next service'],svcList:['Senarai servis','List of services'],
- illus:['Gambar di atas ialah ilustrasi. Gambar projek sebenar e.cabinet akan dimasukkan di sini.','The images above are illustrations. Photos of real e.cabinet projects will go here.'],
  askAbout:['Tanya pasal','Ask about'],
  whyH:['Kenapa pemilik premis pilih e.cabinet','Why premises owners choose e.cabinet'],
  whyLede:['Kabinet komersial kena tahan guna harian, dan harganya kena jelas dari awal. Itu yang kami janjikan.','Commercial cabinets have to stand up to daily use, and the price has to be clear from day one. That is our promise.'],
@@ -702,6 +751,7 @@ const svcs=[
  ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
 ];
 const svcId=['counter','bench','wall','rack','top','booth','other'];
+const svcImg={counter:'svc-kaunter',wall:'svc-feature-wall',rack:'svc-dispensary',top:'svc-countertop',other:'svc-kabinet'};
 const svcEN=[
  ['Reception & payment counter','The face of your premises. Transaction ledge, cash drawers, cable space and hidden LED lighting.','Counter'],
  ['Fixed custom bench','Waiting seating built into the wall to the size of your space, with storage underneath.','Fixed bench'],
@@ -712,8 +762,8 @@ const svcEN=[
  ['Other cabinets & storage','Pantry cabinets, filing cabinets, display racks and anything else your space needs. Homes too, on request.','Other cabinets']
 ];
 const sName=i=>lang==='en'?svcEN[i][0]:svcs[i][0], sDesc=i=>lang==='en'?svcEN[i][1]:svcs[i][1];
-$('#rail').innerHTML='<div class="track">'+svcs.map((s,i)=>`<article class="svc"><div class="pic">${s[2]}</div><div class="tx"><h3></h3><p></p><button type="button" class="ask" data-item="${svcId[i]}"></button></div></article>`).join('')+'</div>';
-const paintSvc=()=>{$$('#rail .svc').forEach((a,i)=>{a.querySelector('h3').textContent=sName(i);a.querySelector('p').textContent=sDesc(i);a.querySelector('.ask').textContent=t('askAbout')+' '+sName(i).toLowerCase()});$('#fSvc').innerHTML=svcs.map((s,i)=>`<li><a href="#servis"></a></li>`).join('');$$('#fSvc a').forEach((a,i)=>a.textContent=sName(i))};
+$('#rail').innerHTML='<div class="track">'+svcs.map((s,i)=>`<article class="svc"><div class="pic">${svcImg[svcId[i]]?`<img src="assets/projek/${svcImg[svcId[i]]}.webp" alt="" width="800" height="600" loading="lazy" decoding="async">`:s[2]+'<span class="badge"></span>'}</div><div class="tx"><h3></h3><p></p><button type="button" class="ask" data-item="${svcId[i]}"></button></div></article>`).join('')+'</div>';
+const paintSvc=()=>{$$('#rail .svc').forEach((a,i)=>{a.querySelector('h3').textContent=sName(i);a.querySelector('p').textContent=sDesc(i);a.querySelector('.ask').textContent=t('askAbout')+' '+sName(i).toLowerCase();const im=a.querySelector('.pic img'),bd=a.querySelector('.badge');if(im)im.alt=sName(i)+(lang==='en'?', completed project':', projek yang dah siap');if(bd)bd.textContent=t('illusTag')});$('#fSvc').innerHTML=svcs.map((s,i)=>`<li><a href="#servis"></a></li>`).join('');$$('#fSvc a').forEach((a,i)=>a.textContent=sName(i))};
 const step=d=>{const c=$('#rail').querySelector('.svc');$('#rail').scrollBy({left:d*(c.offsetWidth+20),behavior:reduce?'auto':'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
@@ -840,13 +890,23 @@ $('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.wr
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;st.items=new Set([b.dataset.item]);if(b.dataset.item==='booth')st.place='event';paint();$('#mesej').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 $('#waText').textContent=WA_SHOW;$$('.waNum').forEach(s=>s.textContent=WA_SHOW);
 
+/* project videos: fetched only when near the screen, play only while visible; posters only for reduced motion or data saver */
+const vids=$$('video.lv'),still=reduce||!!(navigator.connection&&navigator.connection.saveData);
+const setTog=v=>{const b=v.parentNode.querySelector('.vtog');if(!b)return;const p=v.paused;b.innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p?'M4 2l10 6-10 6z':'M4 2h3v12H4zM9 2h3v12H9z'}"/></svg>`;b.setAttribute('aria-label',t(p?'vPlay':'vPause'))};
+const vLoad=v=>{if(!v.getAttribute('src')){v.poster=v.dataset.poster;v.src=v.dataset.src}};
+const vio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!still&&!v.dataset.user){vLoad(v);v.play().catch(()=>{})}}else if(!v.paused)v.pause()}),{threshold:.4});
+const pio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.poster=x.target.dataset.poster;pio.unobserve(x.target)}}),{rootMargin:'900px 0px'});
+vids.forEach(v=>{pio.observe(v);vio.observe(v);v.addEventListener('play',()=>setTog(v));v.addEventListener('pause',()=>setTog(v))});
+document.addEventListener('click',e=>{const b=e.target.closest('.vtog');if(!b)return;const v=b.parentNode.querySelector('video');if(v.paused){delete v.dataset.user;vLoad(v);v.play().catch(()=>{})}else{v.dataset.user='1';v.pause()}});
+
 /* switch language: static text by key, dynamic parts repainted in place */
 const applyLang=l=>{lang=l==='en'?'en':'ms';document.documentElement.lang=lang;
  $$('[data-i]').forEach(e=>{const v=I18N[e.dataset.i];if(v)e.innerHTML=v[L()]});
  $$('[data-i-aria]').forEach(e=>{const v=I18N[e.dataset.iAria];if(v)e.setAttribute('aria-label',v[L()])});
  $$('[data-i-ph]').forEach(e=>{const v=I18N[e.dataset.iPh];if(v)e.setAttribute('placeholder',v[L()])});
+ $$('[data-i-alt]').forEach(e=>{const v=I18N[e.dataset.iAlt];if(v)e.alt=v[L()]});
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
- paintMarq();paintSvc();showAud(audK);paintSeg();paintSpec(curTier);paintFaq();paintChips();$('#mapLabel').textContent=t('peninsula');paint();
+ paintMarq();paintSvc();showAud(audK);paintSeg();paintSpec(curTier);paintFaq();paintChips();$('#mapLabel').textContent=t('peninsula');paint();vids.forEach(setTog);
  try{localStorage.setItem('ecab-lang',lang)}catch(e){}
  try{const u=new URL(location.href);lang==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
  document.dispatchEvent(new CustomEvent('ecab:lang',{detail:lang}))};
