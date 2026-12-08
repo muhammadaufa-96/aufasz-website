@@ -196,7 +196,8 @@ p{margin:0}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 14px;font-size:15px;line-height:1.35;font-weight:600;color:#fff;background:linear-gradient(rgba(5,6,25,0),rgba(5,6,25,.88))}
 .vtog{position:absolute;right:10px;top:10px;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,12,39,.8);color:#fff;display:grid;place-items:center;cursor:pointer}
 .vtog svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:420px){.gal figcaption{font-size:14px;padding:36px 10px 10px}}
 /* process photos */
 .sm{display:flex;gap:12px;margin-top:18px;max-width:460px}
@@ -490,9 +491,13 @@ footer a:hover{color:#fff}
    <figure><img src="assets/projek/g-kaunter-hijau.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g3"></figcaption></figure>
    <figure><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/kaunter-lengkung-poster.webp" data-src="assets/projek/kaunter-lengkung.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button><figcaption data-i="g4"></figcaption></figure>
    <figure><img src="assets/projek/g-mediq.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g5"></figcaption></figure>
+   <figure><img src="assets/projek/g-bench-dental.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g9"></figcaption></figure>
    <figure><img src="assets/projek/g-koridor.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g6"></figcaption></figure>
+   <figure><img src="assets/projek/g-pantri-klinik.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g11"></figcaption></figure>
    <figure><video class="lv" muted loop playsinline preload="none" data-poster="assets/projek/pintu-lengkung-poster.webp" data-src="assets/projek/pintu-lengkung.mp4" width="720" height="1280" aria-hidden="true"></video><button type="button" class="vtog"></button><figcaption data-i="g7"></figcaption></figure>
+   <figure><img src="assets/projek/g-kaunter-led.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g10"></figcaption></figure>
    <figure><img src="assets/projek/g-laluan-lengkung.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g8"></figcaption></figure>
+   <figure><img src="assets/projek/g-kabinet-bawah.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption data-i="g12"></figcaption></figure>
   </div>
  </div>
 </section>
@@ -620,7 +625,7 @@ footer a:hover{color:#fff}
  <div class="wrap legal"><span data-i="legal1">e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295).</span><span data-i="legal2">Warranty tertakluk kepada terma dalam sebut harga.</span></div>
 </footer>
 
-<a class="fab" data-wa href="#mesej" aria-label="WhatsApp e.cabinet"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
+<aside aria-label="WhatsApp e.cabinet"><a class="fab" data-wa href="#mesej" aria-label="WhatsApp e.cabinet"><svg><use href="#wa"/></svg><span>WhatsApp</span></a></aside>
 
 <script>
 {
@@ -666,6 +671,10 @@ const I18N={
  g6:['Panel dinding dan pintu kemasan kayu','Timber-finish wall panels and doors'],
  g7:['Kabinet pantri dengan pintu melengkung','Pantry cabinet with curved doors'],
  g8:['Laluan berbingkai lengkung dengan lampu LED','Arched entrance frame with LED lighting'],
+ g9:['Bench menunggu dan feature wall berpanel, klinik pergigian','Waiting bench and slatted feature wall, dental clinic'],
+ g10:['Kaunter putih dengan lampu LED tersembunyi','White counter with concealed LED strip'],
+ g11:['Kabinet pantri dan sinki, bilik rawatan klinik','Pantry cabinets and sink, clinic treatment room'],
+ g12:['Kabinet bawah dan countertop pantri','Base cabinets and pantry countertop'],
  vPlay:['Main video','Play video'],vPause:['Jeda video','Pause video'],illusTag:['Ilustrasi','Illustration'],conceptTag:['Konsep 3D','3D concept'],
  s3alt:['Lukisan elevation dengan ukuran untuk dinding display butik','Dimensioned elevation drawing for a boutique display wall'],
  s3cap:['Contoh lukisan dengan ukuran yang anda semak sebelum kerja bermula.','A sample dimensioned drawing you review before work starts.'],
@@ -755,8 +764,8 @@ const svcs=[
  ['Kabinet & storan lain','Kabinet pantry, almari fail, rak display dan apa sahaja yang ruang anda perlukan. Rumah kediaman juga boleh, atas permintaan.',P(floor+'<rect x="50" y="40" width="300" height="66" fill="#23266a"/>'+[0,1,2,3].map(i=>`<rect x="${54+i*74}" y="44" width="70" height="58" fill="#2a2e6e"/><rect x="${82+i*74}" y="92" width="14" height="3" fill="#b9bcc6"/>`).join('')+'<rect x="50" y="150" width="300" height="10" fill="url(#chrome)"/><rect x="50" y="160" width="300" height="70" fill="#2a2e6e"/>'+[0,1,2].map(i=>`<rect x="${54+i*99}" y="164" width="95" height="62" fill="#23266a"/><rect x="${92+i*99}" y="172" width="20" height="3" fill="#b9bcc6"/>`).join('')),'Kabinet lain']
 ];
 const svcId=['counter','bench','wall','rack','top','booth','other'];
-const svcImg={counter:'svc-kaunter',wall:'svc-feature-wall',rack:'svc-dispensary',top:'svc-countertop',booth:'svc-booth-konsep',other:'svc-kabinet'};
-const svcTag={bench:'illusTag',booth:'conceptTag'};
+const svcImg={counter:'svc-kaunter',bench:'svc-bench',wall:'svc-feature-wall',rack:'svc-dispensary',top:'svc-countertop',booth:'svc-booth-konsep',other:'svc-kabinet'};
+const svcTag={booth:'conceptTag'};
 const svcEN=[
  ['Reception & payment counter','The face of your premises. Transaction ledge, cash drawers, cable space and hidden LED lighting.','Counter'],
  ['Fixed custom bench','Waiting seating built into the wall to the size of your space, with storage underneath.','Fixed bench'],
