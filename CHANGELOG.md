@@ -1,6 +1,33 @@
 # Changelog
 
+## Phase 2b: Estimator runs on the Enoxin rate card (December 2026, not deployed)
+
+### Changed
+- EZ Estimate and the commercial estimate now price from Enoxin's own rate card (the one behind the staff "Kalkulator Anggaran Enoxin", version `2026-10-15`, built from the BQs of past clinic, office and F&B projects). The engine in `lib/pricing/engine.ts` is a straight port of the staff calculator and gives the same answer in all 2,322 parity cases tried.
+- The rate card stays on the server. `POST /api/estimate` returns only the range, the per-sqft range, totals by work section and the names of items included at no charge. Unit rates, cost factors and margins never reach the browser; the e2e test checks the page bundles for rate-card strings.
+- The rate card is not in this repository (it is public). The server reads it from the `RATE_CARD_JSON` environment variable (JSON or base64) or from the git-ignored `data/ratecard.json`. Without it the API answers 503 and the tool says the estimate is unavailable.
+- The range runs from 15% below to 10% above the rate-card figure. Checked against past standard projects, which landed inside it. Mixed-use, multi-lot and outstation jobs can fall outside, and the page says so.
+- New inputs: finish (Basic / Standard / Premium), what has to come out first, enclosed rooms, and per-type items (toilets, outdoor signboards, three-phase power, dental chairs, X-ray rooms, kitchen hood). Room and item counts are suggested from the floor area and can be changed.
+- Specialist clinics use the GP template and wellness uses the office template; both are flagged "nearest template" on screen. A few F&B and retail rates are still marked as samples in the rate card, and the result says so.
+- "Where the money goes" shows the middle of the range by work section, and "Included at no charge" lists the free items (for clinics: CKAPS submission management, access ramp, CCTV) by name only.
+- Homepage clinic band now asks the same API for its rough range.
+
+### Removed
+- `lib/rates.ts` and the Phase 2a makeover anchor. The RM34,500–43,500 figure came from an example in the LOA template, not from a real project, so it should never have been used. The real project of that size sits inside the new range.
+- The Phase 2a screenshot, which showed the wrong figures.
+
+### Tests
+- Unit: 19 (engine, rounding, templates, ranges, validation, against an invented fixture card in `tests/fixtures/`; one extra sanity check runs when the real card is present). E2E: 63 checks; estimator checks compare the page with the API instead of hard-coding prices.
+
+### Still pending
+- Set `RATE_CARD_JSON` on the hosting platform before launch (not done: no deployment without authorisation).
+- Confirm that showing section totals publicly is fine, or show the range only.
+- Confirm the sample F&B and retail rates; add proper specialist and wellness templates.
+- The RM3,500 promotion and RM35,000 makeover package remain unpublished.
+
 ## Phase 2a: Estimator on real Enoxin data, WhatsApp live (December 2026, not deployed)
+
+> Correction (Phase 2b): the makeover figures below came from the LOA template's worked example, not a real Enoxin price. They were removed in Phase 2b.
 
 ### Changed
 - Rate table moved from `lib/rates.mock.ts` to `lib/rates.ts` (version `2026-12-r1`). Every rate, and every line of the breakdown, now carries its source: Enoxin project, adapted from an Enoxin project, blueprint illustrative, or mock.

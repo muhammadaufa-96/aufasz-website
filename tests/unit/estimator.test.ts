@@ -1,139 +1,117 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { estimate, typicalRooms, formatRM } from "../../lib/estimator.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { estimate, formatRM } from "../../lib/estimator.ts";
+import { price, pyRound, pyRound2, templateInputs, type RateCard } from "../../lib/pricing/engine.ts";
+import { CONDITIONS, INDUSTRIES, SPECS } from "../../lib/pricing/keys.ts";
 
-test("blueprint example: 1,000 sqft GP clinic, Signature → RM85,000–120,000", () => {
-  const r = estimate({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "bare" });
+const card: RateCard = JSON.parse(readFileSync(new URL("../fixtures/ratecard.fixture.json", import.meta.url), "utf8"));
+const gp = card.types[0];
+
+test("pyRound matches Python's half-to-even rounding", () => {
+  assert.equal(pyRound(2.5), 2);
+  assert.equal(pyRound(3.5), 4);
+  assert.equal(pyRound(2.4), 2);
+  assert.equal(pyRound2(2.675), 2.67);
+});
+
+test("template quantities follow area and rooms; room-linked items follow a room override", () => {
+  const t = templateInputs(gp, 1000);
+  assert.equal(t.rooms, 4);
+  assert.equal(t.flooring, 1000);
+  assert.equal(t.doors_standard, 3);
+  assert.equal(templateInputs(gp, 1000, 6).doors_standard, 5);
+  assert.equal(templateInputs(gp, 100).rooms, 1); // min
+});
+
+test("engine: per-unit, per-sqft, choice, minimum charge, FOC excluded, rounded up", () => {
+  const p = price(card, "gp", "mid", templateInputs(gp, 1000));
+  // spc 7,000 + rooms 12,000 + doors 2,400 + demolition 2,500 + piping min 3,000 + toilet 4,000 + signage 10,000
+  assert.equal(p.subtotal, 40_900);
+  assert.equal(p.net, 41_000);
+  assert.equal(p.focValue, 10_000);
+  assert.equal(p.lines.find((l) => l.key === "piping")?.amount, 3_000);
+  assert.equal(p.lines.some((l) => l.key === "loose_items"), false);
+});
+
+test("engine: Asas applies the finish factor only to finish-linked items", () => {
+  const p = price(card, "gp", "asas", templateInputs(gp, 1000));
+  assert.equal(p.subtotal, 6_160 + 10_560 + 2_112 + 2_500 + 3_000 + 4_000 + 10_000);
+  assert.equal(p.net, 39_000);
+});
+
+test("estimate: range is -15% / +10% of the rate-card price, rounded outward", () => {
+  const r = estimate(card, { industry: "gp", areaSqft: 1000, spec: "signature", condition: "light" });
   assert.ok(r.ok);
-  assert.equal(r.min, 85_000);
-  assert.equal(r.max, 120_000);
-  assert.equal(r.rateSource, "blueprint-illustrative");
+  assert.equal(r.min, 34_000); // 41,000 × 0.85 = 34,850
+  assert.equal(r.max, 46_000); // 41,000 × 1.10 = 45,100
+  assert.deepEqual(r.included, ["ckaps"]);
+  assert.deepEqual(
+    r.sections,
+    [
+      { key: "prelim", amount: 2_500 },
+      { key: "wall", amount: 19_000 },
+      { key: "door", amount: 2_400 },
+      { key: "floor", amount: 7_000 },
+      { key: "carpentry", amount: 10_000 },
+    ],
+  );
+  assert.equal(r.defaults.rooms, 4);
+  assert.deepEqual(r.defaults.adjustments, { toilets: 1, signage_outdoor: 1, three_phase: false });
+  assert.equal(r.rateVersion, "fixture-1");
 });
 
-test("blueprint example: 1,500 sqft office, Signature → RM132,000–243,000", () => {
-  const r = estimate({ industry: "office", areaSqft: 1500, spec: "signature", condition: "bare" });
-  assert.ok(r.ok);
-  assert.equal(r.min, 132_000);
-  assert.equal(r.max, 243_000);
+test("estimate: demolition follows the job type", () => {
+  const none = estimate(card, { industry: "gp", areaSqft: 1000, spec: "signature", condition: "none" });
+  const heavy = estimate(card, { industry: "gp", areaSqft: 1000, spec: "signature", condition: "heavy" });
+  assert.ok(none.ok && heavy.ok);
+  assert.ok(none.max < heavy.max);
 });
 
-test("typical room count leaves the total unchanged", () => {
-  const rooms = typicalRooms("gp", 1000);
-  assert.equal(rooms, 5);
-  const a = estimate({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "bare", rooms });
-  assert.ok(a.ok);
-  assert.equal(a.min, 85_000);
-  assert.equal(a.lines.some((l) => l.key === "rooms"), false);
-});
-
-test("more rooms than typical raises the range; density factor is clamped", () => {
-  const more = estimate({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "bare", rooms: 7 });
-  assert.ok(more.ok);
-  assert.equal(more.min, 90_000); // 85,000 × 1.06
-  assert.equal(more.max, 127_500); // 120,000 × 1.06 = 127,200 → rounded up
-  const many = estimate({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "bare", rooms: 40 });
-  assert.ok(many.ok);
-  assert.equal(many.max, 150_000); // clamped at ×1.25
-});
-
-test("condition factor applies to the base before services", () => {
-  const r = estimate({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "existing" });
-  assert.ok(r.ok);
-  assert.equal(r.min, 89_000); // 85,000 × 1.05 = 89,250 → rounded down
-  assert.equal(r.max, 138_000);
-});
-
-test("services add on top: per-sqft, lump and per-unit", () => {
-  const r = estimate({
-    industry: "gp", areaSqft: 1000, spec: "signature", condition: "bare",
-    services: { aircond: true, electrical: true, wetPoints: 3 },
+test("estimate: rooms and adjustments override the template", () => {
+  const base = estimate(card, { industry: "gp", areaSqft: 1000, spec: "signature", condition: "light" });
+  const more = estimate(card, {
+    industry: "gp", areaSqft: 1000, spec: "signature", condition: "light", rooms: 6,
+    adjustments: { toilets: 2, three_phase: true, signage_outdoor: 0 },
   });
-  assert.ok(r.ok);
-  // base 85k–120k + aircond 12k–20k + electrical 6k–14k + 3 wet points 4.5k–9k
-  assert.equal(r.min, 107_500);
-  assert.equal(r.max, 163_000);
+  assert.ok(base.ok && more.ok);
+  // +2 rooms (6,000) +2 doors (1,600) +1 toilet (4,000) +3-phase (5,000) −signage (10,000) = +6,600 → net 48,000
+  assert.equal(more.min, Math.floor((48_000 * 0.85) / 1000) * 1000);
+  assert.equal(more.defaults.rooms, 4); // defaults stay the template's
 });
 
-test("services not offered for the industry are ignored", () => {
-  const r = estimate({ industry: "office", areaSqft: 1500, spec: "signature", condition: "bare", services: { kitchenExhaust: true } });
-  assert.ok(r.ok);
-  assert.equal(r.max, 243_000);
+test("estimate: specialist and wellness borrow another template and say so; sample rates are flagged", () => {
+  const s = estimate(card, { industry: "specialist", areaSqft: 1000, spec: "signature", condition: "light" });
+  const w = estimate(card, { industry: "wellness", areaSqft: 1000, spec: "signature", condition: "light" });
+  assert.ok(s.ok && w.ok);
+  assert.equal(s.adapted, true);
+  assert.equal(w.hasSampleRates, true);
+  assert.equal(s.hasSampleRates, false);
 });
 
-test("invalid input returns field errors instead of a number", () => {
-  const r = estimate({ industry: "gp", areaSqft: 50, spec: "signature", condition: "bare", rooms: -1 });
-  assert.equal(r.ok, false);
-  if (!r.ok) assert.deepEqual(r.errors, ["area", "rooms"]);
-  const nan = estimate({ industry: "gp", areaSqft: Number.NaN, spec: "signature", condition: "bare" });
-  assert.equal(nan.ok, false);
+test("estimate: invalid input and a missing rate card return errors, never a number", () => {
+  const bad = estimate(card, { industry: "gp", areaSqft: 50, spec: "signature", condition: "light", rooms: -1 });
+  assert.equal(bad.ok, false);
+  if (!bad.ok) assert.deepEqual(bad.errors, ["area", "rooms"]);
+  const wrongAdj = estimate(card, { industry: "office", areaSqft: 1000, spec: "signature", condition: "light", adjustments: { xray_rooms: 1 } });
+  assert.ok(!wrongAdj.ok && wrongAdj.errors.includes("adjustments"));
+  const none = estimate(null, { industry: "gp", areaSqft: 1000, spec: "signature", condition: "light" });
+  assert.ok(!none.ok && none.errors.includes("unavailable"));
 });
 
-test("min never exceeds max across all industries, specs and conditions", () => {
-  for (const industry of ["gp", "dental", "aesthetic", "specialist", "retail", "fnb", "office", "wellness"] as const)
-    for (const spec of ["essential", "signature", "premium"] as const)
-      for (const condition of ["bare", "existing", "makeover"] as const)
-        for (const areaSqft of [200, 777, 1400, 20000]) {
-          const r = estimate({ industry, areaSqft, spec, condition, rooms: 0, services: { aircond: true } });
-          assert.ok(r.ok);
-          assert.ok(r.min <= r.max && r.min > 0, `${industry}/${spec}/${condition}/${areaSqft}`);
+test("formatRM uses Malaysian grouping", () => {
+  assert.equal(formatRM(129500), "RM129,500");
+});
+
+const real = new URL("../../data/ratecard.json", import.meta.url);
+test("real rate card (local only): every industry, finish, job type and size gives a sane range", { skip: !existsSync(real) && "data/ratecard.json not present" }, () => {
+  const rc: RateCard = JSON.parse(readFileSync(real, "utf8"));
+  for (const industry of INDUSTRIES)
+    for (const spec of SPECS)
+      for (const condition of CONDITIONS)
+        for (const areaSqft of [200, 800, 1400, 3000, 20000]) {
+          const r = estimate(rc, { industry, areaSqft, spec, condition });
+          assert.ok(r.ok, `${industry}/${spec}/${condition}/${areaSqft}`);
+          assert.ok(r.min > 0 && r.min < r.max, `${industry}/${spec}/${condition}/${areaSqft}`);
         }
-});
-
-test("formatRM", () => {
-  assert.equal(formatRM(85000), "RM85,000");
-});
-
-test("reference project reproduces: 1,400 sqft aesthetic clinic makeover → RM34,500–43,500 incl. SST", () => {
-  const r = estimate({ industry: "aesthetic", areaSqft: 1400, condition: "makeover", rooms: 6 });
-  assert.ok(r.ok);
-  assert.equal(r.min, 34_500);
-  assert.equal(r.max, 43_500);
-  assert.equal(r.rateSource, "enoxin-project");
-  assert.equal(r.sstIncluded, true);
-  assert.equal(r.hasMockLines, false);
-  assert.deepEqual(r.notes, []);
-  assert.deepEqual(r.lines.map((l) => l.key), ["makeover", "design", "ckaps"]);
-});
-
-test("makeover scales with area and ignores the finish level", () => {
-  const a = estimate({ industry: "gp", areaSqft: 1000, condition: "makeover" });
-  const b = estimate({ industry: "gp", areaSqft: 1000, condition: "makeover", spec: "premium" });
-  assert.ok(a.ok && b.ok);
-  // 1,000 × RM22.14–28.57 + RM3,500 → RM25,642–32,071, rounded outward to RM500
-  assert.equal(a.min, 25_500);
-  assert.equal(a.max, 32_500);
-  assert.equal(b.min, a.min);
-  assert.equal(b.max, a.max);
-});
-
-test("commercial makeover drops the CKAPS line and is labelled as adapted", () => {
-  const r = estimate({ industry: "retail", areaSqft: 1400, condition: "makeover" });
-  assert.ok(r.ok);
-  assert.equal(r.min, 32_500);
-  assert.equal(r.max, 41_500);
-  assert.equal(r.rateSource, "enoxin-project-adapted");
-  assert.equal(r.lines.some((l) => l.key === "ckaps"), false);
-});
-
-test("makeover: more rooms than the reference adds a note, not a made-up price", () => {
-  assert.equal(typicalRooms("gp", 1400, "makeover"), 6);
-  const r = estimate({ industry: "gp", areaSqft: 1400, condition: "makeover", rooms: 9 });
-  assert.ok(r.ok);
-  assert.deepEqual(r.notes, ["roomsAboveReference"]);
-  assert.equal(r.min, 34_500);
-});
-
-test("makeover offers only add-ons the reference did not cover; mock add-ons are flagged", () => {
-  const r = estimate({ industry: "dental", areaSqft: 1000, condition: "makeover", services: { aircond: true, dentalServices: 2 } });
-  assert.ok(r.ok);
-  assert.equal(r.lines.some((l) => l.key === "aircond"), false);
-  assert.equal(r.lines.find((l) => l.key === "dentalServices")?.source, "mock");
-  assert.equal(r.hasMockLines, true);
-});
-
-test("full fit-out needs a finish level; makeover does not", () => {
-  const r = estimate({ industry: "gp", areaSqft: 1000, condition: "bare" });
-  assert.equal(r.ok, false);
-  assert.ok(!r.ok && r.errors.includes("spec"));
-  assert.equal(estimate({ industry: "gp", areaSqft: 1000, condition: "makeover" }).ok, true);
 });

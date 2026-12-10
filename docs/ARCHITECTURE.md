@@ -16,22 +16,24 @@ No contact numbers, project photography, reviews, approved rates or CKAPS source
 
 ## 2. Architecture decision
 
-**One Next.js app at the repo root, not a monorepo yet.** The blueprint allows "start simpler if a monorepo is unnecessary". Phase 1 has one frontend and no backend. Pure-logic modules sit in `lib/` with no React imports, so they can move into `packages/estimator` and `packages/knowledge` when e.cabinet gets its own frontend (Phase 5) or the shared API arrives (Phase 3).
+**One Next.js app at the repo root, not a monorepo yet.** The blueprint allows "start simpler if a monorepo is unnecessary". Phase 1 had one frontend and no backend; Phase 2b adds one server route, `POST /api/estimate`, so the rate card never leaves the server. Pure-logic modules sit in `lib/` with no React imports, so they can move into `packages/estimator` and `packages/knowledge` when e.cabinet gets its own frontend (Phase 5) or the shared API arrives (Phase 3).
 
 ```
 app/[lang]/                 EN at "/", BM at "/ms" (rewritten by proxy.ts)
   page.tsx                  /                    commercial master homepage
   healthcare/               /healthcare          ezclinic by Enoxin hub (light "clinic" theme)
     [clinic]/               /healthcare/gp|dental|aesthetic|specialist
-    calculator/             EZ Estimate  (prototype, mock rates)
+    calculator/             EZ Estimate  (Enoxin rate card, priced on the server)
     planner/                EZ Planner   (prototype, conceptual zoning)
     ckaps/                  EZ Check     (prototype, information readiness)
     assistant/              EZ Assistant (prototype, scripted, no AI)
   [industry]/               /retail /fnb /office /wellness
   projects/ estimate/ contact/ ecabinet/ privacy/
+app/api/estimate/           POST: range + section totals from the rate card (server only)
 components/                 UI (server components by default; "use client" only for tools, nav, forms)
 content/                    All copy, EN + BM, typed. No copy hard-coded in components
-lib/                        Pure logic: i18n, site config, estimator, planner, readiness, mock rates
+lib/                        Pure logic: i18n, site config, estimator, pricing engine (no rates), planner, readiness
+data/                       git-ignored: ratecard.json (never committed)
 public/brand/               Official logo files (do not edit)
 tests/unit/                 node:test on lib/ (calculator maths, planner, readiness)
 tests/e2e/                  Playwright smoke: every route × language, nav, tools, screenshots
@@ -96,35 +98,48 @@ Deliberately **not** added in Phase 1, with the reason:
 
 | Tool | Phase 1 behaviour | Not yet |
 |---|---|---|
-| EZ Estimate | Inputs from the blueprint (type, area, condition, spec, rooms, M&E). Returns a range, scope, exclusions and an uncertainty note **before** asking for contact. GP Signature uses the blueprint's illustrative RM85–120/sqft; every other rate is mock | Approved rates, server-side calculation, rate versioning |
+| EZ Estimate | Type, area, finish, removal works, rooms and per-type items. Returns a range, section split, scope, exclusions and an uncertainty note **before** asking for contact. Priced on the server from the Enoxin rate card (Phase 2b, §6.1) | Specialist and wellness templates; confirmed sample rates |
 | EZ Planner | Proportional conceptual zoning diagram (public / clinical / support / circulation) and a list of missing information for professional review | Dimensions, compliance, drawings. Never construction-ready |
 | EZ Check | Information-readiness score for a consultation and a missing-items list | Any regulatory pass/fail or CKAPS judgement |
 | EZ Assistant | Scripted intake (vacant premise? floor plan? clinic type? area?) that hands off to the tools or a human | Any AI or free-text answering |
-| Commercial estimate | Same engine; office Signature uses the blueprint's RM132,000–243,000 for 1,500 sqft (RM88–162/sqft); others mock | Approved rates |
+| Commercial estimate | Same API and rate card (office, retail, F&B; wellness uses the office template) | Confirmed retail / F&B sample rates |
 | Contact | Client-side validated lead brief, pre-filled from tools, with consent. **Nothing is sent or stored** | CRM, WhatsApp, email |
 
-### 6.1 Estimator rate sources (rate table `2026-12-r1`)
+### 6.1 Estimator rate card (Phase 2b)
 
-The estimator has three job types. Each result shows the source of its main rate, whether SST is included, and tags any placeholder line.
+**Source.** Enoxin's rate card from the staff calculator ("Kalkulator Anggaran Enoxin", artifact database key `config/card`), version `2026-10-15`, built from the BQs of past projects. Rates are net selling prices after the usual discount, including SST.
 
-| Job type | Where the rate comes from | Status |
+**Where it lives.** Never in git: the repository is public and the card is commercial data.
+
+| Order | Source | Use |
 |---|---|---|
-| Makeover of an existing clinic | Enoxin LOA & BQ, October 2026: retail-concept aesthetic clinic, about 1,400 sqft, six rooms, existing ceiling / wiring / air-con reused. BQ value RM43,500, contract sum after best discount RM34,500, both including SST. Split into makeover works (RM22.14–28.57/sqft), 2D/3D design RM1,500 and CKAPS management RM2,000 | Real data. One project only, so it scales linearly with area; more rooms than the reference (6 per 1,400 sqft) raise a note, not a made-up price. The client is never named on the site |
-| Makeover of a shop, café, office or gym | The same project without the CKAPS line | Adapted. Labelled "not yet confirmed for this industry" |
-| New fit-out (empty shell, or after strip-out) | GP and office Signature from the blueprint worked examples; everything else mock; strip-out factor and room-density factor mock | Mostly placeholder until management approves a rate card |
-| Add-ons (dental chair services, kitchen exhaust, data cabling, air-con, electrical, wet points) | Mock | Tagged "placeholder" in the breakdown |
+| 1 | `RATE_CARD_JSON` env var, raw JSON or base64 | Hosting (set it in the platform's secret settings) |
+| 2 | `data/ratecard.json` (git-ignored) | Local development |
+| 3 | none | API returns 503, the tool says the estimate is unavailable |
 
-To add a real figure, put it in `lib/rates.ts` with its source, add a unit test that reproduces the source document's total, and bump `RATE_VERSION`.
+To refresh it, export `config/card` from the staff calculator, keep `version`, `asasFactor`, `rounding`, `discount`, `benchmarks`, `types` and `items`, and replace the file or env value. Never copy the `admin/*` keys (cost factors, margins, discount history) or calibration projects into the site.
+
+**How a price is made.** `lib/pricing/engine.ts` ports the staff calculator's engine (same Python-style rounding, item types, FOC items, finish factor, RM1,000 rounding). `lib/estimator.ts` builds the template quantities from the floor area, applies the visitor's choices, and turns the net figure into a range: 85% to 110%, rounded outward to RM1,000. Past standard projects landed inside that band; mixed-use, multi-lot and outstation jobs did not, and the page says so.
+
+**What the browser gets.** Range, per-sqft range, section totals (rounded to RM100), names of free items, the template defaults, flags for "nearest template" and "sample rates", and the rate-card version. No unit rates.
+
+| Website choice | Rate-card mapping |
+|---|---|
+| GP / dental / aesthetic clinic, office, retail, F&B | Same template |
+| Specialist clinic | GP template, flagged "nearest template" |
+| Wellness | Office template, flagged "nearest template" |
+| Basic / Standard / Premium | `asas` / `mid` / `premium` |
+| Nothing / some walls / full old fit-out | no demolition / light / heavy |
 
 ## 7. Missing inputs (management approval gates)
 
-Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`) and `lib/rates.ts` (each rate has a `source`; `mock` ones are tagged on screen).
+Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`). Rates come from the server-side rate card (§6.1).
 
 1. Healthcare brand name (ezclinic is a working name), trademark and domain
 2. Vector (SVG) logo files and a wordmark-only lockup for small sizes; approved hex values and typefaces
 3. Phone, email, address, SSM registration number (WhatsApp 011-5854 7313 confirmed December 2026)
 4. e.cabinet website URL
-5. Approved full fit-out rates per industry and finish, strip-out factor, add-on (M&E) rates, and commercial makeover rates (see §6.1)
+5. `RATE_CARD_JSON` set on the host at launch; confirmation that section totals may be shown publicly; confirmed retail / F&B sample rates; specialist and wellness templates (see §6.1)
 6. Real project photography and before/after pairs, with client permission
 7. Verified reviews (Google Business Profile link)
 8. CKAPS source documents for the knowledge base

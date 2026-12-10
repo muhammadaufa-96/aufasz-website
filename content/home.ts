@@ -58,7 +58,7 @@ export const home = defineContent({
       miniTitle: "Rough cost range",
       miniArea: "Floor area",
       miniType: "Clinic type",
-      miniNote: "Signature finish, empty premise. Mock rates for this preview.",
+      miniNote: "Standard finish, light removal works. From the Enoxin rate card, including SST.",
       miniCta: "Refine in EZ Estimate",
     },
     process: {
@@ -152,7 +152,7 @@ export const home = defineContent({
       miniTitle: "Anggaran kasar",
       miniArea: "Keluasan lantai",
       miniType: "Jenis klinik",
-      miniNote: "Kemasan Signature, premis kosong. Kadar contoh untuk pratonton ini.",
+      miniNote: "Kemasan Standard, kerja roboh ringan. Dari rate card Enoxin, termasuk SST.",
       miniCta: "Perincikan dalam EZ Estimate",
     },
     process: {

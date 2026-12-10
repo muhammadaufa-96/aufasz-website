@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { CLINIC_TYPES, healthcare } from "@/content/healthcare";
 import { home } from "@/content/home";
-import { estimate, formatRM } from "@/lib/estimator";
+import { formatRM } from "@/lib/estimator";
 import { href, type Lang } from "@/lib/i18n";
 import type { ClinicType } from "@/lib/planner";
 import { buttonClass } from "./ui";
+import { useEstimate } from "./tools/useEstimate";
 
 /** Homepage healthcare band: clinic type tabs + a live rough range. Uses the light clinic theme as a preview of /healthcare. */
 export function ClinicBand({ lang }: { lang: Lang }) {
@@ -17,7 +18,8 @@ export function ClinicBand({ lang }: { lang: Lang }) {
   const [area, setArea] = useState(1200);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const id = useId();
-  const r = estimate({ industry: type, areaSqft: area, spec: "signature", condition: "bare" });
+  const est = useEstimate({ industry: type, areaSqft: area, spec: "signature", condition: "light" });
+  const r = est.result;
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -89,11 +91,12 @@ export function ClinicBand({ lang }: { lang: Lang }) {
           className="mt-3 w-full text-clinic"
         />
         <output htmlFor={`${id}-area`} aria-live="polite" className="mt-6 block">
-          {r.ok && (
-            <span className="block font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-bold tabular-nums leading-tight">
-              {formatRM(r.min, lang)} – {formatRM(r.max, lang)}
-            </span>
-          )}
+          <span
+            className={`block font-display text-[clamp(1.45rem,2.3vw,1.85rem)] font-bold tabular-nums leading-tight transition-opacity ${est.status === "loading" ? "opacity-50" : ""}`}
+            data-testid="mini-range"
+          >
+            {r ? `${formatRM(r.min, lang)} – ${formatRM(r.max, lang)}` : "RM–"}
+          </span>
           <span className="mt-1 block text-[0.85rem] text-midnight/70">
             {h.clinics[type].name}. {t.miniNote}
           </span>

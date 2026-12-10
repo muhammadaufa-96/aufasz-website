@@ -1,0 +1,27 @@
+{
+ "_note": "TEST FIXTURE. Invented numbers that exercise the engine. Not Enoxin rates. The real card lives in data/ratecard.json (git-ignored).",
+ "version": "fixture-1",
+ "asasFactor": 0.88,
+ "rounding": 1000,
+ "discount": { "default": 0.05, "team": 0.1, "max": 0.17 },
+ "types": [
+  { "id": "gp", "name": "Clinic", "adjust": 1, "clinic": true, "defaultFinish": "standard",
+    "template": { "rooms": { "per": 250, "min": 1 }, "flooring": { "area": 1 }, "ckaps": true, "demolition": "light",
+                  "doors_standard": { "rooms": -1, "min": 0 }, "toilets": 1, "signage_outdoor": 1, "sink_points": 2 } },
+  { "id": "office", "name": "Office", "adjust": 1, "defaultFinish": "standard",
+    "template": { "rooms": { "per": 400, "min": 1 }, "flooring": { "area": 1 }, "demolition": "light", "kitchen_hood": true } }
+ ],
+ "items": [
+  { "key": "demolition", "input": "demolition", "section": "PRELIMINARY WORKS", "type": "choice", "unit": "Lot", "desc": "d", "rate": { "light": 2500, "heavy": 5000 } },
+  { "key": "ckaps_management", "input": "ckaps", "section": "PRELIMINARY WORKS", "type": "flag", "unit": "Lot", "desc": "c", "rate": { "mid": 10000, "premium": 10000 }, "foc_default": true },
+  { "key": "partition_room", "input": "rooms", "section": "WALL & WET WORKS", "type": "per_unit", "unit": "Room", "desc": "p", "rate": { "mid": 3000, "premium": 5000 }, "finish": true },
+  { "key": "piping", "input": "sink_points", "section": "WALL & WET WORKS", "type": "per_unit_min", "unit": "Point", "desc": "s", "rate": { "mid": 1000, "premium": 1000 }, "min": 3000 },
+  { "key": "toilet", "input": "toilets", "section": "WALL & WET WORKS", "type": "per_unit", "unit": "Toilet", "desc": "t", "rate": { "mid": 4000, "premium": 4000 } },
+  { "key": "door_standard", "input": "doors_standard", "section": "DOOR & GLASS WORKS", "type": "per_unit", "unit": "Door", "desc": "ds", "rate": { "mid": 800, "premium": 1000 }, "finish": true },
+  { "key": "three_phase", "input": "three_phase", "section": "ELECTRICAL & MECHANICAL WORKS", "type": "flag", "unit": "Lot", "desc": "3p", "rate": { "mid": 5000, "premium": 5000 } },
+  { "key": "kitchen_hood", "input": "kitchen_hood", "section": "ELECTRICAL & MECHANICAL WORKS", "type": "flag", "unit": "Lot", "desc": "k", "rate": { "mid": 12000, "premium": 12000 }, "sample": true },
+  { "key": "spc", "input": "flooring", "section": "FLOORING & CEILING WORKS", "type": "per_sqft", "unit": "sqft", "desc": "f", "rate": { "mid": 7, "premium": 10 }, "finish": true },
+  { "key": "signage_outdoor", "input": "signage_outdoor", "section": "SIGNAGE & CARPENTRY WORKS", "type": "per_unit", "unit": "Unit", "desc": "so", "rate": { "mid": 10000, "premium": 10000 } },
+  { "key": "loose_items", "input": "loose_items_cost", "section": "LOOSE ITEMS", "type": "pass_through", "unit": "Lot", "desc": "l", "rate": null, "markup": 0.1 }
+ ]
+}

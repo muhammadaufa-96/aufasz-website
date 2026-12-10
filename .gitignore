@@ -6,3 +6,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 test-results/
+
+# Real Enoxin rate card and calibration data. Never commit: this repository is public.
+/data/*.json

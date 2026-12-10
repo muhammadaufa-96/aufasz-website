@@ -5,7 +5,7 @@ import { common } from "@/content/common";
 import { tools } from "@/content/tools";
 import { formatRM } from "@/lib/estimator";
 import type { Lang } from "@/lib/i18n";
-import type { IndustryKey } from "@/lib/rates";
+import type { IndustryKey } from "@/lib/pricing/keys";
 import { whatsappLink } from "@/lib/site";
 import { buttonClass, Pending } from "../ui";
 import { readParams } from "./fields";

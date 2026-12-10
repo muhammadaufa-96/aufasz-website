@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { common } from "@/content/common";
 import { tools } from "@/content/tools";
-import { AREA_LIMITS, CONDITIONS, estimate, formatRM, offeredServices, typicalRooms } from "@/lib/estimator";
+import { AREA_LIMITS, formatRM, type EstimateInput } from "@/lib/estimator";
 import { href, type Lang } from "@/lib/i18n";
-import { SERVICE_RATES, type ConditionKey, type IndustryKey, type ServiceKey, type SpecKey } from "@/lib/rates";
+import { ADJUST_KIND, ADJUSTABLE, CONDITIONS, SPECS, type AdjustKey, type ConditionKey, type IndustryKey, type SpecKey } from "@/lib/pricing/keys";
 import { whatsappLink } from "@/lib/site";
 import { buttonClass } from "../ui";
 import { Choices, Fieldset, MockNotice, readParams, Stepper, type Accent } from "./fields";
+import { useEstimate } from "./useEstimate";
 
 const HEALTHCARE: IndustryKey[] = ["gp", "dental", "aesthetic", "specialist"];
 const COMMERCIAL: IndustryKey[] = ["retail", "fnb", "office", "wellness"];
@@ -23,9 +23,9 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
   const [industry, setIndustry] = useState<IndustryKey>(list[0]);
   const [areaText, setAreaText] = useState("1000");
   const [spec, setSpec] = useState<SpecKey>("signature");
-  const [condition, setCondition] = useState<ConditionKey>("bare");
-  const [rooms, setRooms] = useState<number | null>(null); // null = follow the typical count
-  const [services, setServices] = useState<Partial<Record<ServiceKey, number>>>({});
+  const [condition, setCondition] = useState<ConditionKey>("light");
+  const [rooms, setRooms] = useState<number | null>(null); // null = follow the rate card template
+  const [adjust, setAdjust] = useState<Partial<Record<AdjustKey, number | boolean>>>({});
 
   useEffect(() => {
     const p = readParams();
@@ -37,40 +37,50 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
 
   const area = Number(areaText);
   const areaValid = Number.isFinite(area) && area >= AREA_LIMITS.min && area <= AREA_LIMITS.max;
-  const makeover = condition === "makeover";
-  const suggestedRooms = typicalRooms(industry, areaValid ? area : 1000, condition);
-  const roomCount = rooms ?? suggestedRooms;
-  const offered = offeredServices(industry, condition);
-  const activeServices = Object.fromEntries(Object.entries(services).filter(([k]) => offered.includes(k as ServiceKey)));
+  const offered = ADJUSTABLE[industry];
 
-  const result = estimate({ industry, areaSqft: area, spec: makeover ? undefined : spec, condition, rooms: roomCount, services: activeServices });
-  const sector = mode;
-  const scope = makeover ? (mode === "healthcare" ? [t.makeoverCkapsScope, ...t.makeoverScope] : t.makeoverScope) : t.scope[sector];
-  const exclusions = makeover ? t.makeoverExclusions : t.exclusions[sector];
-  const lineLabel = (k: string) => (k in t.lines ? t.lines[k as keyof typeof t.lines] : t.serviceNames[k as ServiceKey]);
+  const input: EstimateInput | null = areaValid
+    ? {
+        industry,
+        areaSqft: Math.round(area),
+        spec,
+        condition,
+        ...(rooms !== null && { rooms }),
+        ...(Object.keys(adjust).length > 0 && { adjustments: adjust }),
+      }
+    : null;
+  const est = useEstimate(input);
+  const result = areaValid ? est.result : null;
+  const loading = est.status === "loading";
+  const errorText = !areaValid ? t.errors.area : est.status === "error" ? t.errors[est.error] : null;
 
-  const brief = result.ok
-    ? href(
-        lang,
-        `/contact?from=estimate&industry=${industry}&area=${area}&range=${result.min}-${result.max}${makeover ? "" : `&spec=${spec}`}&condition=${condition}&rooms=${roomCount}`,
-      )
+  const roomCount = rooms ?? result?.defaults.rooms ?? 0;
+  const adjValue = (k: AdjustKey) => adjust[k] ?? result?.defaults.adjustments[k] ?? (ADJUST_KIND[k].kind === "flag" ? false : 0);
+  const resetChoices = () => {
+    setRooms(null);
+    setAdjust({});
+  };
+
+  const brief = result
+    ? href(lang, `/contact?from=estimate&industry=${industry}&area=${Math.round(area)}&range=${result.min}-${result.max}&spec=${spec}&condition=${condition}&rooms=${roomCount}`)
     : href(lang, "/contact");
-
-  const wa = result.ok
+  const wa = result
     ? whatsappLink(
         [
           t.waMessage,
-          `${t.industries[industry]}, ${area} sqft`,
-          t.conditions[condition].label + (makeover ? "" : `, ${t.specs[spec].label}`),
-          `${t.result}: ${formatRM(result.min, lang)} – ${formatRM(result.max, lang)} (${result.rateVersion})`,
+          `${t.industries[industry]}, ${Math.round(area)} sqft, ${t.specs[spec].label}`,
+          `${t.condition} ${t.conditions[condition].label}`,
+          `${t.result}: ${formatRM(result.min, lang)} – ${formatRM(result.max, lang)} (${t.version} ${result.rateVersion})`,
         ].join("\n"),
       )
     : null;
+  const mid = result ? (result.min + result.max) / 2 : 0;
+  const sectionTotal = result ? result.sections.reduce((s, x) => s + x.amount, 0) || 1 : 1;
 
   return (
     <div className="grid gap-10 pb-20 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:pb-0">
       {/* Mobile: the live range stays in view while the visitor answers */}
-      {result.ok && (
+      {result && (
         <a
           href={`#${id}-result`}
           aria-hidden="true"
@@ -87,7 +97,7 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
         </a>
       )}
       <form className="space-y-7" onSubmit={(e) => e.preventDefault()} aria-label={mode === "healthcare" ? t.title : t.commercialTitle}>
-        <MockNotice lang={lang} copy={t.rateNotice} tag={common[lang].pendingApproval} />
+        <MockNotice lang={lang} copy={t.rateNotice} tag={t.rateNotice.tag} />
 
         <Fieldset legend={t.industry}>
           <Choices
@@ -95,7 +105,7 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
             value={industry}
             onChange={(k) => {
               setIndustry(k);
-              setRooms(null);
+              resetChoices();
             }}
             accent={accent}
             columns={4}
@@ -121,7 +131,10 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
               max={AREA_LIMITS.max}
               step={50}
               value={areaText}
-              onChange={(e) => setAreaText(e.target.value)}
+              onChange={(e) => {
+                setAreaText(e.target.value);
+                resetChoices();
+              }}
               aria-invalid={!areaValid}
               aria-label={t.area}
               className="h-12 w-36 rounded-lg border border-midnight/20 bg-white px-4 text-lg font-semibold tabular-nums aria-[invalid=true]:border-[#a12a2a]"
@@ -132,64 +145,63 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
               max={5000}
               step={50}
               value={areaValid ? Math.min(area, 5000) : 1000}
-              onChange={(e) => setAreaText(e.target.value)}
+              onChange={(e) => {
+                setAreaText(e.target.value);
+                resetChoices();
+              }}
               aria-label={t.area}
               className={`min-w-40 flex-1 ${accent === "clinic" ? "text-clinic" : "text-midnight"}`}
             />
           </div>
         </Fieldset>
 
-        <Fieldset legend={t.condition}>
-          <Choices
-            name={`${id}-cond`}
-            value={condition}
-            onChange={(k) => {
-              setCondition(k);
-              setRooms(null);
-            }}
-            accent={accent}
-            options={CONDITIONS.map((k) => ({ key: k, ...t.conditions[k] }))}
-          />
+        <Fieldset legend={t.spec}>
+          <Choices name={`${id}-spec`} value={spec} onChange={setSpec} accent={accent} options={SPECS.map((k) => ({ key: k, ...t.specs[k] }))} />
         </Fieldset>
 
-        <Fieldset legend={t.spec}>
-          {makeover ? (
-            <p className="rounded-lg border border-midnight/15 bg-white px-4 py-3 text-[0.95rem] text-midnight/80">{t.specMakeover}</p>
-          ) : (
-            <Choices name={`${id}-spec`} value={spec} onChange={setSpec} accent={accent} options={(["essential", "signature", "premium"] as const).map((k) => ({ key: k, ...t.specs[k] }))} />
-          )}
+        <Fieldset legend={t.condition}>
+          <Choices name={`${id}-cond`} value={condition} onChange={setCondition} accent={accent} options={CONDITIONS.map((k) => ({ key: k, ...t.conditions[k] }))} />
         </Fieldset>
 
         <Fieldset legend={t.rooms} hint={t.roomsHint}>
           <Stepper id={`${id}-rooms`} value={roomCount} onChange={(n) => setRooms(Math.max(0, Math.min(60, n)))} max={60} label={t.rooms} />
         </Fieldset>
 
-        {offered.length > 0 && (
-        <Fieldset legend={t.services}>
+        <Fieldset legend={t.adjust} hint={t.adjustHint}>
           <ul className="space-y-2">
             {offered.map((k) => {
-              const on = Boolean(services[k]);
-              const perUnit = SERVICE_RATES[k].basis === "perUnit";
+              const kind = ADJUST_KIND[k];
+              const v = adjValue(k);
               return (
-                <li key={k} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-midnight/15 bg-white px-4 py-2.5">
-                  <label className="flex min-h-9 flex-1 cursor-pointer items-center gap-3">
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      onChange={(e) => setServices((s) => ({ ...s, [k]: e.target.checked ? (perUnit ? 2 : 1) : 0 }))}
-                      className={`h-5 w-5 ${accent === "clinic" ? "accent-clinic" : "accent-midnight"}`}
-                    />
-                    <span>{t.serviceNames[k]}</span>
-                  </label>
-                  {on && perUnit && (
-                    <Stepper id={`${id}-${k}`} value={services[k] ?? 1} onChange={(n) => setServices((s) => ({ ...s, [k]: Math.max(1, Math.min(12, n)) }))} min={1} max={12} label={`${t.serviceNames[k]}: ${t.qty}`} />
+                <li key={k} className="flex min-h-14 flex-wrap items-center justify-between gap-3 rounded-lg border border-midnight/15 bg-white px-4 py-2.5">
+                  {kind.kind === "flag" ? (
+                    <label className="flex min-h-9 flex-1 cursor-pointer items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(v)}
+                        onChange={(e) => setAdjust((s) => ({ ...s, [k]: e.target.checked }))}
+                        className={`h-5 w-5 ${accent === "clinic" ? "accent-clinic" : "accent-midnight"}`}
+                      />
+                      <span>{t.adjustNames[k]}</span>
+                    </label>
+                  ) : (
+                    <>
+                      <span className="flex-1">{t.adjustNames[k]}</span>
+                      <Stepper
+                        id={`${id}-${k}`}
+                        value={Number(v)}
+                        onChange={(n) => setAdjust((s) => ({ ...s, [k]: Math.max(0, Math.min(kind.max, n)) }))}
+                        min={0}
+                        max={kind.max}
+                        label={t.adjustNames[k]}
+                      />
+                    </>
                   )}
                 </li>
               );
             })}
           </ul>
         </Fieldset>
-        )}
       </form>
 
       <aside id={`${id}-result`} aria-labelledby={`${id}-result-h`} className="scroll-mt-32 lg:sticky lg:top-40 lg:self-start">
@@ -197,70 +209,73 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
           <h2 id={`${id}-result-h`} className="text-[0.95rem] font-semibold text-silver">
             {t.result}
           </h2>
-          <div aria-live="polite" aria-atomic="true">
-            {result.ok ? (
-              <>
+          <div aria-live="polite" aria-atomic="true" aria-busy={loading}>
+            {errorText ? (
+              <p className="mt-2 text-silver" data-testid="estimate-error">{errorText}</p>
+            ) : result ? (
+              <div className={`transition-opacity ${loading ? "opacity-60" : ""}`}>
                 <p className="metal-text mt-2 font-display text-[clamp(1.6rem,2.5vw,2rem)] font-extrabold leading-tight tabular-nums" data-testid="estimate-range">
                   {formatRM(result.min, lang)} – {formatRM(result.max, lang)}
                 </p>
                 <p className="mt-1 text-[0.92rem] text-silver tabular-nums">
                   {formatRM(result.perSqft.min, lang)} – {formatRM(result.perSqft.max, lang)} {t.perSqft}
                 </p>
-              </>
+              </div>
             ) : (
-              <p className="mt-2 text-silver">{t.errors[result.errors[0]]}</p>
+              <p className="mt-2 text-silver">{t.loading}</p>
             )}
           </div>
-          {result.ok && (
-            <details className="mt-6 border-t border-white/15 pt-4">
-              <summary className="cursor-pointer text-[0.95rem] font-semibold">{t.breakdown}</summary>
-              <table className="mt-3 w-full text-[0.88rem]">
-                <tbody>
-                  {result.lines.map((l) => (
-                    <tr key={l.key} className="border-b border-white/10">
-                      <th scope="row" className="py-2 pr-3 text-left font-normal text-silver">
-                        {lineLabel(l.key)}
-                        {l.source === "mock" && (
-                          <span className="ml-2 inline-block rounded-sm border border-[#e8c77a]/60 px-1 text-[0.72rem] text-[#e8c77a]">{t.placeholderTag}</span>
-                        )}
-                      </th>
-                      <td className="py-2 text-right tabular-nums">
-                        {Math.round(l.min) === Math.round(l.max)
-                          ? formatRM(l.min, lang)
-                          : `${formatRM(l.min, lang)} – ${formatRM(l.max, lang)}`}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </details>
+          {result && !errorText && (
+            <>
+              <details className="mt-6 border-t border-white/15 pt-4">
+                <summary className="cursor-pointer text-[0.95rem] font-semibold">{t.breakdown}</summary>
+                <p className="mt-2 text-[0.82rem] text-silver/80">{t.breakdownNote}</p>
+                <table className="mt-2 w-full text-[0.88rem]">
+                  <tbody>
+                    {result.sections.map((s) => (
+                      <tr key={s.key} className="border-b border-white/10">
+                        <th scope="row" className="py-2 pr-3 text-left font-normal text-silver">{t.sections[s.key]}</th>
+                        <td className="py-2 text-right tabular-nums">{formatRM(Math.round((mid * s.amount) / sectionTotal / 100) * 100, lang)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {result.included.length > 0 && (
+                  <>
+                    <p className="mt-4 text-[0.88rem] font-semibold">{t.includedFree}</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[0.85rem] text-silver" data-testid="estimate-included">
+                      {result.included.map((k) => <li key={k}>{t.includedNames[k]}</li>)}
+                    </ul>
+                  </>
+                )}
+              </details>
+              {(result.adapted || result.hasSampleRates) && (
+                <p className="mt-5 rounded-lg border border-[#e8c77a]/40 bg-white/5 px-4 py-3 text-[0.88rem] text-silver" data-testid="estimate-note">
+                  {[result.adapted && t.adaptedNote, result.hasSampleRates && t.sampleNote].filter(Boolean).join(" ")}
+                </p>
+              )}
+              <p className="mt-5 text-[0.82rem] text-silver/80" data-testid="estimate-source">
+                {t.source} {t.version}: {result.rateVersion}
+              </p>
+            </>
           )}
-          {result.ok && result.notes.length > 0 && (
-            <p className="mt-5 rounded-lg border border-[#e8c77a]/40 bg-white/5 px-4 py-3 text-[0.88rem] text-silver" data-testid="estimate-note">
-              {result.notes.map((n) => t.notes[n]).join(" ")}
-            </p>
-          )}
-          <p className="mt-5 text-[0.82rem] text-silver/80" data-testid="estimate-source">
-            {result.ok ? `${t.source[result.rateSource]} ${result.sstIncluded ? t.sst.included : t.sst.toConfirm}` : t.source.mock} {t.version}:{" "}
-            {result.ok ? result.rateVersion : "—"}
-          </p>
         </div>
 
         <div className="mt-4 grid gap-4 rounded-2xl border border-midnight/12 bg-white p-6 text-[0.92rem]">
           <div>
             <h3 className="font-bold">{t.included}</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{scope.map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{t.scope[mode].map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div>
             <h3 className="font-bold">{t.excluded}</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{exclusions.map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{t.exclusions[mode].map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div>
             <h3 className="font-bold">{t.uncertainty}</h3>
-            <p className="mt-2 text-midnight/80">{makeover ? t.makeoverUncertainty : t.uncertaintyText}</p>
+            <p className="mt-2 text-midnight/80">{t.uncertaintyText}</p>
           </div>
           <p className="border-t border-midnight/10 pt-4 font-medium">{t.next}</p>
-          <Link href={brief} className={`${buttonClass(accent === "clinic" ? "clinic" : "dark")} w-full`} aria-disabled={!result.ok}>
+          <Link href={brief} className={`${buttonClass(accent === "clinic" ? "clinic" : "dark")} w-full`} aria-disabled={!result}>
             {t.toBrief}
           </Link>
           {wa && (

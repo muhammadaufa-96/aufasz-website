@@ -131,36 +131,63 @@ const nbsp = (s) => s.replace(/ /g, " ");
   });
 
   console.log("Tools");
-  await check("EZ Estimate: blueprint example 1,000 sqft GP → RM85,000 – RM120,000", async () => {
+  // Real rates stay out of this public repo: the checks compare the page with the API instead of hard-coding prices.
+  const rangeText = async () => nbsp(await page.getByTestId("estimate-range").textContent());
+  const lowOf = (s) => Number(s.split("–")[0].replace(/[^0-9]/g, ""));
+  const apiRange = async (body) =>
+    page.evaluate(async (b) => {
+      const r = await fetch("/api/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+      return { status: r.status, data: await r.json() };
+    }, body);
+  const fmt = (n) => "RM" + n.toLocaleString("en-MY");
+  await check("EZ Estimate: range comes from the server rate card and matches the API (GP, 1,000 sqft)", async () => {
     await page.goto(url("/healthcare/calculator?type=gp&area=1000"));
-    const range = page.getByTestId("estimate-range");
-    await range.waitFor();
-    assert(nbsp(await range.textContent()) === "RM85,000 – RM120,000", `got ${await range.textContent()}`);
+    await page.getByTestId("estimate-range").waitFor();
+    const { status, data } = await apiRange({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "light" });
+    assert(status === 200 && data.ok, `api ${status}`);
+    await page.waitForFunction((t) => document.querySelector('[data-testid="estimate-range"]')?.textContent?.replace(/\u00a0/g, " ") === t, `${fmt(data.min)} – ${fmt(data.max)}`);
+    const source = await page.getByTestId("estimate-source").textContent();
+    assert(source.includes("Enoxin rate card, including SST") && source.includes(data.rateVersion), `source: ${source}`);
+    await page.locator("summary", { hasText: "Where the money goes" }).click();
+    assert((await page.getByTestId("estimate-included").textContent()).includes("CKAPS submission management"), "CKAPS not listed as included");
   });
-  await check("EZ Estimate: selecting aircond increases the range; invalid area shows an error", async () => {
-    await page.getByLabel("New air-conditioning").check();
-    assert(nbsp(await page.getByTestId("estimate-range").textContent()) === "RM97,000 – RM140,000", `got ${await page.getByTestId("estimate-range").textContent()}`);
+  await check("EZ Estimate: one more toilet raises the range; invalid area shows an error", async () => {
+    const before = lowOf(await rangeText());
+    await page.getByRole("button", { name: "Toilets to refurbish +1" }).click();
+    await page.waitForFunction((b) => Number(document.querySelector('[data-testid="estimate-range"]')?.textContent?.split("–")[0].replace(/[^0-9]/g, "")) > b, before);
     await page.locator('input[type="number"][aria-label="Floor area (sqft)"]').fill("50");
     assert(await page.getByText("Enter a floor area between 200 and 20,000 sqft.").first().isVisible(), "no area error");
     assert((await page.getByTestId("estimate-range").count()) === 0, "range still shown for invalid area");
   });
-  await check("EZ Estimate: makeover uses the Enoxin reference project (1,400 sqft aesthetic → RM34,500 – RM43,500, incl. SST)", async () => {
-    await page.goto(url("/healthcare/calculator?type=aesthetic&area=1400"));
-    await page.locator("label", { hasText: "Makeover of an existing space" }).click();
-    const range = page.getByTestId("estimate-range");
-    await page.waitForFunction(() => document.querySelector('[data-testid="estimate-range"]')?.textContent?.includes("34,500"));
-    assert(nbsp(await range.textContent()) === "RM34,500 – RM43,500", `got ${await range.textContent()}`);
-    const source = await page.getByTestId("estimate-source").textContent();
-    assert(source.includes("completed 2026 Enoxin clinic makeover") && source.includes("Including SST"), `source: ${source}`);
+  await check("EZ Estimate: specialist clinics say they are priced on the GP template; WhatsApp carries the range", async () => {
+    await page.goto(url("/healthcare/calculator?type=specialist&area=1200"));
+    await page.getByTestId("estimate-note").waitFor();
+    assert((await page.getByTestId("estimate-note").textContent()).includes("nearest template"), "no adapted note");
+    const range = await rangeText();
     const wa = await page.getByTestId("estimate-whatsapp").getAttribute("href");
-    assert(wa.startsWith("https://wa.me/601158547313?text="), `whatsapp href ${wa}`);
-    assert(decodeURIComponent(wa).includes("RM34,500"), "WhatsApp message lacks the range");
+    assert(wa.startsWith("https://wa.me/601158547313?text=") && nbsp(decodeURIComponent(wa)).includes(range), `whatsapp href ${wa}`);
   });
-  await check("Commercial estimate: blueprint example 1,500 sqft office → RM132,000 – RM243,000", async () => {
+  await check("Commercial estimate: office 1,500 sqft gets a range from the same rate card", async () => {
     await page.goto(url("/estimate?industry=office&area=1500"));
-    const range = page.getByTestId("estimate-range");
-    await range.waitFor();
-    assert(nbsp(await range.textContent()) === "RM132,000 – RM243,000", `got ${await range.textContent()}`);
+    await page.getByTestId("estimate-range").waitFor();
+    const { data } = await apiRange({ industry: "office", areaSqft: 1500, spec: "signature", condition: "light" });
+    await page.waitForFunction((t) => document.querySelector('[data-testid="estimate-range"]')?.textContent?.replace(/\u00a0/g, " ") === t, `${fmt(data.min)} – ${fmt(data.max)}`);
+  });
+  await check("Estimate API validates input and the rate card never reaches the browser", async () => {
+    // From Node, not the page, so the deliberate 422 does not count as a browser console error.
+    const res = await fetch(url("/api/estimate"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ industry: "gp", areaSqft: 50, spec: "x", condition: "light", adjustments: { xray_rooms: 1 } }) });
+    const bad = { status: res.status, data: await res.json() };
+    assert(bad.status === 422 && bad.data.errors.includes("area") && bad.data.errors.includes("spec"), `got ${bad.status}`);
+    assert(!JSON.stringify((await apiRange({ industry: "gp", areaSqft: 1000, spec: "signature", condition: "light" })).data).includes("unitRate"), "unit rates in response");
+    const scripts = await page.evaluate(() => [...document.scripts].map((s) => s.src).filter(Boolean));
+    for (const src of scripts) {
+      const js = await (await fetch(src)).text();
+      for (const needle of ["Gypsum board partition", "asasFactor", "ckaps_management"]) assert(!js.includes(needle), `${needle} found in ${src}`);
+    }
+  });
+  await check("Homepage clinic band shows a live range from the API", async () => {
+    await page.goto(url("/"));
+    await page.waitForFunction(() => /RM\d/.test(document.querySelector('[data-testid="mini-range"]')?.textContent ?? ""));
   });
   await check("EZ Planner: 1,400 sqft GP sketch flags items for professional review", async () => {
     await page.goto(url("/healthcare/planner?type=gp"));
@@ -186,6 +213,7 @@ const nbsp = (s) => s.replace(/ /g, " ");
   });
   await check("Estimate → contact carries the brief over", async () => {
     await page.goto(url("/healthcare/calculator?type=gp&area=1000"));
+    await page.getByTestId("estimate-range").waitFor();
     await page.getByRole("link", { name: "Send as project brief" }).click();
     await page.waitForURL("**/contact?**");
     await page.getByText("Brought over from the tool you used:").waitFor({ timeout: 5000 });

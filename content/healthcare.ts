@@ -55,7 +55,7 @@ export const healthcare = defineContent<{
     tools: {
       calculator: {
         name: "EZ Estimate",
-        does: "Clinic type, area, makeover or new fit-out, finish, rooms and M&E give you an indicative range with scope and exclusions.",
+        does: "Clinic type, area, finish, rooms and removal works give you an indicative range from our rate card, with scope and exclusions.",
         doesNot: "It is not a quotation. The final price comes after a site visit.",
         cta: "Estimate my clinic",
       },
@@ -163,7 +163,7 @@ export const healthcare = defineContent<{
     tools: {
       calculator: {
         name: "EZ Estimate",
-        does: "Jenis klinik, keluasan, makeover atau fit-out baharu, kemasan, bilik dan M&E memberi julat indikatif berserta skop dan pengecualian.",
+        does: "Jenis klinik, keluasan, kemasan, bilik dan kerja roboh memberi julat indikatif dari rate card kami, berserta skop dan pengecualian.",
         doesNot: "Ini bukan sebut harga. Harga akhir diberi lepas lawatan tapak.",
         cta: "Anggar klinik saya",
       },
