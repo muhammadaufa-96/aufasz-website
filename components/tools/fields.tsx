@@ -85,11 +85,11 @@ export function Stepper({ id, value, onChange, min = 0, max = 12, label }: { id:
   );
 }
 
-export function MockNotice({ lang }: { lang: Lang }) {
-  const t = tools[lang].mockBanner;
+export function MockNotice({ lang, copy, tag }: { lang: Lang; copy?: { title: string; text: string }; tag?: string }) {
+  const t = copy ?? tools[lang].mockBanner;
   return (
     <div role="note" className="flex gap-3 rounded-xl border border-dashed border-warn/50 bg-[#fff8e8] px-5 py-4 text-[0.92rem] text-[#5b3d00]">
-      <span className="mt-0.5 inline-flex h-5 shrink-0 items-center rounded-sm bg-warn px-1.5 text-[0.72rem] font-bold text-white">{common[lang].mock}</span>
+      <span className="mt-0.5 inline-flex h-5 shrink-0 items-center rounded-sm bg-warn px-1.5 text-[0.72rem] font-bold text-white">{tag ?? common[lang].mock}</span>
       <p>
         <span className="font-semibold">{t.title}.</span> {t.text}
       </p>

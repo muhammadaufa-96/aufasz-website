@@ -57,7 +57,7 @@ Tools accept query parameters so they can link to each other, e.g. `/healthcare/
 app/[lang]/        Pages (Next.js App Router). proxy.ts maps "/" → /en and serves /ms
 components/        UI. components/tools/ holds the interactive tools
 content/           All copy, English and BM, type-checked to the same shape
-lib/               Pure logic with unit tests: estimator, planner, readiness, mock rates, i18n, site facts
+lib/               Pure logic with unit tests: estimator, planner, readiness, sourced rate table, i18n, site facts
 public/brand/      Official Enoxin logo files (unchanged)
 tests/unit/        node:test unit tests
 tests/e2e/         Playwright smoke test
@@ -67,7 +67,7 @@ tests/e2e/         Playwright smoke test
 
 Everything that needs management approval is labelled on screen and kept in one place:
 
-- `lib/site.ts`: WhatsApp, phone, email, address, SSM number, e.cabinet URL, production domain, site-visit fee confirmation, healthcare brand name
-- `lib/rates.mock.ts`: calculator rates (two come from the blueprint's illustrative examples, the rest are mock)
+- `lib/site.ts`: phone, email, address, SSM number, e.cabinet URL, production domain, site-visit fee confirmation, healthcare brand name (WhatsApp 011-5854 7313 is set)
+- `lib/rates.ts`: calculator rates. Makeover rates come from a real 2026 Enoxin LOA & BQ; the GP and office Signature fit-out rates come from the blueprint; every other fit-out rate and all add-on rates are still mock and tagged on screen
 
 The full list is in [`docs/ARCHITECTURE.md` §7](docs/ARCHITECTURE.md#7-missing-inputs-management-approval-gates).

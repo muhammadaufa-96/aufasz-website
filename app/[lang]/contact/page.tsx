@@ -6,7 +6,7 @@ import { pages } from "@/content/pages";
 import { tools } from "@/content/tools";
 import { isLang, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -21,10 +21,20 @@ export default async function Page({ params }: Props) {
   const t = tools[lang].contact;
   const p = pages[lang].contact;
   const pending = common[lang].footer.pending;
-  const row = (label: string, value: string | null) => (
+  const row = (label: string, value: string | null, link?: string | null) => (
     <div className="border-b border-midnight/10 py-3">
       <dt className="text-[0.88rem] text-midnight/70">{label}</dt>
-      <dd className="mt-1">{value ?? <Pending tone="light">{pending}</Pending>}</dd>
+      <dd className="mt-1">
+        {value === null ? (
+          <Pending tone="light">{pending}</Pending>
+        ) : link ? (
+          <a href={link} className="font-semibold text-clinic-deep underline underline-offset-4" rel="noopener noreferrer" target="_blank">
+            {value}
+          </a>
+        ) : (
+          value
+        )}
+      </dd>
     </div>
   );
   return (
@@ -34,7 +44,7 @@ export default async function Page({ params }: Props) {
         <aside>
           <h2 className="text-xl font-bold">{p.direct}</h2>
           <dl className="mt-3">
-            {row("WhatsApp", site.whatsapp)}
+            {row("WhatsApp", site.whatsapp ? site.whatsappDisplay : null, whatsappLink())}
             {row(p.phone, site.phone)}
             {row(p.email, site.email)}
             {row(p.address, site.address)}

@@ -9,8 +9,10 @@ export const site = {
   ssm: null as string | null,
   /** PLACEHOLDER: canonical production domain. Used for sitemap, canonical URLs and hreflang. */
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  /** PLACEHOLDER: WhatsApp Business number in international format without "+", e.g. "60123456789" */
-  whatsapp: null as string | null,
+  /** WhatsApp, international format without "+". Confirmed by Aufa, December 2026. */
+  whatsapp: "601158547313" as string | null,
+  /** The same number as Malaysians write it. */
+  whatsappDisplay: "011-5854 7313",
   /** PLACEHOLDER */
   phone: null as string | null,
   /** PLACEHOLDER */
@@ -25,7 +27,9 @@ export const site = {
   healthcareBrandConfirmed: false,
 } as const;
 
-export function whatsappLink(message: string): string | null {
+/** wa.me link, optionally with a prefilled message. Returns null while the number is unset. */
+export function whatsappLink(message?: string): string | null {
   if (!site.whatsapp) return null;
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+  const base = `https://wa.me/${site.whatsapp}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { common } from "@/content/common";
 import { tools } from "@/content/tools";
-import { AREA_LIMITS, estimate, formatRM, typicalRooms } from "@/lib/estimator";
+import { AREA_LIMITS, CONDITIONS, estimate, formatRM, offeredServices, typicalRooms } from "@/lib/estimator";
 import { href, type Lang } from "@/lib/i18n";
-import { INDUSTRY_RATES, SERVICE_RATES, type ConditionKey, type IndustryKey, type ServiceKey, type SpecKey } from "@/lib/rates.mock";
+import { SERVICE_RATES, type ConditionKey, type IndustryKey, type ServiceKey, type SpecKey } from "@/lib/rates";
+import { whatsappLink } from "@/lib/site";
 import { buttonClass } from "../ui";
 import { Choices, Fieldset, MockNotice, readParams, Stepper, type Accent } from "./fields";
 
@@ -35,21 +37,35 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
 
   const area = Number(areaText);
   const areaValid = Number.isFinite(area) && area >= AREA_LIMITS.min && area <= AREA_LIMITS.max;
-  const suggestedRooms = typicalRooms(industry, areaValid ? area : 1000);
+  const makeover = condition === "makeover";
+  const suggestedRooms = typicalRooms(industry, areaValid ? area : 1000, condition);
   const roomCount = rooms ?? suggestedRooms;
-  const offered = INDUSTRY_RATES[industry].services;
+  const offered = offeredServices(industry, condition);
   const activeServices = Object.fromEntries(Object.entries(services).filter(([k]) => offered.includes(k as ServiceKey)));
 
-  const result = estimate({ industry, areaSqft: area, spec, condition, rooms: roomCount, services: activeServices });
+  const result = estimate({ industry, areaSqft: area, spec: makeover ? undefined : spec, condition, rooms: roomCount, services: activeServices });
   const sector = mode;
+  const scope = makeover ? (mode === "healthcare" ? [t.makeoverCkapsScope, ...t.makeoverScope] : t.makeoverScope) : t.scope[sector];
+  const exclusions = makeover ? t.makeoverExclusions : t.exclusions[sector];
   const lineLabel = (k: string) => (k in t.lines ? t.lines[k as keyof typeof t.lines] : t.serviceNames[k as ServiceKey]);
 
   const brief = result.ok
     ? href(
         lang,
-        `/contact?from=estimate&industry=${industry}&area=${area}&range=${result.min}-${result.max}&spec=${spec}&condition=${condition}&rooms=${roomCount}`,
+        `/contact?from=estimate&industry=${industry}&area=${area}&range=${result.min}-${result.max}${makeover ? "" : `&spec=${spec}`}&condition=${condition}&rooms=${roomCount}`,
       )
     : href(lang, "/contact");
+
+  const wa = result.ok
+    ? whatsappLink(
+        [
+          t.waMessage,
+          `${t.industries[industry]}, ${area} sqft`,
+          t.conditions[condition].label + (makeover ? "" : `, ${t.specs[spec].label}`),
+          `${t.result}: ${formatRM(result.min, lang)} – ${formatRM(result.max, lang)} (${result.rateVersion})`,
+        ].join("\n"),
+      )
+    : null;
 
   return (
     <div className="grid gap-10 pb-20 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:pb-0">
@@ -71,7 +87,7 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
         </a>
       )}
       <form className="space-y-7" onSubmit={(e) => e.preventDefault()} aria-label={mode === "healthcare" ? t.title : t.commercialTitle}>
-        <MockNotice lang={lang} />
+        <MockNotice lang={lang} copy={t.rateNotice} tag={common[lang].pendingApproval} />
 
         <Fieldset legend={t.industry}>
           <Choices
@@ -123,24 +139,32 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
           </div>
         </Fieldset>
 
-        <Fieldset legend={t.spec}>
-          <Choices name={`${id}-spec`} value={spec} onChange={setSpec} accent={accent} options={(["essential", "signature", "premium"] as const).map((k) => ({ key: k, ...t.specs[k] }))} />
-        </Fieldset>
-
         <Fieldset legend={t.condition}>
           <Choices
             name={`${id}-cond`}
             value={condition}
-            onChange={setCondition}
+            onChange={(k) => {
+              setCondition(k);
+              setRooms(null);
+            }}
             accent={accent}
-            options={(["bare", "existing", "sameUse"] as const).map((k) => ({ key: k, ...t.conditions[k] }))}
+            options={CONDITIONS.map((k) => ({ key: k, ...t.conditions[k] }))}
           />
+        </Fieldset>
+
+        <Fieldset legend={t.spec}>
+          {makeover ? (
+            <p className="rounded-lg border border-midnight/15 bg-white px-4 py-3 text-[0.95rem] text-midnight/80">{t.specMakeover}</p>
+          ) : (
+            <Choices name={`${id}-spec`} value={spec} onChange={setSpec} accent={accent} options={(["essential", "signature", "premium"] as const).map((k) => ({ key: k, ...t.specs[k] }))} />
+          )}
         </Fieldset>
 
         <Fieldset legend={t.rooms} hint={t.roomsHint}>
           <Stepper id={`${id}-rooms`} value={roomCount} onChange={(n) => setRooms(Math.max(0, Math.min(60, n)))} max={60} label={t.rooms} />
         </Fieldset>
 
+        {offered.length > 0 && (
         <Fieldset legend={t.services}>
           <ul className="space-y-2">
             {offered.map((k) => {
@@ -165,6 +189,7 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
             })}
           </ul>
         </Fieldset>
+        )}
       </form>
 
       <aside id={`${id}-result`} aria-labelledby={`${id}-result-h`} className="scroll-mt-32 lg:sticky lg:top-40 lg:self-start">
@@ -193,9 +218,16 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
                 <tbody>
                   {result.lines.map((l) => (
                     <tr key={l.key} className="border-b border-white/10">
-                      <th scope="row" className="py-2 pr-3 text-left font-normal text-silver">{lineLabel(l.key)}</th>
+                      <th scope="row" className="py-2 pr-3 text-left font-normal text-silver">
+                        {lineLabel(l.key)}
+                        {l.source === "mock" && (
+                          <span className="ml-2 inline-block rounded-sm border border-[#e8c77a]/60 px-1 text-[0.72rem] text-[#e8c77a]">{t.placeholderTag}</span>
+                        )}
+                      </th>
                       <td className="py-2 text-right tabular-nums">
-                        {formatRM(Math.round(l.min), lang)} – {formatRM(Math.round(l.max), lang)}
+                        {Math.round(l.min) === Math.round(l.max)
+                          ? formatRM(l.min, lang)
+                          : `${formatRM(l.min, lang)} – ${formatRM(l.max, lang)}`}
                       </td>
                     </tr>
                   ))}
@@ -203,28 +235,39 @@ export function EstimateTool({ lang, mode }: { lang: Lang; mode: "healthcare" | 
               </table>
             </details>
           )}
-          <p className="mt-5 text-[0.82rem] text-steel">
-            {result.ok ? t.source[result.rateSource] : t.source.mock} {t.version}: {result.ok ? result.rateVersion : "—"}
+          {result.ok && result.notes.length > 0 && (
+            <p className="mt-5 rounded-lg border border-[#e8c77a]/40 bg-white/5 px-4 py-3 text-[0.88rem] text-silver" data-testid="estimate-note">
+              {result.notes.map((n) => t.notes[n]).join(" ")}
+            </p>
+          )}
+          <p className="mt-5 text-[0.82rem] text-silver/80" data-testid="estimate-source">
+            {result.ok ? `${t.source[result.rateSource]} ${result.sstIncluded ? t.sst.included : t.sst.toConfirm}` : t.source.mock} {t.version}:{" "}
+            {result.ok ? result.rateVersion : "—"}
           </p>
         </div>
 
         <div className="mt-4 grid gap-4 rounded-2xl border border-midnight/12 bg-white p-6 text-[0.92rem]">
           <div>
             <h3 className="font-bold">{t.included}</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{t.scope[sector].map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{scope.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div>
             <h3 className="font-bold">{t.excluded}</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{t.exclusions[sector].map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-midnight/80">{exclusions.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div>
             <h3 className="font-bold">{t.uncertainty}</h3>
-            <p className="mt-2 text-midnight/80">{t.uncertaintyText}</p>
+            <p className="mt-2 text-midnight/80">{makeover ? t.makeoverUncertainty : t.uncertaintyText}</p>
           </div>
           <p className="border-t border-midnight/10 pt-4 font-medium">{t.next}</p>
           <Link href={brief} className={`${buttonClass(accent === "clinic" ? "clinic" : "dark")} w-full`} aria-disabled={!result.ok}>
             {t.toBrief}
           </Link>
+          {wa && (
+            <a href={wa} className={`${buttonClass("dark", "ghost")} w-full`} rel="noopener noreferrer" target="_blank" data-testid="estimate-whatsapp">
+              {t.askWhatsapp}
+            </a>
+          )}
         </div>
       </aside>
     </div>

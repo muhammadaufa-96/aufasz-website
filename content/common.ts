@@ -3,7 +3,7 @@ import { defineContent } from "@/lib/i18n";
 export const common = defineContent({
   en: {
     skip: "Skip to content",
-    banner: "Development preview. Prices are mock figures and some content is waiting for approval.",
+    banner: "Development preview. Some prices are still placeholders and some content is waiting for approval.",
     nav: {
       healthcare: "Healthcare",
       commercial: "Commercial",
@@ -45,7 +45,7 @@ export const common = defineContent({
   },
   ms: {
     skip: "Langkau ke kandungan",
-    banner: "Pratonton pembangunan. Harga ialah angka contoh dan sebahagian kandungan masih menunggu kelulusan.",
+    banner: "Pratonton pembangunan. Sebahagian harga masih pemegang tempat dan sebahagian kandungan masih menunggu kelulusan.",
     nav: {
       healthcare: "Kesihatan",
       commercial: "Komersial",

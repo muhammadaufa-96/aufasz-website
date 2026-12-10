@@ -103,15 +103,28 @@ Deliberately **not** added in Phase 1, with the reason:
 | Commercial estimate | Same engine; office Signature uses the blueprint's RM132,000–243,000 for 1,500 sqft (RM88–162/sqft); others mock | Approved rates |
 | Contact | Client-side validated lead brief, pre-filled from tools, with consent. **Nothing is sent or stored** | CRM, WhatsApp, email |
 
+### 6.1 Estimator rate sources (rate table `2026-12-r1`)
+
+The estimator has three job types. Each result shows the source of its main rate, whether SST is included, and tags any placeholder line.
+
+| Job type | Where the rate comes from | Status |
+|---|---|---|
+| Makeover of an existing clinic | Enoxin LOA & BQ, October 2026: retail-concept aesthetic clinic, about 1,400 sqft, six rooms, existing ceiling / wiring / air-con reused. BQ value RM43,500, contract sum after best discount RM34,500, both including SST. Split into makeover works (RM22.14–28.57/sqft), 2D/3D design RM1,500 and CKAPS management RM2,000 | Real data. One project only, so it scales linearly with area; more rooms than the reference (6 per 1,400 sqft) raise a note, not a made-up price. The client is never named on the site |
+| Makeover of a shop, café, office or gym | The same project without the CKAPS line | Adapted. Labelled "not yet confirmed for this industry" |
+| New fit-out (empty shell, or after strip-out) | GP and office Signature from the blueprint worked examples; everything else mock; strip-out factor and room-density factor mock | Mostly placeholder until management approves a rate card |
+| Add-ons (dental chair services, kitchen exhaust, data cabling, air-con, electrical, wet points) | Mock | Tagged "placeholder" in the breakdown |
+
+To add a real figure, put it in `lib/rates.ts` with its source, add a unit test that reproduces the source document's total, and bump `RATE_VERSION`.
+
 ## 7. Missing inputs (management approval gates)
 
-Placeholders live in `lib/site.ts` and `lib/rates.mock.ts`, each marked `PLACEHOLDER` or `MOCK`.
+Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`) and `lib/rates.ts` (each rate has a `source`; `mock` ones are tagged on screen).
 
 1. Healthcare brand name (ezclinic is a working name), trademark and domain
 2. Vector (SVG) logo files and a wordmark-only lockup for small sizes; approved hex values and typefaces
-3. Phone / WhatsApp Business number, email, address, SSM registration number
+3. Phone, email, address, SSM registration number (WhatsApp 011-5854 7313 confirmed December 2026)
 4. e.cabinet website URL
-5. Approved calculator rate tables per industry, specification and condition
+5. Approved full fit-out rates per industry and finish, strip-out factor, add-on (M&E) rates, and commercial makeover rates (see §6.1)
 6. Real project photography and before/after pairs, with client permission
 7. Verified reviews (Google Business Profile link)
 8. CKAPS source documents for the knowledge base

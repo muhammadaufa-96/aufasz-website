@@ -1,5 +1,23 @@
 # Changelog
 
+## Phase 2a: Estimator on real Enoxin data, WhatsApp live (December 2026, not deployed)
+
+### Changed
+- Rate table moved from `lib/rates.mock.ts` to `lib/rates.ts` (version `2026-12-r1`). Every rate, and every line of the breakdown, now carries its source: Enoxin project, adapted from an Enoxin project, blueprint illustrative, or mock.
+- New job type "Makeover of an existing space", priced from a real 2026 Enoxin LOA & BQ (1,400 sqft aesthetic clinic makeover with CKAPS management, RM34,500 contract sum to RM43,500 BQ value, including SST). The reference project reproduces exactly. The client is not named anywhere.
+- "Same type of business before" (a mock 5–20% discount on a full fit-out) is replaced by the makeover option, because the real project showed a makeover costs about a quarter of a new fit-out, not 80–95% of it.
+- Makeover results show their own scope and exclusions, taken from the LOA (toilets, medical/IT equipment, CCTV/data, full rewiring and authority fees excluded), skip the finish level, and note when the room count is above the reference.
+- Ranges round outward to RM500 (was RM1,000) so real totals are not distorted.
+- Placeholder lines are tagged in the breakdown; the result says whether SST is included.
+
+### Added
+- WhatsApp 011-5854 7313 (`601158547313`): click-to-chat in the footer and on the contact page, "Send on WhatsApp" with the prepared brief, and "Ask about this estimate on WhatsApp" with the range prefilled. Nothing is sent automatically; the visitor's own WhatsApp opens.
+- Unit tests: 24 (6 new for the makeover path). Playwright smoke: 61 checks (makeover reference range, WhatsApp links).
+
+### Still pending
+- Approved full fit-out rates per industry and finish; add-on (M&E) rates; commercial makeover confirmation. More past LOAs would turn the single makeover reference into a proper range by size.
+- Blueprint rule: the RM3,500 promotion and RM35,000 makeover package stay unpublished. The estimator shows the RM1,500 design and RM2,000 CKAPS lines as parts of an estimate, not as a promotion; confirm this is acceptable before launch.
+
 ## Phase 1: Foundation (December 2026, development preview, not deployed)
 
 ### Added

@@ -3,16 +3,26 @@ import Link from "next/link";
 import { common } from "@/content/common";
 import { INDUSTRIES } from "@/content/industries";
 import { href, type Lang } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { Container, Pending } from "./ui";
 
 export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: string }) {
   const t = common[lang];
   const f = t.footer;
-  const contactRow = (label: string, value: string | null) => (
+  const contactRow = (label: string, value: string | null, link?: string | null) => (
     <li className="flex flex-wrap items-center gap-2">
       <span className="text-steel">{label}</span>
-      {value ? <span>{value}</span> : <Pending>{f.pending}</Pending>}
+      {value ? (
+        link ? (
+          <a href={link} className="text-white underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">
+            {value}
+          </a>
+        ) : (
+          <span>{value}</span>
+        )
+      ) : (
+        <Pending>{f.pending}</Pending>
+      )}
     </li>
   );
 
@@ -42,7 +52,7 @@ export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
         <div>
           <p className="text-[0.85rem] text-steel">{f.contact}</p>
           <ul className="mt-3 space-y-2 text-[0.95rem]">
-            {contactRow("WhatsApp", site.whatsapp)}
+            {contactRow("WhatsApp", site.whatsapp ? site.whatsappDisplay : null, whatsappLink())}
             {contactRow(lang === "en" ? "Phone" : "Telefon", site.phone)}
             {contactRow(lang === "en" ? "Email" : "E-mel", site.email)}
           </ul>

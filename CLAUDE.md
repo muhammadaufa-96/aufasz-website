@@ -13,7 +13,7 @@ This repo is the Enoxin digital ecosystem: a commercial-first master website wit
 ## Non-negotiables
 
 - **Commercial first, healthcare led.** About 60% of homepage editorial weight goes to healthcare (15% retail/boutique, 10% F&B, 10% office, 5% other). Retail, F&B, office and wellness must always stay visible and one click away. Never turn the master site into a healthcare-only brand.
-- **Never fabricate.** No invented projects, photos, testimonials, reviews, prices, rates, regulatory requirements, timelines, certifications or company facts. Missing facts go in `lib/site.ts` or `lib/rates.mock.ts`, marked `PLACEHOLDER` or `MOCK`, and are visibly labelled on screen.
+- **Never fabricate.** No invented projects, photos, testimonials, reviews, prices, rates, regulatory requirements, timelines, certifications or company facts. Missing facts go in `lib/site.ts` or `lib/rates.ts`, marked `PLACEHOLDER` or with `source: "mock"`, and are visibly labelled on screen. Every rate carries its source; never relabel a mock rate as real without a signed LOA/BQ or an approved rate card. Never name a client or show a single project's documents on the site.
 - **CKAPS honesty.** Tools never give regulatory pass/fail, never promise CKAPS/KKM approval, and concept layouts are never "construction-ready" or "approved drawings". Say when something depends on CKAPS, council, Bomba or TNB.
 - **Estimate ≠ quotation.** Every number is an indicative range with scope, exclusions and uncertainty, shown before asking for contact details. Final price comes only after a site visit.
 - **Official brand assets only.** Use `public/brand/*` unchanged. No recolouring, cropping or re-typing the logo. ezclinic is a working name.

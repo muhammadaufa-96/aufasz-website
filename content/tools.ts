@@ -1,5 +1,5 @@
 import { defineContent } from "@/lib/i18n";
-import type { ConditionKey, IndustryKey, ServiceKey, SpecKey } from "@/lib/rates.mock";
+import type { ConditionKey, IndustryKey, ServiceKey, SpecKey } from "@/lib/rates";
 import type { PlannerFlag, RoomKind, Zone } from "@/lib/planner";
 import type { ReadinessKey, ReadinessLevel } from "@/lib/readiness";
 
@@ -29,17 +29,28 @@ export const tools = defineContent<{
     result: string;
     perSqft: string;
     breakdown: string;
-    lines: Record<"base" | "condition" | "rooms", string>;
+    specMakeover: string;
+    lines: Record<"base" | "makeover" | "design" | "ckaps" | "condition" | "rooms", string>;
+    placeholderTag: string;
+    notes: { roomsAboveReference: string };
+    sst: { included: string; toConfirm: string };
+    makeoverScope: string[];
+    makeoverCkapsScope: string;
+    makeoverExclusions: string[];
+    makeoverUncertainty: string;
+    rateNotice: { title: string; text: string };
     included: string;
     excluded: string;
     uncertainty: string;
     scope: { healthcare: string[]; commercial: string[] };
     exclusions: { healthcare: string[]; commercial: string[] };
     uncertaintyText: string;
-    source: { "blueprint-illustrative": string; mock: string };
+    source: Record<"enoxin-project" | "enoxin-project-adapted" | "blueprint-illustrative" | "mock", string>;
     version: string;
     next: string;
     toBrief: string;
+    askWhatsapp: string;
+    waMessage: string;
     errors: Record<"industry" | "area" | "spec" | "condition" | "rooms", string>;
   };
   planner: {
@@ -157,11 +168,11 @@ export const tools = defineContent<{
         signature: { label: "Signature", hint: "Our usual standard, with feature details" },
         premium: { label: "Premium", hint: "Custom joinery and premium materials" },
       },
-      condition: "Premise condition",
+      condition: "What kind of job is it?",
       conditions: {
-        bare: { label: "Empty shell", hint: "Nothing inside yet" },
-        existing: { label: "Old fit-out to remove", hint: "Demolition comes first" },
-        sameUse: { label: "Same type of business before", hint: "Some parts may be reused" },
+        bare: { label: "New fit-out, empty shell", hint: "Nothing inside yet" },
+        existing: { label: "New fit-out, old one removed", hint: "Demolition comes first" },
+        makeover: { label: "Makeover of an existing space", hint: "Keep the ceiling, wiring and air-con that still work" },
       },
       rooms: "Enclosed rooms",
       roomsHint: "Consultation, treatment, office or fitting rooms. Leave the suggested number if unsure.",
@@ -178,7 +189,42 @@ export const tools = defineContent<{
       result: "Indicative range",
       perSqft: "per sqft",
       breakdown: "How the range is built",
-      lines: { base: "Fit-out at the selected finish", condition: "Premise condition", rooms: "Room count adjustment" },
+      specMakeover: "A makeover uses standard commercial-grade materials, as in the project the rate comes from. Finish upgrades are priced at the site visit.",
+      lines: {
+        base: "Fit-out at the selected finish",
+        makeover: "Makeover works",
+        design: "2D layout and 3D design references",
+        ckaps: "CKAPS submission management",
+        condition: "Strip-out of the old fit-out",
+        rooms: "Room count adjustment",
+      },
+      placeholderTag: "placeholder",
+      notes: {
+        roomsAboveReference: "You have more rooms than the project this rate comes from. Extra partitions, lighting and air-con are priced at the site visit, so expect the final figure to sit higher.",
+      },
+      sst: { included: "Including SST.", toConfirm: "SST treatment confirmed in the quotation." },
+      makeoverScope: [
+        "2D layout and 3D design references",
+        "Demolition of selected walls and new partitions",
+        "Ceiling, lighting and electrical works, reusing what still works",
+        "Air-con: existing units kept, new units where the layout needs them",
+        "Flooring, wall finishes, glass entrance and signage",
+        "Reception counter and built-in cabinets",
+      ],
+      makeoverCkapsScope: "CKAPS amendment submission and follow-up until CKAPS gives its decision",
+      makeoverExclusions: [
+        "Toilet refurbishment and new sanitary ware",
+        "Medical, aesthetic and IT equipment",
+        "CCTV, alarm, access control and data cabling",
+        "Full rewiring, new DB or a bigger TNB supply",
+        "CKAPS, council, Bomba and other authority fees",
+        "Hidden defects found once work starts",
+      ],
+      makeoverUncertainty: "This rate comes from one completed Enoxin makeover of about 1,400 sqft. The low end is what that client paid after discount; the high end is the full BQ value. Your size, room count and how much of the existing services can be reused all move the final price. We confirm them at the site visit.",
+      rateNotice: {
+        title: "How these rates are sourced",
+        text: "Makeover rates come from a completed Enoxin project. Full fit-out rates are mostly placeholders until management approves a rate card. Each result says which one it uses.",
+      },
       included: "Usually included",
       excluded: "Not included",
       uncertainty: "Why it is a range",
@@ -192,17 +238,21 @@ export const tools = defineContent<{
       },
       uncertaintyText: "Site conditions, existing services, landlord rules, location and material choices all move the final price. We confirm them at the site visit.",
       source: {
+        "enoxin-project": "Rate: from a completed 2026 Enoxin clinic makeover (about 1,400 sqft).",
+        "enoxin-project-adapted": "Rate: from a completed 2026 Enoxin clinic makeover, applied to a non-clinic space without CKAPS work. Not yet confirmed for this industry.",
         "blueprint-illustrative": "Rate: illustrative figure from the Enoxin blueprint, not yet approved for pricing.",
-        mock: "Rate: mock placeholder for this preview, not a real price.",
+        mock: "Rate: placeholder for this preview, not a real price.",
       },
       version: "Rate table",
       next: "This is not a quotation. Send it as a project brief and we will arrange a free initial assessment.",
       toBrief: "Send as project brief",
+      askWhatsapp: "Ask about this estimate on WhatsApp",
+      waMessage: "Hi Enoxin, I used the estimator on your website:",
       errors: {
         industry: "Choose a type of space.",
         area: "Enter a floor area between 200 and 20,000 sqft.",
         spec: "Choose a finish level.",
-        condition: "Choose the premise condition.",
+        condition: "Choose the kind of job.",
         rooms: "Enter a whole number of rooms between 0 and 60.",
       },
     },
@@ -367,11 +417,11 @@ export const tools = defineContent<{
         signature: { label: "Signature", hint: "Standard biasa kami, dengan butiran feature" },
         premium: { label: "Premium", hint: "Joinery tempahan dan bahan premium" },
       },
-      condition: "Keadaan premis",
+      condition: "Jenis kerja",
       conditions: {
-        bare: { label: "Premis kosong", hint: "Belum ada apa-apa di dalam" },
-        existing: { label: "Ada fit-out lama", hint: "Perlu dirobohkan dulu" },
-        sameUse: { label: "Dulu perniagaan yang sama", hint: "Sebahagian mungkin boleh diguna semula" },
+        bare: { label: "Fit-out baharu, premis kosong", hint: "Belum ada apa-apa di dalam" },
+        existing: { label: "Fit-out baharu, buang yang lama", hint: "Perlu dirobohkan dulu" },
+        makeover: { label: "Makeover ruang sedia ada", hint: "Kekalkan siling, pendawaian dan aircond yang masih elok" },
       },
       rooms: "Bilik tertutup",
       roomsHint: "Bilik konsultasi, rawatan, pejabat atau persalinan. Biarkan nombor cadangan kalau tak pasti.",
@@ -388,7 +438,42 @@ export const tools = defineContent<{
       result: "Julat indikatif",
       perSqft: "sekaki persegi",
       breakdown: "Macam mana julat ini dikira",
-      lines: { base: "Fit-out pada kemasan dipilih", condition: "Keadaan premis", rooms: "Pelarasan bilangan bilik" },
+      specMakeover: "Makeover guna bahan gred komersial standard, sama seperti projek asal kadar ini. Naik taraf kemasan dikira semasa lawatan tapak.",
+      lines: {
+        base: "Fit-out pada kemasan dipilih",
+        makeover: "Kerja makeover",
+        design: "Layout 2D dan rujukan reka bentuk 3D",
+        ckaps: "Pengurusan permohonan CKAPS",
+        condition: "Buang fit-out lama",
+        rooms: "Pelarasan bilangan bilik",
+      },
+      placeholderTag: "pemegang tempat",
+      notes: {
+        roomsAboveReference: "Bilik anda lebih banyak daripada projek asal kadar ini. Partition, lampu dan aircond tambahan dikira semasa lawatan tapak, jadi harga akhir dijangka lebih tinggi.",
+      },
+      sst: { included: "Termasuk SST.", toConfirm: "Layanan SST disahkan dalam sebut harga." },
+      makeoverScope: [
+        "Layout 2D dan rujukan reka bentuk 3D",
+        "Roboh dinding terpilih dan partition baharu",
+        "Kerja siling, lampu dan elektrik, guna semula yang masih elok",
+        "Aircond: unit sedia ada dikekalkan, unit baharu mengikut keperluan layout",
+        "Lantai, kemasan dinding, pintu masuk kaca dan signage",
+        "Kaunter penyambut tetamu dan kabinet terbina dalam",
+      ],
+      makeoverCkapsScope: "Permohonan pindaan CKAPS dan susulan sehingga CKAPS beri keputusan",
+      makeoverExclusions: [
+        "Baik pulih tandas dan kelengkapan sanitari baharu",
+        "Peralatan perubatan, estetik dan IT",
+        "CCTV, penggera, kawalan akses dan kabel data",
+        "Pendawaian semula penuh, DB baharu atau bekalan TNB lebih besar",
+        "Fi CKAPS, majlis, Bomba dan pihak berkuasa lain",
+        "Kecacatan tersembunyi yang ditemui semasa kerja",
+      ],
+      makeoverUncertainty: "Kadar ini dari satu projek makeover Enoxin yang sudah siap, kira-kira 1,400 kaki persegi. Hujung rendah ialah harga klien selepas diskaun; hujung tinggi ialah nilai penuh BQ. Saiz, bilangan bilik dan berapa banyak servis sedia ada boleh diguna semula akan mengubah harga akhir. Kami sahkan semasa lawatan tapak.",
+      rateNotice: {
+        title: "Dari mana kadar ini",
+        text: "Kadar makeover dari projek Enoxin yang sudah siap. Kadar fit-out penuh kebanyakannya pemegang tempat sehingga pengurusan luluskan kad kadar. Setiap keputusan nyatakan kadar mana yang digunakan.",
+      },
       included: "Biasanya termasuk",
       excluded: "Tidak termasuk",
       uncertainty: "Kenapa ia julat",
@@ -402,17 +487,21 @@ export const tools = defineContent<{
       },
       uncertaintyText: "Keadaan tapak, servis sedia ada, peraturan tuan rumah, lokasi dan pilihan bahan semuanya mengubah harga akhir. Kami sahkan semua ini semasa lawatan tapak.",
       source: {
+        "enoxin-project": "Kadar: dari projek makeover klinik Enoxin 2026 yang sudah siap (kira-kira 1,400 kaki persegi).",
+        "enoxin-project-adapted": "Kadar: dari projek makeover klinik Enoxin 2026, digunakan untuk ruang bukan klinik tanpa kerja CKAPS. Belum disahkan untuk industri ini.",
         "blueprint-illustrative": "Kadar: angka ilustrasi dari blueprint Enoxin, belum diluluskan untuk harga.",
         mock: "Kadar: pemegang tempat untuk pratonton ini, bukan harga sebenar.",
       },
       version: "Jadual kadar",
       next: "Ini bukan sebut harga. Hantar sebagai ringkasan projek dan kami aturkan penilaian awal percuma.",
       toBrief: "Hantar sebagai ringkasan projek",
+      askWhatsapp: "Tanya tentang anggaran ini di WhatsApp",
+      waMessage: "Hai Enoxin, saya guna kalkulator di laman web anda:",
       errors: {
         industry: "Pilih jenis ruang.",
         area: "Masukkan keluasan antara 200 dan 20,000 kaki persegi.",
         spec: "Pilih tahap kemasan.",
-        condition: "Pilih keadaan premis.",
+        condition: "Pilih jenis kerja.",
         rooms: "Masukkan nombor bulat antara 0 dan 60.",
       },
     },

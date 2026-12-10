@@ -144,6 +144,18 @@ const nbsp = (s) => s.replace(/ /g, " ");
     assert(await page.getByText("Enter a floor area between 200 and 20,000 sqft.").first().isVisible(), "no area error");
     assert((await page.getByTestId("estimate-range").count()) === 0, "range still shown for invalid area");
   });
+  await check("EZ Estimate: makeover uses the Enoxin reference project (1,400 sqft aesthetic → RM34,500 – RM43,500, incl. SST)", async () => {
+    await page.goto(url("/healthcare/calculator?type=aesthetic&area=1400"));
+    await page.locator("label", { hasText: "Makeover of an existing space" }).click();
+    const range = page.getByTestId("estimate-range");
+    await page.waitForFunction(() => document.querySelector('[data-testid="estimate-range"]')?.textContent?.includes("34,500"));
+    assert(nbsp(await range.textContent()) === "RM34,500 – RM43,500", `got ${await range.textContent()}`);
+    const source = await page.getByTestId("estimate-source").textContent();
+    assert(source.includes("completed 2026 Enoxin clinic makeover") && source.includes("Including SST"), `source: ${source}`);
+    const wa = await page.getByTestId("estimate-whatsapp").getAttribute("href");
+    assert(wa.startsWith("https://wa.me/601158547313?text="), `whatsapp href ${wa}`);
+    assert(decodeURIComponent(wa).includes("RM34,500"), "WhatsApp message lacks the range");
+  });
   await check("Commercial estimate: blueprint example 1,500 sqft office → RM132,000 – RM243,000", async () => {
     await page.goto(url("/estimate?industry=office&area=1500"));
     const range = page.getByTestId("estimate-range");
@@ -194,7 +206,10 @@ const nbsp = (s) => s.replace(/ /g, " ");
     await page.getByRole("button", { name: "Prepare my brief" }).click();
     const brief = await page.getByTestId("brief").textContent();
     assert(brief.includes("Test Doctor") && brief.includes("Dental clinic"), "brief incomplete");
-    assert(await page.getByText("WhatsApp number pending approval").isVisible(), "WhatsApp placeholder not shown");
+    const waBrief = await page.getByRole("link", { name: "Send on WhatsApp" }).getAttribute("href");
+    assert(waBrief.startsWith("https://wa.me/601158547313?text=") && decodeURIComponent(waBrief).includes("Test Doctor"), `brief WhatsApp href ${waBrief}`);
+    const footerWa = page.locator("footer").getByRole("link", { name: "011-5854 7313" });
+    assert((await footerWa.getAttribute("href")) === "https://wa.me/601158547313", "footer WhatsApp link wrong");
   });
 
   // Desktop screenshots
