@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e.cabinet by Enoxin</title>
+<meta name="description" content="Kabinet custom untuk klinik, hospital, kafe dan pejabat. Dibina terus dari kilang, harga telus, warranty sehingga 10 tahun. Seluruh Semenanjung Malaysia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="e.cabinet by Enoxin">
+<meta property="og:title" content="e.cabinet by Enoxin — Kabinet custom untuk ruang komersial">
+<meta property="og:description" content="Custom built. Factory direct. Kaunter, bench, feature wall dan rack untuk klinik, kafe, kedai dan pejabat. Harga telus, warranty sehingga 10 tahun.">
+<!-- og:image: tukar kepada URL penuh (https://domain/assets/og-image.jpg) semasa deploy; WhatsApp dan Facebook perlukan URL penuh -->
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0a0b2a">
+<link rel="icon" type="image/png" href="assets/enoxin-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0b2a;--navy2:#10123a;--door:#181d72;--door2:#0f1258;--cream:#f2f0eb;--paper:#fbfaf7;--ink:#0b0d2e;--mut-d:#a3a7c7;--mut-l:#5a5e78;--line-d:rgba(255,255,255,.12);--line-l:rgba(11,13,46,.13);--gold:#d8b46a;--wa:#dcf7c5;--fh:Montserrat,system-ui,sans-serif;--fb:Manrope,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;--hdr:64px;--ease:cubic-bezier(.6,.05,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--fh);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{width:min(1180px,100%);margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.cream{background:var(--cream);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.cream :focus-visible{outline-color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--fb);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.pill:active{transform:scale(.97)}
+.pill-dark{background:var(--ink);color:#fff}
+.pill-light{background:#fff;color:var(--ink)}
+.pill-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.pill svg{width:18px;height:18px;fill:currentColor;flex:none}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.arrow-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:rgba(10,11,42,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:10px}
+.lock{display:flex;align-items:center;min-height:44px;margin-right:auto}
+.lock img{height:30px;width:auto}
+.listbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 16px;border-radius:999px;border:1.5px solid var(--line-d);background:none;cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}
+.listbtn b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--navy2);font:500 13px var(--fm);transition:background .3s,color .3s}
+.listbtn.has b{background:var(--gold);color:var(--ink)}
+.listbtn.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.wa-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink)}
+.wa-btn svg{width:22px;height:22px;fill:currentColor}
+.burger{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.burger i{position:relative;display:block;width:22px;height:1.5px;background:#fff;transition:transform .3s,background .3s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:#fff;transition:transform .3s}
+.burger i::before{top:-4px}.burger i::after{top:4px}
+.menu-open .burger i{background:transparent}
+.menu-open .burger i::before{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i::after{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:var(--hdr) 0 0 0;z-index:49;background:var(--navy);padding:28px 0 40px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.menu-open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.menu nav{display:flex;flex-direction:column}
+.menu nav a{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-d);font:600 clamp(24px,6vw,40px)/1.15 var(--fh);letter-spacing:-.02em;text-decoration:none}
+.menu nav a span{font:400 12px var(--fm);color:var(--mut-d);letter-spacing:.1em}
+.menu-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-top:28px}
+.lang{display:inline-flex;padding:4px;border-radius:999px;border:1.5px solid var(--line-d)}
+.lang button{min-width:56px;min-height:44px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 15px var(--fb);color:var(--mut-d)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+
+/* doors */
+.door{position:relative;perspective:var(--pp,1800px)}
+.door>.inside{position:absolute;inset:0;overflow:hidden;background:#d9d6ce}
+.door>.inside img,.door>.inside video{width:100%;height:100%;object-fit:cover}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform .95s var(--ease);will-change:transform}
+.leaf.l{left:0;transform-origin:left center}
+.leaf.r{right:0;transform-origin:right center}
+.leaf.one{width:100%}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.f{background:linear-gradient(165deg,#1d2380 0%,var(--door) 45%,var(--door2) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.leaf.l .face.f{box-shadow:inset -1px 0 0 rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.05)}
+.leaf.r .face.f{box-shadow:inset 1px 0 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
+.face.b{transform:rotateY(180deg);background:linear-gradient(90deg,#e7e5df,#d4d1ca)}
+.edge{position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#2b33a8,#1c227c)}
+.leaf.l .edge{right:0;transform-origin:right center;transform:rotateY(-90deg)}
+.leaf.r .edge{left:0;transform-origin:left center;transform:rotateY(90deg)}
+.leaf.one .edge{right:0;transform-origin:right center;transform:rotateY(-90deg)}
+.js .door.open .leaf.l,.js .door.open .leaf.one{transform:rotateY(-97deg)}
+.js .door.open .leaf.r{transform:rotateY(97deg)}
+.door.open .leaf{pointer-events:none}
+html:not(.js) .leaf{display:none}
+
+/* hero */
+.hero{padding:28px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:clamp(30px,6.6vw,64px);font-weight:600;max-width:14ch}
+.tags{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 22px;margin-top:14px;color:#cfd2ea;font-size:11px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px 10px}
+.dcell{display:flex;flex-direction:column;gap:10px;cursor:pointer;border:0;background:none;padding:0;text-align:left;color:inherit}
+.dcell .door{aspect-ratio:3/4.1;width:100%}
+.dcell .cap{position:relative;z-index:2;font-size:13px;font-weight:600;line-height:1.3}
+.dcell .cap span{font:400 11px var(--fm);color:var(--mut-d);margin-right:8px}
+.ovl{position:absolute;left:calc(var(--ox,0px)*-1);top:calc(var(--oy,0px)*-1);width:var(--gw,100%);height:var(--gh,100%);pointer-events:none}
+.ovl .wm,.ovl .tg{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);white-space:nowrap}
+.ovl .wm{top:var(--r1,25%);font:700 clamp(44px,12.5vw,118px)/1 var(--fh);letter-spacing:-.04em;color:#fff;opacity:0;animation:wmIn 1.2s .25s var(--ease) forwards}
+.ovl .tg{top:var(--r2,75%);font:500 clamp(10px,2.6vw,15px) var(--fm);letter-spacing:.34em;color:#dfe2ff;opacity:0;animation:wmIn 1.2s .55s var(--ease) forwards}
+@keyframes wmIn{from{opacity:0;transform:translateY(-35%)}to{opacity:1;transform:translateY(-50%)}}
+.hint{font-size:12px;color:var(--mut-d)}
+@media(min-width:900px){
+ .hero{padding:56px 0 88px}
+ .hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:56px}
+ .dgrid{gap:34px 14px}
+ .dcell .door{--pp:2600px}
+}
+
+/* pinned stages */
+.pin{position:relative;height:calc(100svh + var(--n) * 52svh)}
+.stage{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:flex;flex-direction:column;overflow:hidden}
+.stage .wrap{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:20px;padding-bottom:22px}
+.shead{display:flex;justify-content:space-between;color:var(--mut-l)}
+.shead h2{font:inherit;letter-spacing:inherit;line-height:inherit}
+.navy .shead,.pin.navy .shead{color:var(--mut-d)}
+.pbar{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--ink);transition:width .1s linear}
+.navy .pbar{background:var(--gold)}
+
+/* what we build */
+.bgrid{flex:1;min-height:0;display:grid;grid-template-rows:auto 1fr;gap:14px;margin-top:14px}
+.bcard .door{--pp:2600px;aspect-ratio:4/3;width:100%;max-height:44svh}
+.bcard .door .tagc{position:absolute;left:12px;top:12px;z-index:1;padding:6px 10px;background:#fff;color:var(--ink);border-radius:4px;font:500 11px var(--fm);letter-spacing:.1em;opacity:0;transition:opacity .3s}
+.bcard .door.concept .tagc{opacity:1}
+.bmeta{margin-top:12px;transition:opacity .35s}
+.bmeta.fade{opacity:0}
+.bmeta h3{font:600 16px/1.3 var(--fb);letter-spacing:0}
+.bmeta p{color:var(--mut-l);font-size:14px}
+.bact{display:flex;align-items:center;gap:16px;margin-top:12px}
+.bact .pill{min-height:44px;padding:0 18px;font-size:14px}
+.bact .pill[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.wheel{list-style:none;margin:0;padding:0;position:relative;z-index:2;overflow:hidden;min-height:0}
+.wheel ol{list-style:none;margin:0;padding:0;transition:transform .6s var(--ease)}
+.wheel li button{display:block;width:100%;min-height:44px;border:0;background:none;cursor:pointer;text-align:center;padding:2px 0;font:600 clamp(28px,7.6vw,54px)/1.12 var(--fh);letter-spacing:-.02em;color:var(--ink);transition:opacity .5s,transform .5s}
+@media(min-width:900px){
+ .bgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr;align-items:center;gap:96px}
+ .bcard .door{max-height:58svh}
+ .wheel{height:min(60svh,520px)}
+ .wheel li button{text-align:left}
+}
+
+/* how it works */
+.navy{background:var(--navy);color:#fff}
+.hgrid{flex:1;min-height:0;display:grid;grid-template-rows:1fr auto;gap:16px;margin-top:14px}
+.hvis{position:relative;min-height:0}
+.hv{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.hv.on{opacity:1;visibility:visible;transition:opacity .5s}
+.chat{position:absolute;inset:2% 9%;border:1px solid var(--line-d);border-radius:6px;background:#0d0f34;display:flex;flex-direction:column}
+.chat header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-d);font-weight:600;font-size:14px}
+.chat header i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font:700 14px var(--fh);font-style:normal}
+.chat .body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:10px;padding:16px}
+.bubble{max-width:86%;padding:12px 14px;border-radius:10px 10px 2px 10px;background:var(--wa);color:#16301a;font-size:13px;line-height:1.5;opacity:0;transform:translateY(14px);transition:opacity .5s .25s,transform .5s .25s var(--ease)}
+.thumbs{display:flex;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .5s .55s,transform .5s .55s}
+.thumbs img,.thumbs span{width:48px;height:62px;border-radius:4px;object-fit:cover;background:#1a1d4d}
+.hv.on .bubble,.hv.on .thumbs{opacity:1;transform:none}
+.plan{position:absolute;left:4%;right:4%;top:14%;bottom:10%}
+.ruler{display:flex;height:34px;align-items:flex-end}
+.ruler span{position:relative;height:12px;border-left:1.5px solid #cfd2ea;border-bottom:1.5px solid #cfd2ea;transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
+.ruler span:last-child{border-right:1.5px solid #cfd2ea}
+.ruler span b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 10px var(--fm);color:#fff;opacity:0;transition:opacity .4s}
+.hv.on .ruler span{transform:none}
+.hv.on .ruler span b{opacity:1}
+.ruler span:nth-child(2){transition-delay:.12s}.ruler span:nth-child(3){transition-delay:.24s}.ruler span:nth-child(4){transition-delay:.36s}
+.gridbox{position:absolute;left:0;right:0;top:46px;bottom:0;border:1px solid var(--line-d);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.gridbox img{position:absolute;left:0;top:50%;width:62%;height:auto;transform:translateY(-50%);clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease);background:#fff}
+.hv.draw .gridbox img{clip-path:inset(0 0 0 0)}
+.strips{position:absolute;inset:3% 6%;display:flex;gap:4%}
+.strips i{flex:1;background-image:url(assets/projek/p-pasang.webp);background-size:300% 100%;opacity:0;transform:translateY(-24px);transition:opacity .5s,transform .7s var(--ease)}
+.strips i:nth-child(1){background-position:0 0}.strips i:nth-child(2){background-position:50% 0;transition-delay:.12s}.strips i:nth-child(3){background-position:100% 0;transition-delay:.24s}
+.hv.on .strips i{opacity:1;transform:none}
+.fit{position:absolute;inset:0 8%}
+.fit .door{--pp:2600px;position:absolute;inset:0}
+.hcap{text-align:center;color:#cfd2ea;font-size:14px;max-width:46ch;margin:0 auto;min-height:3em}
+.words{text-align:center;font:600 clamp(26px,7.2vw,52px)/1.08 var(--fh);letter-spacing:-.02em;margin-top:6px}
+.words span{color:#33366a;transition:color .4s}
+.words span.past{color:#8d90b8}
+.words span.cur{color:#fff}
+@media(min-width:900px){
+ .hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr;align-items:center;gap:56px}
+ .hvis{height:min(62svh,560px)}
+ .hcap,.words{text-align:left;margin:0}
+ .hcap{margin-bottom:14px}
+}
+
+/* materials */
+.mat{padding:72px 0}
+.mat h2{font-size:clamp(28px,6.4vw,56px);margin-top:12px;max-width:16ch}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.tabs button{min-height:52px;border:0;border-bottom:2px solid var(--line-l);background:none;padding:6px 0 10px;text-align:left;cursor:pointer;color:#686b82;transition:color .3s,border-color .3s}
+.tabs button b{display:block;font:600 17px var(--fh)}
+.tabs button span{font:400 10px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.mgrid{display:grid;gap:24px;margin-top:20px}
+.samples{position:relative;height:min(86vw,430px);perspective:1200px;display:grid;place-items:center}
+.stack{position:relative;margin-right:34%;width:40%;max-width:210px;aspect-ratio:1/1.9;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(4deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotateY(-12deg) rotateX(2deg) translateY(-6px)}}
+.board{position:absolute;inset:0;border-radius:3px;transition:transform .7s var(--ease),filter .7s,opacity .7s;box-shadow:0 30px 50px -20px rgba(11,13,46,.45),0 2px 6px rgba(11,13,46,.2)}
+.board::before{content:"";position:absolute;top:2px;bottom:2px;right:-10px;width:10px;transform-origin:left;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#e2c79b 0 2px,#c49a62 2px 3px)}
+.board::after{content:"";position:absolute;left:10%;bottom:7%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9a9aa2)}
+.board .lbl{position:absolute;left:10px;top:10px;right:22%;padding:8px 10px;background:#fff;color:var(--ink);font:600 12px var(--fb);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.board .lbl small{display:block;font:400 9px var(--fm);letter-spacing:.08em;color:var(--mut-l);margin-top:3px}
+.b-ess{background:linear-gradient(160deg,#f1ece2,#e1dace)}
+.b-sig{background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(0,0,0,.06)),repeating-linear-gradient(92deg,#e3c08e 0 3px,#d6ae78 3px 5px,#e8c99c 5px 9px,#cfa372 9px 10px);background-color:#dcb782}
+.b-pre{background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(0,0,0,.18)),repeating-linear-gradient(90deg,#a97a4a 0 9px,#c8986a 9px 12px,#7a5230 12px 14px);background-color:#a97a4a}
+.board.p0{transform:none;z-index:3}
+.board.p1{transform:translate3d(34%,-3%,-70px) rotate(5deg);z-index:2;filter:brightness(.93)}
+.board.p2{transform:translate3d(66%,-6%,-140px) rotate(10deg);z-index:1;filter:brightness(.86)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}
+.spec div{padding:12px 0;border-top:1px solid var(--line-l)}
+.spec dt{font:400 10px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mut-l)}
+.spec dd{margin:4px 0 0;font-size:14px;font-weight:500}
+.mnote{font-size:12px;color:var(--mut-l);margin-top:14px}
+@media(min-width:900px){.mat{padding:110px 0}.mgrid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+
+/* finished work ring */
+.work{padding:56px 0 64px;overflow:hidden}
+.ringstage{position:relative;height:min(118vw,560px);perspective:1300px;margin-top:18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ringstage.grab{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:var(--iw);height:calc(var(--iw)*4/3);margin:calc(var(--iw)*-2/3) 0 0 calc(var(--iw)/-2);transform-style:preserve-3d}
+.ring figure{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#151845}
+.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;color:var(--mut-d)}
+.wcap{flex:1;text-align:center;color:#e3e5f6;font-size:14px;min-height:2.6em}
+.rbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-d);background:none;cursor:pointer;display:grid;place-items:center}
+.rbtn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+
+/* premises / drawings */
+.who{padding:64px 0}
+.who .blk{display:grid;gap:18px;margin-bottom:48px}
+.who h2{font-size:clamp(34px,9vw,64px)}
+.who .pts{color:var(--mut-l);font-size:14px;line-height:1.8}
+.who .pts i{display:inline-block;width:8px;height:8px;margin:0 8px;border-radius:50%;border:1.5px solid #b9bccb;vertical-align:middle}
+.who .pics{position:relative;aspect-ratio:1/1.12}
+.who .pics img{position:absolute;height:auto;box-shadow:0 20px 40px -18px rgba(11,13,46,.45);transition:transform 1s var(--ease),opacity 1s}
+.who .blk:not(.in) .pics img{opacity:0;transform:translateY(30px)}
+.who .b2{text-align:right;justify-items:end}
+.who .foot{color:var(--mut-l);font-size:11px}
+@media(min-width:900px){.who{padding:110px 0}.who .blk{grid-template-columns:1fr 1fr;align-items:center;gap:56px}.who .b2 .pics{order:-1}.who .pics{aspect-ratio:1/.9}}
+
+/* coverage */
+.cov{padding:64px 0}
+.cov h2{font-size:clamp(34px,9vw,64px)}
+.cov p{color:#cfd2ea;margin-top:14px}
+.cov .dim{color:var(--mut-d);margin-top:2px}
+.route{position:relative;margin-top:26px;padding:0;list-style:none}
+.route li{position:relative;height:44px;display:flex;align-items:center;font-size:14px;color:#5f6390;transition:color .4s}
+.route li.lit{color:#fff}
+.route li span{position:absolute;left:calc(var(--x)*1px + 22px)}
+.route svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.route .dot{fill:var(--navy);stroke:#5f6390;stroke-width:1.5;transition:fill .4s,stroke .4s}
+.route .dot.lit{fill:#fff;stroke:var(--gold)}
+.eno{border-top:1px solid var(--line-d);margin-top:48px;padding-top:32px;display:grid;gap:14px}
+.eno img{width:140px;height:auto}
+.eno p{color:#cfd2ea;max-width:52ch}
+@media(min-width:900px){.cov{padding:110px 0}.cov .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}.eno{grid-column:1/-1}}
+
+/* faq */
+.faq{padding:64px 0}
+.faq h2{font-size:clamp(30px,7vw,56px);margin:12px 0 22px}
+.faq details{border-top:1px solid var(--line-l)}
+.faq details:last-child{border-bottom:1px solid var(--line-l)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 0;cursor:pointer;list-style:none;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);position:relative}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#fff;transition:transform .3s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:none}
+.faq details p{color:var(--mut-l);padding:0 0 18px;max-width:62ch}
+@media(min-width:900px){.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}}
+
+/* cut list */
+.cut{padding:64px 0 72px;border-top:1px solid var(--line-l)}
+.cut h2{font-size:clamp(34px,9vw,64px);margin-top:12px;max-width:10ch}
+.cut .sub{color:var(--mut-l);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.tile{position:relative;aspect-ratio:3/3.6;border:0;padding:0;background:none;cursor:pointer;text-align:left;color:#fff}
+.tile .door{--pp:900px;position:absolute;inset:0}
+.tile .face.f{padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .face.f small{font:400 9px/1.5 var(--fm);letter-spacing:.06em;color:#aeb2e0}
+.tile .face.f b{font:600 12px/1.2 var(--fb)}
+.tile .chip{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;background:#fff;color:var(--ink);font:600 11px/1.25 var(--fb);border-radius:3px;opacity:0;transform:translateY(6px);transition:opacity .3s .45s,transform .3s .45s}
+.tile[aria-pressed=true] .chip{opacity:1;transform:none}
+.form{display:grid;gap:20px;margin-top:30px}
+.lbl2{display:block;font:400 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut-l);margin-bottom:8px}
+.lbl2 small{text-transform:none;letter-spacing:0;font-size:11px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;border:1.5px solid var(--ink)}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 13px/1.15 var(--fb);color:var(--ink);padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sel{position:relative}
+.sel select,.form input{width:100%;min-height:48px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:500 17px var(--fb);color:var(--ink);padding:0 28px 0 0;border-radius:0;-webkit-appearance:none;appearance:none}
+.form input{padding:0}
+.form input::placeholder{color:#9a9cad}
+.sel::after{content:"";position:absolute;right:4px;top:18px;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.preview{padding:16px 18px;border-radius:12px 12px 2px 12px;background:var(--wa);color:#16301a;font-size:15px;white-space:pre-line}
+.send{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:900px){.cut{padding:110px 0}.cut .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}.form{margin-top:0}.tiles{gap:10px}}
+
+/* footer */
+footer{padding:48px 0 40px}
+.fbrand{position:relative;height:clamp(150px,40vw,300px);display:grid;place-items:center;overflow:hidden}
+.fbrand .doors{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px 10px;padding:14px 0}
+.fbrand .doors i{background:linear-gradient(165deg,#1d2380,var(--door2));transform:translateY(var(--dy,0));transition:transform 1.2s var(--ease)}
+.fbrand .doors i:nth-child(even){--dy:10px}
+.fbrand .doors i:nth-child(3n){--dy:-8px}
+.fbrand b{position:relative;font:700 clamp(54px,15vw,150px)/1 var(--fh);letter-spacing:-.04em;text-align:center}
+.fbrand b small{display:block;font:500 clamp(9px,2.4vw,14px) var(--fm);letter-spacing:.36em;margin-top:12px;color:#dfe2ff}
+.gline{height:2px;background:var(--gold);margin:4px 2% 0}
+.fcols{display:grid;gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line-d)}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols li a,.fcols li span{display:flex;align-items:center;min-height:44px;color:#cfd2ea;text-decoration:none}
+.fcols li a:hover{color:#fff}
+.legal{margin-top:28px;font-size:12px;color:var(--mut-d)}
+@media(min-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+html:not(.js) .rv{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></symbol></svg>
+
+<header class="hdr">
+ <div class="wrap">
+  <a class="lock" href="#top" aria-label="e.cabinet by Enoxin" ><img src="assets/ecabinet-wordmark.webp" alt="e.cabinet by Enoxin" width="129" height="36"></a>
+  <a class="listbtn" href="#senarai" id="listBtn"><span data-i="list">Senarai</span><b id="listN">0</b><span class="sr" data-i="items"> item</span></a>
+  <a class="wa-btn" data-wa href="#senarai" aria-label="WhatsApp e.cabinet"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" id="burger"><i></i></button>
+ </div>
+</header>
+<div class="menu" id="menu">
+ <div class="wrap">
+  <nav aria-label="Seksyen" data-i-aria="sections">
+   <a href="#bina"><span>01</span><b data-i="nBina">Apa kami bina</b></a>
+   <a href="#cara"><span>02</span><b data-i="nCara">Cara ia berfungsi</b></a>
+   <a href="#bahan"><span>03</span><b data-i="nBahan">Bahan</b></a>
+   <a href="#siap"><span>04</span><b data-i="nSiap">Kerja siap</b></a>
+   <a href="#kawasan"><span>05</span><b data-i="nKaw">Kawasan</b></a>
+   <a href="#soalan"><span>06</span><b data-i="nFaq">Soalan lazim</b></a>
+   <a href="#senarai"><span>07</span><b data-i="nCut">Senarai potong</b></a>
+  </nav>
+  <div class="menu-foot">
+   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true" lang="ms">BM<span class="sr"> Bahasa Melayu</span></button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN<span class="sr"> English</span></button></div>
+   <a class="pill pill-light" data-wa href="#senarai"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i="waUs">WhatsApp kami</span></a>
+  </div>
+ </div>
+</div>
+
+<main id="top">
+<!-- hero -->
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1 data-i="h1">Kabinet custom untuk ruang komersial.</h1>
+   <div class="tags mono"><span data-i="t1">Diukur di tapak</span><span data-i="t2">Dilukis dalam 3D</span><span data-i="t3">Dipotong di kilang kami</span><span data-i="t4">Dipasang pasukan kami</span></div>
+   <div class="hero-cta">
+    <a class="pill pill-light" href="#senarai"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i="quote">Minta sebut harga</span></a>
+    <a class="arrow-link" href="#bina"><span data-i="seeBuild">Lihat apa kami bina</span> →</a>
+   </div>
+  </div>
+  <div>
+   <div class="dgrid" id="dgrid">
+    <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-klinik-estetik.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>01</span><b data-i="c1">Kaunter reception &amp; bayaran</b></span></button>
+    <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/kaunter-pearlcare-poster.webp" alt="" width="720" height="1280"></div></div><span class="cap"><span>02</span><b data-i="c2">Kaunter melengkung</b></span></button>
+    <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-bench-dental.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>03</span><b data-i="c3">Fixed custom bench</b></span></button>
+    <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-kaunter-led.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>04</span><b data-i="c4">Kaunter dengan lampu LED</b></span></button>
+   </div>
+   <p class="hint" style="margin-top:14px" data-i="tapDoor">Tekan pintu untuk buka atau tutup.</p>
+  </div>
+ </div>
+</section>
+
+<!-- what we build -->
+<section class="pin cream" id="bina" style="--n:7">
+ <div class="stage">
+  <div class="wrap">
+   <div class="shead mono"><h2 data-i="bHead">Apa kami bina</h2><span id="bCnt">01 / 07</span></div>
+   <div class="bgrid">
+    <div class="bcard">
+     <div class="door open" id="bDoor"><div class="inside"><img id="bImg" src="assets/projek/svc-kaunter.webp" alt="" width="800" height="600"></div><span class="tagc" data-i="concept">Konsep 3D</span></div>
+     <div class="bmeta" id="bMeta"><h3 id="bName"></h3><p id="bDesc"></p>
+      <div class="bact"><button type="button" class="pill pill-dark" id="bAdd" aria-pressed="false"></button><a class="arrow-link" href="#siap" data-i="seeWork">Lihat kerja →</a></div></div>
+    </div>
+    <div class="wheel" id="wheel"><ol></ol></div>
+   </div>
+  </div>
+  <i class="pbar"></i>
+ </div>
+</section>
+
+<!-- how it works -->
+<section class="pin navy" id="cara" style="--n:5">
+ <div class="stage">
+  <div class="wrap">
+   <div class="shead mono"><h2 data-i="hHead">Cara ia berfungsi</h2><span id="hCnt">01 / 05</span></div>
+   <div class="hgrid">
+    <div class="hvis">
+     <div class="hv on" id="hv0"><div class="chat"><header><i>e</i>e.cabinet by Enoxin</header><div class="body"><div class="bubble" data-i="chatMsg">Salam e.cabinet. Saya pemilik bisnes dan perlukan sebut harga kabinet custom untuk klinik di Selangor. Yang diperlukan: kaunter dan dispensary rack.</div><div class="thumbs"><img src="assets/projek/p-pasang.webp" alt="" loading="lazy"><img src="assets/projek/p-design.webp" alt="" loading="lazy"><span></span></div></div></div></div>
+     <div class="hv" id="hv1"><div class="plan"><div class="ruler"><span style="flex:800"><b>800</b></span><span style="flex:1413"><b>1413</b></span><span style="flex:2148"><b>2148</b></span><span style="flex:1785"><b>1785</b></span></div><div class="gridbox"><img src="assets/projek/p-design.webp" alt="" loading="lazy" width="960" height="552"></div></div></div>
+     <div class="hv" id="hv3"><div class="strips"><i></i><i></i><i></i></div></div>
+     <div class="hv" id="hv4"><div class="fit"><div class="door" id="fitDoor"><div class="inside"><video id="fitVid" muted loop playsinline preload="none" data-poster="assets/projek/potong-countertop-poster.webp" data-src="assets/projek/potong-countertop.mp4" aria-hidden="true"></video></div></div></div></div>
+    </div>
+    <div>
+     <p class="hcap" id="hCap"></p>
+     <p class="words" id="words"></p>
+    </div>
+   </div>
+  </div>
+  <i class="pbar"></i>
+ </div>
+</section>
+
+<!-- materials -->
+<section class="mat cream" id="bahan">
+ <div class="wrap">
+  <div class="mgrid">
+   <div>
+    <p class="mono" style="color:var(--mut-l)" data-i="mHead">Bahan</p>
+    <h2 data-i="mH">Kilang sama. Binaan sama. Bahan pilihan anda.</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Tahap bahan" data-i-aria="tierAria"></div>
+   </div>
+   <div class="samples" aria-hidden="true"><div class="stack" id="stack"></div></div>
+   <div><dl class="spec" id="spec"></dl><p class="mnote" data-i="mNote">Contoh sahaja. Bahan sebenar ditulis dalam sebut harga anda.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- finished work -->
+<section class="work navy" id="siap">
+ <div class="wrap">
+  <div class="shead mono"><span data-i="wHead">Kerja siap</span><span data-i="wHead2">Dipasang di tapak</span></div>
+  <h2 class="sr" data-i="wSr">Projek yang dah siap</h2>
+ </div>
+ <div class="ringstage" id="ringStage"><div class="ring" id="ring"></div></div>
+ <div class="wrap">
+  <div class="wfoot">
+   <button type="button" class="rbtn" id="rPrev" aria-label="Projek sebelum" data-i-aria="prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+   <p class="wcap" id="wCap" aria-live="polite"></p>
+   <button type="button" class="rbtn" id="rNext" aria-label="Projek seterusnya" data-i-aria="next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <p class="mono" style="color:var(--mut-d);margin-top:10px" data-i="drag">Seret untuk pusing</p>
+ </div>
+</section>
+
+<!-- owners / designers -->
+<section class="who cream">
+ <div class="wrap">
+  <div class="blk b1">
+   <div>
+    <h2 data-i="pH">Premis anda.</h2>
+    <p class="pts" data-i="pPts">Ukur tapak<i></i>Lihat dalam 3D dahulu<i></i>Satu pasukan<i></i>Boleh digabung dengan renovasi Enoxin</p>
+    <button type="button" class="pill pill-line" style="margin-top:16px" data-who="own" data-i="pBtn">Saya pemilik premis</button>
+   </div>
+   <div class="pics"><img src="assets/projek/g-klinik-estetik.webp" alt="" loading="lazy" width="720" height="960" style="right:0;top:0;width:52%"><img src="assets/projek/g-mediq.webp" alt="" loading="lazy" width="720" height="960" style="left:6%;top:18%;width:40%;transition-delay:.15s"></div>
+  </div>
+  <div class="blk b2">
+   <div>
+    <h2 data-i="dH">Lukisan anda.</h2>
+    <p class="pts" data-i="dPts">Dibina ikut lukisan anda<i></i>Diperincikan untuk BQ anda<i></i>Seiring dengan kerja tapak<i></i>Sedia untuk serahan</p>
+    <button type="button" class="pill pill-line" style="margin-top:16px" data-who="id" data-i="dBtn">Saya reka atau bina untuk klien</button>
+   </div>
+   <div class="pics"><img src="assets/projek/p-design.webp" alt="" loading="lazy" width="960" height="552" style="left:0;top:8%;width:78%;background:#fff;padding:6px"><img src="assets/projek/g-klinik-estetik.webp" alt="" loading="lazy" width="720" height="960" style="right:0;top:42%;width:34%;transition-delay:.15s"></div>
+  </div>
+  <p class="mono foot" data-i="homes">Premis komersial diutamakan. Rumah atas permintaan.</p>
+ </div>
+</section>
+
+<!-- coverage -->
+<section class="cov navy" id="kawasan">
+ <div class="wrap">
+  <div>
+   <h2 data-i="kH">Semenanjung Malaysia.</h2>
+   <p data-i="kP">Diukur, dihantar dan dipasang di semua 13 negeri dan wilayah.</p>
+   <p class="dim" data-i="kDim">Sabah dan Sarawak: belum lagi.</p>
+  </div>
+  <ol class="route" id="route"></ol>
+  <div class="eno">
+   <img src="assets/enoxin-logo.png" alt="Enoxin" width="238" height="54" loading="lazy">
+   <p data-i="eno">Satu pasukan dengan Enoxin, di sebalik lebih 50 renovasi klinik. Warranty sehingga 10 tahun, tertakluk terma.</p>
+   <a class="arrow-link" id="renoLink" href="#" target="_blank" rel="noopener"><span data-i="reno">Tanya pasal renovasi penuh</span> →</a>
+  </div>
+ </div>
+</section>
+
+<!-- faq -->
+<section class="faq cream" id="soalan">
+ <div class="wrap">
+  <div><p class="mono" style="color:var(--mut-l)" data-i="qHead">Soalan lazim</p><h2 data-i="qH">Sebelum anda tanya.</h2></div>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<!-- cut list -->
+<section class="cut cream" id="senarai">
+ <div class="wrap">
+  <div>
+   <p class="mono" style="color:var(--mut-l)" data-i="cHead">Senarai potong anda</p>
+   <h2 data-i="cH">Buka apa yang anda perlukan.</h2>
+   <p class="sub" data-i="cSub">Kami tuliskan mesej WhatsApp untuk anda.</p>
+   <div class="tiles" id="tiles" role="group" aria-label="Kabinet yang diperlukan" data-i-aria="needAria"></div>
+  </div>
+  <form class="form" id="form" novalidate>
+   <div><span class="lbl2" id="whoL" data-i="iAm">Saya ialah</span><div class="seg" id="seg" role="group" aria-labelledby="whoL"></div></div>
+   <div class="two">
+    <div><label class="lbl2" for="place" data-i="prem">Premis</label><div class="sel"><select id="place"></select></div></div>
+    <div><label class="lbl2" for="negeri" data-i="state">Negeri</label><div class="sel"><select id="negeri"></select></div></div>
+   </div>
+   <div><label class="lbl2" for="nota"><span data-i="notes">Nota</span> <small data-i="opt">(pilihan)</small></label><input id="nota" type="text" data-i-ph="notesPh" placeholder="Saiz, tarikh, nama anda" autocomplete="off"></div>
+   <div><span class="lbl2" data-i="pv">Pratonton WhatsApp</span><div class="preview" id="preview" aria-live="polite"></div></div>
+   <div class="send">
+    <a class="pill pill-dark" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i="send">Hantar di WhatsApp</span></a>
+    <button type="button" class="pill pill-line" id="copy" data-i="copy">Salin mesej</button>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="navy">
+ <div class="wrap">
+  <div class="fbrand" aria-hidden="true"><div class="doors"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>e.cabinet<small>Custom built. Factory direct.</small></b></div>
+  <div class="gline"></div>
+  <div class="fcols">
+   <ul>
+    <li><a data-wa href="#senarai">WhatsApp&nbsp;+60 11-5854 7313</a></li>
+    <li><a href="tel:+601158547313"><span data-i="tel">Telefon</span>&nbsp;+60 11-5854 7313</a></li>
+    <li><span data-i="hours">Isnin hingga Sabtu, waktu pejabat</span></li>
+   </ul>
+   <ul>
+    <li><a href="#bina" data-i="nBina">Apa kami bina</a></li>
+    <li><a href="#bahan" data-i="nBahan">Bahan</a></li>
+    <li><a href="#cara" data-i="nCara">Cara ia berfungsi</a></li>
+    <li><a href="#soalan" data-i="nFaq">Soalan lazim</a></li>
+   </ul>
+  </div>
+  <p class="legal" data-i="legal">e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295). Warranty tertakluk kepada terma dalam sebut harga anda.</p>
+ </div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const WA='601158547313';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='ms';try{const q=new URLSearchParams(location.search).get('lang');lang=q==='en'?'en':(localStorage.getItem('ecab-lang')==='en'?'en':'ms')}catch(e){}
+const L=()=>lang==='en'?1:0;
+
+const I18N={
+ list:['Senarai','List'],sections:['Seksyen','Sections'],waUs:['WhatsApp kami','WhatsApp us'],
+ nBina:['Apa kami bina','What we build'],nCara:['Cara ia berfungsi','How it works'],nBahan:['Bahan','Materials'],nSiap:['Kerja siap','Finished work'],nKaw:['Kawasan','Coverage'],nFaq:['Soalan lazim','Questions'],nCut:['Senarai potong','Cut list'],
+ h1:['Kabinet custom untuk ruang komersial.','Custom cabinetry for commercial spaces.'],
+ t1:['Diukur di tapak','Measured on site'],t2:['Dilukis dalam 3D','Drawn in 3D'],t3:['Dipotong di kilang kami','Cut in our factory'],t4:['Dipasang pasukan kami','Fitted by our team'],
+ quote:['Minta sebut harga','Get a quote'],seeBuild:['Lihat apa kami bina','See what we build'],
+ c1:['Kaunter reception &amp; bayaran','Reception &amp; payment counter'],c2:['Kaunter melengkung','Curved counter'],c3:['Fixed custom bench','Fixed custom bench'],c4:['Kaunter dengan lampu LED','Counter with LED line'],
+ tapDoor:['Tekan pintu untuk buka atau tutup.','Tap a door to open or close it.'],
+ bHead:['Apa kami bina','What we build'],concept:['Konsep 3D','3D concept'],seeWork:['Lihat kerja →','See the work →'],
+ add:['+ Senarai','+ Cut list'],added:['✓ Dalam senarai','✓ On your list'],
+ hHead:['Cara ia berfungsi','How it works'],
+ chatMsg:['Salam e.cabinet. Saya pemilik bisnes dan perlukan sebut harga kabinet custom untuk klinik di Selangor. Yang diperlukan: kaunter dan dispensary rack.','Hi e.cabinet. I\'m a business owner and I need a quote for custom cabinets for a clinic in Selangor. What I need: counter and dispensary rack.'],
+ mHead:['Bahan','Materials'],mH:['Kilang sama. Binaan sama. Bahan pilihan anda.','Same factory. Same build. Your material.'],tierAria:['Tahap bahan','Material tier'],
+ mNote:['Contoh sahaja. Bahan sebenar ditulis dalam sebut harga anda.','Examples only. Your actual materials are written into your quote.'],
+ wHead:['Kerja siap','Finished work'],wHead2:['Dipasang di tapak','Fitted on site'],wSr:['Projek yang dah siap','Finished projects'],drag:['Seret untuk pusing','Drag to turn'],prev:['Projek sebelum','Previous project'],next:['Projek seterusnya','Next project'],
+ pH:['Premis anda.','Your premises.'],pPts:['Ukur tapak<i></i>Lihat dalam 3D dahulu<i></i>Satu pasukan<i></i>Boleh digabung dengan renovasi Enoxin','Site measurement<i></i>See it in 3D first<i></i>One team<i></i>Pairs with an Enoxin renovation'],pBtn:['Saya pemilik premis','I own the premises'],
+ dH:['Lukisan anda.','Your drawings.'],dPts:['Dibina ikut lukisan anda<i></i>Diperincikan untuk BQ anda<i></i>Seiring dengan kerja tapak<i></i>Sedia untuk serahan','Built to your drawings<i></i>Itemised for your BQ<i></i>In step with the site<i></i>Ready for handover'],dBtn:['Saya reka atau bina untuk klien','I design or build for clients'],
+ homes:['Premis komersial diutamakan. Rumah atas permintaan.','Commercial premises first. Homes on request.'],
+ kH:['Semenanjung Malaysia.','Peninsular Malaysia.'],kP:['Diukur, dihantar dan dipasang di semua 13 negeri dan wilayah.','Measured, delivered and installed in all 13 states and territories.'],kDim:['Sabah dan Sarawak: belum lagi.','Sabah and Sarawak: not yet.'],
+ eno:['Satu pasukan dengan Enoxin, di sebalik lebih 50 renovasi klinik. Warranty sehingga 10 tahun, tertakluk terma.','One team with Enoxin, behind 50+ clinic renovations. Up to a 10-year warranty, terms apply.'],reno:['Tanya pasal renovasi penuh','Ask about a full renovation'],
+ qHead:['Soalan lazim','Questions'],qH:['Sebelum anda tanya.','Before you ask.'],
+ cHead:['Senarai potong anda','Your cut list'],cH:['Buka apa yang anda perlukan.','Open what you need.'],cSub:['Kami tuliskan mesej WhatsApp untuk anda.','We write the WhatsApp message for you.'],needAria:['Kabinet yang diperlukan','Cabinets you need'],tapAdd:['Tekan untuk tambah','Tap to add'],
+ iAm:['Saya ialah','I am a'],prem:['Premis','Premises'],state:['Negeri','State'],notes:['Nota','Notes'],opt:['(pilihan)','(optional)'],notesPh:['Saiz, tarikh, nama anda','Sizes, a date, your name'],pv:['Pratonton WhatsApp','WhatsApp preview'],
+ send:['Hantar di WhatsApp','Send on WhatsApp'],copy:['Salin mesej','Copy message'],copied:['Disalin','Copied'],
+ tel:['Telefon','Call'],hours:['Isnin hingga Sabtu, waktu pejabat','Monday to Saturday, office hours'],
+ legal:['e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295). Warranty tertakluk kepada terma dalam sebut harga anda.','e.cabinet is a brand of Enoxin Development Sdn Bhd (202501038295). Warranty subject to the terms in your quote.'],
+ items:[' item',' items']
+};
+const t=k=>(I18N[k]||['',''])[L()];
+
+/* data */
+const svc=[
+ {id:'counter',img:'svc-kaunter',n:['Kaunter reception &amp; bayaran','Reception &amp; payment counter'],w:['Kaunter reception','Reception counter'],s:['Kaunter','Counter'],d:['Laci tunai, ruang kabel, LED tersembunyi','Cash drawers, cable space, hidden LED']},
+ {id:'bench',img:'svc-bench',n:['Fixed custom bench','Fixed custom bench'],w:['Fixed bench','Fixed bench'],s:['Fixed bench','Fixed bench'],d:['Dibina terus ke dinding, storan di bawah','Built into the wall, storage underneath']},
+ {id:'wall',img:'svc-feature-wall',n:['Feature wall','Feature wall'],w:['Feature wall','Feature wall'],s:['Feature wall','Feature wall'],d:['Fluted, kayu atau laminate, dengan logo anda','Fluted, timber or laminate, with your logo']},
+ {id:'rack',img:'svc-dispensary',n:['Dispensary rack','Dispensary rack'],w:['Dispensary rack','Dispensary rack'],s:['Dispensary rack','Dispensary rack'],d:['Disusun ikut cara anda bekerja','Laid out around how you work']},
+ {id:'top',img:'svc-countertop',n:['Countertop','Countertop'],w:['Countertop','Countertop'],s:['Countertop','Countertop'],d:['Compact laminate, solid surface atau quartz','Compact laminate, solid surface or quartz']},
+ {id:'booth',img:'svc-booth-konsep',concept:1,n:['Event booth &amp; pameran','Event booth &amp; exhibition'],w:['Booth event','Event booth'],s:['Event booth','Event booth'],d:['Dibina ikut saiz lot anda','Built to your lot size']},
+ {id:'other',img:'svc-kabinet',n:['Kabinet &amp; storan lain','Other cabinets &amp; storage'],w:['Kabinet lain','Other cabinets'],s:['Kabinet lain','Other cabinets'],d:['Pantri, fail, display. Rumah atas permintaan','Pantry, filing, display. Homes on request']}
+];
+const steps=[
+ ['Hantar gambar ruang, pelan lantai atau idea anda di WhatsApp.','Send photos, a floor plan or an idea on WhatsApp.'],
+ ['Kami ukur ruang sebenar: paip, soket dan laluan kabel.','We measure the actual space: pipes, sockets, cable routes.'],
+ ['Anda lihat dalam 3D dan sahkan sebelum apa-apa dipotong.','You see it in 3D and approve before anything is cut.'],
+ ['Dipotong dengan mesin dan dipasang awal di kilang kami sendiri.','Machine-cut and pre-assembled in our own factory.'],
+ ['Dipasang, dikemas dan diperiksa bersama anda. Warranty bermula pada hari serahan.','Fitted, cleaned and inspected with you. The warranty starts at handover.']
+];
+const stepW=[['Hantar.','Ukur.','Lukis.','Potong.','Pasang.'],['Sent.','Measured.','Drawn.','Cut.','Fitted.']];
+const tiers=[
+ {k:'Essential',cls:'b-ess',sub:['Paling jimat','Best value'],tag:'18 mm MFC · melamine',rows:[['Badan','Body','Papan melamine (MFC) 18mm','18mm melamine board (MFC)'],['Kemasan','Finish','Melamine warna padu','Solid-colour melamine'],['Top','Top','Compact laminate','Compact laminate'],['Engsel','Hinges','Standard','Standard'],['Lampu','LED','Pilihan tambahan','Optional extra'],['Untuk','For','Storan belakang, pantry staf, rak fail','Back-of-house storage, staff pantry, file racks']]},
+ {k:'Signature',cls:'b-sig',sub:['Paling popular','Most popular'],tag:'18 mm plywood · HPL',rows:[['Badan','Body','Plywood 18mm','18mm plywood'],['Kemasan','Finish','HPL corak kayu, batu atau warna padu','HPL in woodgrain, stone or solid colour'],['Top','Top','Solid surface','Solid surface'],['Engsel','Hinges','Soft-close','Soft-close'],['Lampu','LED','LED strip tersembunyi','Concealed LED strip'],['Untuk','For','Kaunter depan, bench menunggu, dispensary rack','Front counters, waiting benches, dispensary racks']]},
+ {k:'Premium',cls:'b-pre',sub:['Paling mewah','Top of the range'],tag:'18 mm plywood · fluted veneer',rows:[['Badan','Body','Plywood 18mm','18mm plywood'],['Kemasan','Finish','Veneer kayu, lacquer atau panel fluted','Timber veneer, lacquer or fluted panels'],['Top','Top','Quartz','Quartz'],['Engsel','Hinges','Soft-close, push-to-open','Soft-close, push-to-open'],['Lampu','LED','LED dalam profil aluminium','LED in aluminium profile'],['Untuk','For','Lobi utama, feature wall','Main lobbies, feature walls']]}
+];
+const work=[
+ ['kaunter-pearlcare-poster',['Kaunter reception melengkung, klinik pergigian','Curved reception counter, dental clinic']],
+ ['g-klinik-estetik',['Kaunter reception dan koridor, klinik estetik','Reception counter and corridor, aesthetic clinic']],
+ ['g-kaunter-hijau',['Kaunter pendaftaran dan farmasi, klinik','Registration and pharmacy counter, clinic']],
+ ['kaunter-lengkung-poster',['Kaunter melengkung dan panel dinding bercahaya','Curved counter and lit wall panels']],
+ ['g-mediq',['Kaunter reception dan feature wall berlogo','Reception counter and logo feature wall']],
+ ['g-bench-dental',['Bench menunggu dan feature wall berpanel, klinik pergigian','Waiting bench and slatted feature wall, dental clinic']],
+ ['g-koridor',['Panel dinding dan pintu kemasan kayu','Timber-finish wall panels and doors']],
+ ['g-pantri-klinik',['Kabinet pantri dan sinki, bilik rawatan klinik','Pantry cabinets and sink, clinic treatment room']],
+ ['pintu-lengkung-poster',['Kabinet pantri dengan pintu melengkung','Pantry cabinet with curved doors']],
+ ['g-kaunter-led',['Kaunter putih dengan lampu LED tersembunyi','White counter with concealed LED strip']],
+ ['g-laluan-lengkung',['Laluan berbingkai lengkung dengan lampu LED','Arched entrance frame with LED lighting']],
+ ['g-kabinet-bawah',['Kabinet bawah dan countertop pantri','Base cabinets and pantry countertop']]
+];
+const states=['Perlis','Kedah','Pulau Pinang','Perak','Kelantan','Terengganu','Pahang','Selangor','Kuala Lumpur','Putrajaya','Negeri Sembilan','Melaka','Johor'];
+const faq=[
+ ['Warranty 10 tahun meliputi apa?','What does the 10-year warranty cover?','Warranty diberi untuk kerja kabinet yang kami fabrikasi dan pasang. Skop penuh, termasuk apa yang dilindungi dan tempohnya, ditulis dalam sebut harga dan dokumen serahan anda.','The warranty covers the cabinet work we fabricate and install. The full scope, including what is covered and for how long, is written into your quote and handover documents.'],
+ ['Berapa lama dari sebut harga sampai siap pasang?','How long from quote to installation?','Bergantung pada saiz projek dan bahan yang dipilih. Anggaran tempoh fabrikasi dan pemasangan dinyatakan dalam sebut harga, sebelum anda sahkan.','It depends on the size of the project and the materials chosen. Estimated fabrication and installation times are stated in your quote, before you confirm.'],
+ ['Boleh buat booth untuk event atau pameran?','Can you build booths for events or exhibitions?','Boleh. Kami bina booth custom ikut saiz lot dan tarikh event anda: backdrop berlogo, kaunter info dan rak display.','Yes. We build custom booths to your lot size and event date: logo backdrop, info counter and display racks.'],
+ ['Saya interior designer. Boleh ikut design saya sendiri?','I am an interior designer. Can you build to my design?','Boleh. Hantar lukisan atau shop drawing anda, kami bina ikut spesifikasi dan beri sebut harga terperinci ikut item untuk BQ anda.','Yes. Send your drawings or shop drawings and we build to your specification, with a detailed itemised quote for your BQ.'],
+ ['Ada caj tersembunyi?','Are there any hidden charges?','Tiada. Semua item, bahan dan ukuran ditulis dalam sebut harga. Kalau skop berubah, kami beri harga baharu dan dapatkan persetujuan anda secara bertulis dahulu.','No. Every item, material and size is written into the quote. If the scope changes, we give you a new price and get your written approval first.'],
+ ['Bagaimana cara bayaran?','How does payment work?','Bayaran dibuat mengikut peringkat kerja. Jadual bayaran penuh dinyatakan dalam sebut harga anda.','Payment is made in stages as the work progresses. The full payment schedule is stated in your quote.']
+];
+const who=[['own','Pemilik bisnes','Business owner','a business owner'],['id','Interior designer','Interior designer','an interior designer'],['con','Kontraktor','Contractor','a contractor']];
+const places=[['clinic','Klinik','Clinic','a clinic'],['dental','Klinik pergigian','Dental clinic','a dental clinic'],['pharmacy','Farmasi','Pharmacy','a pharmacy'],['hospital','Hospital','Hospital','a hospital'],['cafe','Kafe','Café','a café'],['office','Pejabat','Office','an office'],['retail','Retail','Retail shop','a retail shop'],['event','Event / pameran','Event / exhibition',''],['home','Rumah','Home','my home'],['other','Lain-lain','Other','my premises']];
+
+/* state */
+const st={who:'own',place:'clinic',items:new Set()};
+
+/* helpers */
+const enc=s=>encodeURIComponent(s);
+const io=(els,fn,opt)=>{const o=new IntersectionObserver(es=>es.forEach(e=>fn(e,o)),opt);els.forEach(el=>o.observe(el));return o};
+const mkDoor=(inner,cls='')=>`<div class="door ${cls}"><div class="inside">${inner}</div><div class="leaf l"><div class="face f"></div><div class="face b"></div><i class="edge"></i></div><div class="leaf r"><div class="face f"></div><div class="face b"></div><i class="edge"></i></div></div>`;
+const addLeaves=door=>{door.insertAdjacentHTML('beforeend','<div class="leaf l"><div class="face f"></div><div class="face b"></div><i class="edge"></i></div><div class="leaf r"><div class="face f"></div><div class="face b"></div><i class="edge"></i></div>')};
+
+/* header menu */
+const burger=$('#burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);burger.focus()}});
+
+/* hero doors */
+const grid=$('#dgrid'),cells=$$('#dgrid .dcell');
+cells.forEach(c=>{const d=c.querySelector('.door');addLeaves(d);d.querySelectorAll('.leaf .face.f').forEach(f=>f.innerHTML='<div class="ovl"><span class="wm">e.cabinet</span><span class="tg">Custom built. Factory direct.</span></div>')});
+const placeOvl=()=>{const g=grid.getBoundingClientRect(),d0=cells[0].querySelector('.door').getBoundingClientRect(),d2=cells[2].querySelector('.door').getBoundingClientRect();
+ grid.style.setProperty('--gw',g.width+'px');grid.style.setProperty('--gh',g.height+'px');grid.style.setProperty('--r1',(d0.top-g.top+d0.height/2)+'px');grid.style.setProperty('--r2',(d2.top-g.top+d2.height/2)+'px');
+ cells.forEach(c=>{const d=c.querySelector('.door'),r=d.getBoundingClientRect();d.querySelectorAll('.leaf').forEach(l=>{const left=l.classList.contains('r')?r.left+r.width/2:r.left;const o=l.querySelector('.ovl');o.style.setProperty('--ox',(left-g.left)+'px');o.style.setProperty('--oy',(r.top-g.top)+'px')})})};
+placeOvl();new ResizeObserver(placeOvl).observe(grid);
+cells.forEach((c,i)=>{c.setAttribute('aria-pressed','false');c.onclick=()=>{const d=c.querySelector('.door');const o=!d.classList.contains('open');d.classList.toggle('open',o);c.setAttribute('aria-pressed',o)}});
+const openHero=()=>cells.forEach((c,i)=>setTimeout(()=>{c.querySelector('.door').classList.add('open');c.setAttribute('aria-pressed','true')},reduce?0:i*260));
+if(reduce)openHero();else setTimeout(openHero,1700);
+
+/* list count */
+const paintCount=(bump)=>{const n=st.items.size,b=$('#listBtn');$('#listN').textContent=n;b.classList.toggle('has',n>0);if(bump&&!reduce){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}};
+const toggleItem=id=>{st.items.has(id)?st.items.delete(id):st.items.add(id);paintCount(true);paintTiles();paintBuild();paintMsg()};
+
+/* pinned sections */
+const pins=[];
+const pinProgress=sec=>{const r=sec.getBoundingClientRect(),stg=sec.querySelector('.stage'),span=r.height-stg.offsetHeight;return Math.min(1,Math.max(0,(-r.top+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||0)/span))};
+const scrollToStep=(sec,i,n)=>{const r=sec.getBoundingClientRect(),stg=sec.querySelector('.stage'),span=r.height-stg.offsetHeight;window.scrollTo({top:scrollY+r.top-64+span*(i+.5)/n,behavior:reduce?'auto':'smooth'})};
+
+/* what we build */
+const bSec=$('#bina'),bDoor=$('#bDoor');addLeaves(bDoor);
+const wheel=$('#wheel ol');
+wheel.innerHTML=svc.map((s,i)=>`<li><button type="button" data-i="${i}"></button></li>`).join('');
+let bShown=0,bWant=0,bBusy=false;
+const paintBuild=()=>{const s=svc[bShown];$('#bName').innerHTML=s.n[L()];$('#bDesc').textContent=s.d[L()];$('#bCnt').textContent=`0${bShown+1} / 07`;const a=$('#bAdd'),on=st.items.has(s.id);a.textContent=on?t('added'):t('add');a.setAttribute('aria-pressed',on);
+ $$('#wheel button').forEach((b,i)=>{b.innerHTML=svc[i].w[L()];const d=i-bShown;b.style.opacity=d<0?0:[1,.5,.28,.14][d]??.08;b.tabIndex=d<0?-1:0});
+ const li=wheel.children[bShown];wheel.style.transform=`translateY(${-li.offsetTop}px)`};
+const bGo=()=>{if(bBusy||bWant===bShown)return;bBusy=true;bDoor.classList.remove('open');$('#bMeta').classList.add('fade');
+ setTimeout(()=>{bShown=bWant;const s=svc[bShown];$('#bImg').src=`assets/projek/${s.img}.webp`;bDoor.classList.toggle('concept',!!s.concept);paintBuild();$('#bMeta').classList.remove('fade');
+  const go=()=>{bDoor.classList.add('open');setTimeout(()=>{bBusy=false;bGo()},reduce?0:650)};const im=$('#bImg');im.complete?go():(im.onload=go,setTimeout(go,600))},reduce?0:520)};
+$('#bAdd').onclick=()=>toggleItem(svc[bShown].id);
+wheel.onclick=e=>{const b=e.target.closest('button');if(b)scrollToStep(bSec,+b.dataset.i,7)};
+svc.forEach(s=>{const im=new Image();im.src=`assets/projek/${s.img}.webp`});
+pins.push(()=>{const p=pinProgress(bSec);bSec.querySelector('.stage').style.setProperty('--p',p);const i=Math.min(6,Math.floor(p*7*0.999));if(i!==bWant){bWant=i;bGo()}});
+
+/* how it works */
+const hSec=$('#cara'),fitDoor=$('#fitDoor'),fitVid=$('#fitVid');addLeaves(fitDoor);
+let hStep=-1;
+const hv=[$('#hv0'),$('#hv1'),$('#hv1'),$('#hv3'),$('#hv4')];
+const paintHow=()=>{const i=Math.max(0,hStep);$('#hCnt').textContent=`0${i+1} / 05`;$('#hCap').textContent=steps[i][L()];$('#words').innerHTML=stepW[L()].map((w,k)=>`<span class="${k<i?'past':k===i?'cur':''}">${w}</span>`).join(' ')};
+const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);
+ if(i===4){if(!fitVid.getAttribute('src')){fitVid.poster=fitVid.dataset.poster;fitVid.src=fitVid.dataset.src}setTimeout(()=>fitDoor.classList.add('open'),reduce?0:250);if(!reduce)fitVid.play().catch(()=>{})}else{fitDoor.classList.remove('open');fitVid.pause()}
+ paintHow()};
+setHow(0);
+pins.push(()=>{const p=pinProgress(hSec);hSec.querySelector('.stage').style.setProperty('--p',p);setHow(Math.min(4,Math.floor(p*5*0.999)))});
+
+let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;pins.forEach(f=>f());route()})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* materials */
+let tier=1;
+$('#tabs').innerHTML=tiers.map((x,i)=>`<button type="button" data-t="${i}"><b>${x.k}</b><span></span></button>`).join('');
+$('#stack').innerHTML=tiers.map(x=>`<div class="board ${x.cls}"><div class="lbl">${x.k}<small>${x.tag}</small></div></div>`).join('');
+const paintTier=()=>{const x=tiers[tier];$$('#tabs button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===tier);b.querySelector('span').textContent=tiers[i].sub[L()]});
+ $$('#stack .board').forEach((b,i)=>{b.className=`board ${tiers[i].cls} p${(i-tier+3)%3}`});
+ $('#spec').innerHTML=x.rows.map(r=>`<div><dt>${r[L()]}</dt><dd>${r[2+L()]}</dd></div>`).join('')};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tier=+b.dataset.t;paintTier()}};
+
+/* finished work ring */
+const ring=$('#ring'),rStage=$('#ringStage'),N=work.length,STEP=360/N;
+ring.innerHTML=work.map(w=>`<figure><img src="assets/projek/${w[0]}.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>`).join('');
+const figs=[...ring.children];let R=400,ang=0,vel=0,drag=false,lastX=0,idle=0,target=null,front=-1,ringOn=false;
+const ringLayout=()=>{const iw=Math.min(320,Math.max(200,innerWidth*.6));rStage.style.setProperty('--iw',iw+'px');R=Math.round(iw/2/Math.tan(Math.PI/N))+24;figs.forEach((f,i)=>f.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`)};
+ringLayout();addEventListener('resize',ringLayout);
+const paintCap=()=>{$('#wCap').textContent=work[front][1][L()]};
+const ringTick=()=>{if(!ringOn)return;requestAnimationFrame(ringTick);
+ if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93}else{vel=0;const near=Math.round(ang/STEP)*STEP;const goal=target??near;ang+=(goal-ang)*.08;if(Math.abs(goal-ang)<.05){ang=goal;target=null}
+  if(!reduce&&performance.now()-idle>3200&&target===null){target=Math.round(ang/STEP)*STEP-STEP;idle=performance.now()}}}
+ ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
+ const f=((Math.round(-ang/STEP)%N)+N)%N;if(f!==front){front=f;paintCap()}};
+io([rStage],e=>{const was=ringOn;ringOn=e.isIntersecting;if(ringOn&&!was){idle=performance.now();ringTick()}});
+rStage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;vel=0;target=null;rStage.classList.add('grab');try{rStage.setPointerCapture(e.pointerId)}catch(er){}});
+rStage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.22;vel=dx*.22;idle=performance.now()});
+const endDrag=()=>{drag=false;rStage.classList.remove('grab');idle=performance.now()};rStage.addEventListener('pointerup',endDrag);rStage.addEventListener('pointercancel',endDrag);
+$('#rPrev').onclick=()=>{target=Math.round(ang/STEP)*STEP+STEP;idle=performance.now()};
+$('#rNext').onclick=()=>{target=Math.round(ang/STEP)*STEP-STEP;idle=performance.now()};
+front=0;paintCap();ring.style.transform=`translateZ(${-R}px)`;
+
+/* coverage route */
+const rt=$('#route');
+rt.innerHTML=states.map((s,i)=>`<li style="--x:${Math.round(18+16*Math.sin(i*.95))}"><span>${s}</span></li>`).join('');
+const pts=states.map((s,i)=>[18+16*Math.sin(i*.95),22+i*44]);
+const pathD=(()=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}return d})();
+rt.insertAdjacentHTML('afterbegin',`<svg width="60" height="${states.length*44}" aria-hidden="true"><path d="${pathD}" fill="none" stroke="#2a2d5c" stroke-width="1.5"/><path id="routeLit" d="${pathD}" fill="none" stroke="#fff" stroke-width="1.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>${pts.map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</svg>`);
+const route=()=>{const r=rt.getBoundingClientRect(),mid=innerHeight*.62;const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));const lit=Math.round(p*states.length);
+ $('#routeLit').style.strokeDashoffset=1-Math.min(1,p*1.02);$$('#route li').forEach((li,i)=>li.classList.toggle('lit',i<lit));$$('#route .dot').forEach((d,i)=>d.classList.toggle('lit',i<lit))};
+
+/* faq */
+const paintFaq=()=>{const open=$$('#faqList details').map(d=>d.open);$('#faqList').innerHTML=faq.map((q,i)=>`<details${(open.length?open[i]:i===0)?' open':''}><summary>${q[L()]}<i aria-hidden="true"></i></summary><p>${q[2+L()]}</p></details>`).join('')};
+
+/* cut list */
+const tiles=$('#tiles');
+tiles.innerHTML=svc.map((s,i)=>`<button type="button" class="tile" data-id="${s.id}" aria-pressed="false"><div class="door"><div class="inside"><img src="assets/projek/${s.img}.webp" alt="" loading="lazy"></div><div class="leaf one"><div class="face f"><small>0${i+1}<br><span class="ta"></span></small><b class="tn"></b></div><div class="face b"></div><i class="edge"></i></div></div><span class="chip"></span></button>`).join('');
+tiles.onclick=e=>{const b=e.target.closest('.tile');if(b)toggleItem(b.dataset.id)};
+const paintTiles=()=>$$('#tiles .tile').forEach((b,i)=>{const s=svc[i],on=st.items.has(s.id);b.setAttribute('aria-pressed',on);b.querySelector('.door').classList.toggle('open',on);b.querySelector('.tn').innerHTML=s.s[L()];b.querySelector('.ta').textContent=t('tapAdd');b.querySelector('.chip').textContent='✓ '+s.s[L()].replace('&amp;','&')});
+$('#seg').innerHTML=who.map(w=>`<button type="button" data-v="${w[0]}"></button>`).join('');
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b){st.who=b.dataset.v;paintForm()}};
+$('#negeri').innerHTML=states.map(s=>`<option${s==='Selangor'?' selected':''}>${s}</option>`).join('');
+$('#place').onchange=e=>{st.place=e.target.value;paintMsg()};
+$('#negeri').onchange=()=>paintMsg();$('#nota').oninput=()=>paintMsg();$('#form').onsubmit=e=>e.preventDefault();
+const paintForm=()=>{$$('#seg button').forEach((b,i)=>{b.textContent=who[i][1+L()];b.setAttribute('aria-pressed',b.dataset.v===st.who)});
+ const pl=$('#place');pl.innerHTML=places.map(p=>`<option value="${p[0]}"${p[0]===st.place?' selected':''}>${p[1+L()]}</option>`).join('');paintMsg()};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(lang==='en'?' and ':' dan ')+a[a.length-1];
+const msg=()=>{const it=svc.filter(s=>st.items.has(s.id)).map(s=>s.s[L()].replace('&amp;','&').toLowerCase());const n=$('#nota').value.trim(),neg=$('#negeri').value,ev=st.place==='event',w=who.find(x=>x[0]===st.who),p=places.find(x=>x[0]===st.place);let m;
+ if(lang==='en'){m=`Hi e.cabinet. I'm ${w[3]} and I need a quote for ${ev?'a custom booth for an event or exhibition':'custom cabinets for '+p[3]} in ${neg}.`;m+=it.length?`\n\nWhat I need: ${list(it)}.`:"\n\nI'm not sure which cabinets I need yet. Could you suggest some?";if(n)m+=`\n\nNotes: ${n}`}
+ else{m=`Salam e.cabinet. Saya ${w[1].toLowerCase()} dan perlukan sebut harga ${ev?'booth custom untuk event atau pameran':'kabinet custom untuk '+(st.place==='other'?'premis':p[1].toLowerCase())} di ${neg}.`;m+=it.length?`\n\nYang diperlukan: ${list(it)}.`:'\n\nSaya belum pasti kabinet apa yang sesuai, boleh bantu cadangkan?';if(n)m+=`\n\nNota: ${n}`}
+ return m};
+const paintMsg=()=>{const m=msg();$('#preview').textContent=m;const u=`https://wa.me/${WA}?text=${enc(m)}`;$('#send').href=u;$$('[data-wa]').forEach(a=>{a.href=`https://wa.me/${WA}?text=${enc(lang==='en'?'Hi e.cabinet, I would like a quote.':'Salam e.cabinet, saya nak minta sebut harga.')}`;a.target='_blank';a.rel='noopener'})};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('#copy').textContent=t('copied');setTimeout(()=>$('#copy').textContent=t('copy'),1800)}catch(e){}};
+$$('[data-who]').forEach(b=>b.onclick=()=>{st.who=b.dataset.who;paintForm();$('#senarai').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* reveal */
+io($$('.who .blk'),(e,o)=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}},{threshold:.25});
+
+/* language */
+const applyLang=l=>{lang=l==='en'?'en':'ms';document.documentElement.lang=lang;
+ $$('[data-i]').forEach(e=>{const v=I18N[e.dataset.i];if(v)e.innerHTML=v[L()]});
+ $$('[data-i-aria]').forEach(e=>{const v=I18N[e.dataset.iAria];if(v)e.setAttribute('aria-label',v[L()])});
+ $$('[data-i-ph]').forEach(e=>{const v=I18N[e.dataset.iPh];if(v)e.setAttribute('placeholder',v[L()])});
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#renoLink').href=`https://wa.me/${WA}?text=${enc(lang==='en'?'Hi Enoxin, I would like to ask about a full renovation.':'Salam Enoxin, saya nak tanya pasal renovasi penuh.')}`;
+ paintBuild();paintHow();paintTier();paintCap();paintFaq();paintTiles();paintForm();paintCount();
+ try{localStorage.setItem('ecab-lang',lang)}catch(e){}
+ try{const u=new URL(location.href);lang==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}};
+$$('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+applyLang(lang);onScroll();
+}
+</script>
+</body>
+</html>
