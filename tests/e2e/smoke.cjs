@@ -1,0 +1,264 @@
+/**
+ * Phase 1 end-to-end smoke test (Playwright, no test runner needed).
+ *   npm run build && npm run start   # in one terminal
+ *   npm run test:e2e                 # in another
+ * Env: BASE_URL (default http://localhost:3000), SCREENSHOTS_DIR (default test-results/screenshots)
+ */
+const { chromium, devices } = require("playwright");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const BASE = process.env.BASE_URL || "http://localhost:3000";
+const SHOTS = process.env.SCREENSHOTS_DIR || path.join(__dirname, "../../test-results/screenshots");
+fs.mkdirSync(SHOTS, { recursive: true });
+
+const PATHS = [
+  "/", "/healthcare", "/healthcare/gp", "/healthcare/dental", "/healthcare/aesthetic", "/healthcare/specialist",
+  "/healthcare/calculator", "/healthcare/planner", "/healthcare/ckaps", "/healthcare/assistant",
+  "/retail", "/fnb", "/office", "/wellness", "/projects", "/estimate", "/contact", "/ecabinet", "/privacy",
+];
+
+let passed = 0;
+const failures = [];
+async function check(name, fn) {
+  try {
+    await fn();
+    passed++;
+    console.log(`  ok   ${name}`);
+  } catch (e) {
+    failures.push(name);
+    console.log(`  FAIL ${name}\n       ${String(e.message || e).split("\n")[0]}`);
+  }
+}
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+const url = (p) => BASE + p;
+const nbsp = (s) => s.replace(/ /g, " ");
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const consoleErrors = [];
+  page.on("console", (m) => m.type() === "error" && consoleErrors.push(`${page.url()}: ${m.text()}`));
+  page.on("pageerror", (e) => consoleErrors.push(`${page.url()}: ${e.message}`));
+
+  console.log("Routes (EN + BM)");
+  for (const p of PATHS) {
+    for (const lang of ["en", "ms"]) {
+      const full = lang === "en" ? p : p === "/" ? "/ms" : `/ms${p}`;
+      await check(`${full} renders`, async () => {
+        const res = await page.goto(url(full), { waitUntil: "domcontentloaded" });
+        assert(res.status() === 200, `status ${res.status()}`);
+        assert((await page.locator("h1").count()) === 1, "expected exactly one h1");
+        const htmlLang = await page.getAttribute("html", "lang");
+        assert(htmlLang === (lang === "en" ? "en-MY" : "ms-MY"), `html lang ${htmlLang}`);
+        const canonical = await page.getAttribute('link[rel="canonical"]', "href");
+        assert(canonical && new URL(canonical).pathname === full, `canonical ${canonical}`);
+        assert((await page.locator('link[rel="alternate"][hreflang="ms-MY"]').count()) === 1, "missing hreflang");
+        const noAlt = await page.locator("img:not([alt])").count();
+        assert(noAlt === 0, `${noAlt} images without alt`);
+      });
+    }
+  }
+
+  console.log("Routing");
+  await check("/en/... redirects to the clean English URL", async () => {
+    const res = await page.request.get(url("/en/healthcare"), { maxRedirects: 0 });
+    assert(res.status() === 308 && res.headers().location.endsWith("/healthcare"), `got ${res.status()}`);
+  });
+  await check("unknown page returns 404 with navigation", async () => {
+    const res = await page.goto(url("/does-not-exist"));
+    assert(res.status() === 404, `status ${res.status()}`);
+    assert(await page.getByRole("heading", { name: "That page doesn't exist" }).isVisible(), "branded 404 not shown");
+    assert(await page.locator("header").getByRole("link", { name: "Healthcare" }).first().isVisible(), "no site header on 404");
+  });
+  await check("unknown clinic type returns 404", async () => {
+    const res = await page.goto(url("/healthcare/veterinary"));
+    assert(res.status() === 404, `status ${res.status()}`);
+  });
+  await check("sitemap lists EN and BM URLs", async () => {
+    const xml = await (await page.request.get(url("/sitemap.xml"))).text();
+    assert(xml.includes("/healthcare/planner") && xml.includes("/ms/healthcare/planner"), "missing entries");
+  });
+
+  console.log("Desktop navigation");
+  await check("Commercial dropdown opens, links to every industry, closes on Escape", async () => {
+    await page.goto(url("/"));
+    const btn = page.getByRole("button", { name: "Commercial" });
+    await btn.click();
+    assert((await btn.getAttribute("aria-expanded")) === "true", "not expanded");
+    for (const name of ["Retail & boutique", "Café & F&B", "Corporate office", "Gym, wellness & other"]) {
+      assert(await page.locator("#commercial-menu").getByRole("link", { name }).isVisible(), `missing ${name}`);
+    }
+    await page.keyboard.press("Escape");
+    assert((await btn.getAttribute("aria-expanded")) === "false", "still expanded");
+  });
+  await check("homepage healthcare feature leads into the ezclinic hub", async () => {
+    await page.goto(url("/"));
+    await page.getByRole("link", { name: /Enter ezclinic/ }).click();
+    await page.waitForURL("**/healthcare");
+    assert(await page.locator('nav[aria-label="ezclinic"]').isVisible(), "ezclinic sub-nav missing");
+  });
+  await check("ezclinic sub-nav reaches every clinic type and tool", async () => {
+    await page.goto(url("/healthcare"));
+    const sub = page.locator('nav[aria-label="ezclinic"]');
+    for (const [name, p] of [["Dental", "/healthcare/dental"], ["EZ Planner", "/healthcare/planner"], ["EZ Check", "/healthcare/ckaps"]]) {
+      await sub.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**${p}`);
+      assert((await sub.getByRole("link", { name, exact: true }).getAttribute("aria-current")) === "page", `${name} not current`);
+    }
+  });
+  await check("skip link is the first focusable element", async () => {
+    await page.goto(url("/"));
+    await page.keyboard.press("Tab");
+    const text = await page.evaluate(() => document.activeElement && document.activeElement.textContent);
+    assert(text === "Skip to content", `first focus: ${text}`);
+  });
+
+  console.log("Language switching");
+  await check("EN → BM keeps the page and switches language", async () => {
+    await page.goto(url("/healthcare/planner"));
+    await page.locator('[role="group"][aria-label="Language"]').first().getByRole("link", { name: "BM" }).click();
+    await page.waitForURL("**/ms/healthcare/planner");
+    assert((await page.getAttribute("html", "lang")) === "ms-MY", "lang not ms-MY");
+    assert((await page.locator("h1").textContent()) === "EZ Planner", "wrong page");
+  });
+  await check("BM → EN returns to the clean URL", async () => {
+    await page.locator('[role="group"][aria-label="Bahasa"]').first().getByRole("link", { name: "EN" }).click();
+    await page.waitForURL((u) => u.pathname === "/healthcare/planner");
+  });
+
+  console.log("Tools");
+  await check("EZ Estimate: blueprint example 1,000 sqft GP → RM85,000 – RM120,000", async () => {
+    await page.goto(url("/healthcare/calculator?type=gp&area=1000"));
+    const range = page.getByTestId("estimate-range");
+    await range.waitFor();
+    assert(nbsp(await range.textContent()) === "RM85,000 – RM120,000", `got ${await range.textContent()}`);
+  });
+  await check("EZ Estimate: selecting aircond increases the range; invalid area shows an error", async () => {
+    await page.getByLabel("New air-conditioning").check();
+    assert(nbsp(await page.getByTestId("estimate-range").textContent()) === "RM97,000 – RM140,000", `got ${await page.getByTestId("estimate-range").textContent()}`);
+    await page.locator('input[type="number"][aria-label="Floor area (sqft)"]').fill("50");
+    assert(await page.getByText("Enter a floor area between 200 and 20,000 sqft.").first().isVisible(), "no area error");
+    assert((await page.getByTestId("estimate-range").count()) === 0, "range still shown for invalid area");
+  });
+  await check("Commercial estimate: blueprint example 1,500 sqft office → RM132,000 – RM243,000", async () => {
+    await page.goto(url("/estimate?industry=office&area=1500"));
+    const range = page.getByTestId("estimate-range");
+    await range.waitFor();
+    assert(nbsp(await range.textContent()) === "RM132,000 – RM243,000", `got ${await range.textContent()}`);
+  });
+  await check("EZ Planner: 1,400 sqft GP sketch flags items for professional review", async () => {
+    await page.goto(url("/healthcare/planner?type=gp"));
+    const flags = await page.getByTestId("planner-flags").textContent();
+    for (const f of ["Accessibility", "Actual dimensions", "Toilet location", "Power load"]) assert(flags.includes(f), `missing flag ${f}`);
+    assert(await page.getByText("not a construction drawing", { exact: false }).isVisible(), "no disclaimer");
+  });
+  await check("EZ Check: all Yes → 100% and ready; never a pass/fail", async () => {
+    await page.goto(url("/healthcare/ckaps"));
+    const yes = page.locator("label", { hasText: /^Yes$/ });
+    for (let i = 0; i < (await yes.count()); i++) await yes.nth(i).click();
+    assert((await page.getByTestId("readiness-score").textContent()) === "100%", "score not 100%");
+    assert(await page.getByRole("heading", { name: "Ready for a consultation" }).isVisible(), "level not ready");
+    assert(await page.getByText("It is not a regulatory assessment", { exact: false }).isVisible(), "no disclaimer");
+  });
+  await check("EZ Assistant: scripted intake ends with tool suggestions and a human hand-off", async () => {
+    await page.goto(url("/healthcare/assistant"));
+    for (const choice of ["Dental", "No, there's an old fit-out", "Not yet", "1,000 to 1,500 sqft"]) {
+      await page.getByRole("button", { name: choice, exact: true }).click();
+    }
+    assert(await page.getByRole("link", { name: "See a cost range in EZ Estimate" }).isVisible(), "no estimate suggestion");
+    assert(await page.getByText("I won't guess", { exact: false }).isVisible(), "no escalation line");
+  });
+  await check("Estimate → contact carries the brief over", async () => {
+    await page.goto(url("/healthcare/calculator?type=gp&area=1000"));
+    await page.getByRole("link", { name: "Send as project brief" }).click();
+    await page.waitForURL("**/contact?**");
+    await page.getByText("Brought over from the tool you used:").waitFor({ timeout: 5000 });
+    assert((await page.locator("select").first().inputValue()) === "gp", "industry not prefilled");
+  });
+  await check("Contact form: empty submit shows errors; valid submit prepares the brief (nothing sent)", async () => {
+    await page.goto(url("/contact"));
+    await page.getByRole("button", { name: "Prepare my brief" }).click();
+    assert(await page.getByText("Some fields need attention.").isVisible(), "no error summary");
+    assert((await page.getByLabel("Your name").getAttribute("aria-invalid")) === "true", "name not invalid");
+    await page.getByLabel("Your name").fill("Test Doctor");
+    await page.getByLabel("Mobile number").fill("12345");
+    await page.getByLabel("Type of space").selectOption("dental");
+    await page.getByLabel(/I agree/).check();
+    await page.getByRole("button", { name: "Prepare my brief" }).click();
+    assert(await page.getByText("Enter a Malaysian mobile number", { exact: false }).first().isVisible(), "phone error missing");
+    await page.getByLabel("Mobile number").fill("012-345 6789");
+    await page.getByRole("button", { name: "Prepare my brief" }).click();
+    const brief = await page.getByTestId("brief").textContent();
+    assert(brief.includes("Test Doctor") && brief.includes("Dental clinic"), "brief incomplete");
+    assert(await page.getByText("WhatsApp number pending approval").isVisible(), "WhatsApp placeholder not shown");
+  });
+
+  // Desktop screenshots
+  for (const [name, p] of [["desktop-home", "/"], ["desktop-healthcare", "/healthcare"], ["desktop-ez-estimate", "/healthcare/calculator"], ["desktop-ez-planner", "/healthcare/planner"], ["desktop-office", "/office"]]) {
+    await page.goto(url(p), { waitUntil: "networkidle" });
+    await page.waitForTimeout(2600); // let the hero drawing finish
+    await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
+  }
+
+  console.log("Mobile (iPhone 13)");
+  const mctx = await browser.newContext({ ...devices["iPhone 13"] });
+  const m = await mctx.newPage();
+  m.on("pageerror", (e) => consoleErrors.push(`${m.url()}: ${e.message}`));
+  await check("no horizontal overflow on any page", async () => {
+    for (const p of PATHS) {
+      await m.goto(url(p), { waitUntil: "domcontentloaded" });
+      const over = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert(over <= 0, `${p} overflows by ${over}px`);
+    }
+  });
+  await check("mobile menu opens, locks scroll, closes on Escape, navigates", async () => {
+    await m.goto(url("/"));
+    const btn = m.getByRole("button", { name: "Menu" });
+    await btn.click();
+    const box = await m.locator("#mobile-menu").boundingBox();
+    assert(box && box.height >= 600, `menu panel height ${box && box.height}`);
+    assert(await m.locator("#mobile-menu").getByRole("link", { name: "Corporate office" }).isVisible(), "menu links not visible");
+    assert((await m.evaluate(() => document.body.style.overflow)) === "hidden", "scroll not locked");
+    await m.screenshot({ path: path.join(SHOTS, "mobile-menu-open.png") });
+    await m.keyboard.press("Escape");
+    assert(await m.locator("#mobile-menu").isHidden(), "menu not closed by Escape");
+    await btn.click();
+    await m.locator("#mobile-menu").getByRole("button", { name: "Close menu" }).click();
+    assert(await m.locator("#mobile-menu").isHidden(), "menu not closed by its close button");
+    await m.getByRole("button", { name: "Menu" }).click();
+    await m.locator("#mobile-menu").getByRole("link", { name: "Corporate office" }).click();
+    await m.waitForURL("**/office");
+    assert(await m.locator("#mobile-menu").isHidden(), "menu stays open after navigation");
+  });
+  for (const [name, p] of [["mobile-home", "/"], ["mobile-healthcare-bm", "/ms/healthcare"], ["mobile-ez-estimate", "/healthcare/calculator"]]) {
+    await m.goto(url(p), { waitUntil: "networkidle" });
+    await m.waitForTimeout(2600);
+    await m.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
+  }
+
+  console.log("Reduced motion");
+  await check("hero drawing is fully visible immediately with prefers-reduced-motion", async () => {
+    const rctx = await browser.newContext({ reducedMotion: "reduce" });
+    const r = await rctx.newPage();
+    await r.goto(url("/"));
+    const offset = await r.evaluate(() => getComputedStyle(document.querySelector(".plan-draw path")).strokeDashoffset);
+    assert(offset === "0px" || offset === "0", `dashoffset ${offset}`);
+    await rctx.close();
+  });
+
+  await check("no console or page errors anywhere", async () => {
+    const real = consoleErrors.filter((e) => !/status of 404/.test(e)); // expected on the 404 checks
+    assert(real.length === 0, real.slice(0, 3).join(" | "));
+  });
+
+  await browser.close();
+  console.log(`\n${passed} passed, ${failures.length} failed`);
+  if (failures.length) process.exit(1);
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

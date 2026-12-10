@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Self-hosted Latin subsets (English and Bahasa Malaysia both use Latin). OFL licences in /public/fonts. */
+@font-face {
+  font-family: "Montserrat Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Working brand tokens. Draft, pending management approval (see BRAND_GUIDELINES.md). */
+@theme {
+  --color-midnight: #161a38;
+  --color-midnight-2: #1f2550;
+  --color-midnight-3: #2a3163;
+  --color-silver: #c9cdd6;
+  --color-steel: #7e8498;
+  --color-mist: #eef1f6;
+  --color-paper: #f8f9fb;
+  --color-clinic: #2b7a99;
+  --color-clinic-deep: #1d5a73;
+  --color-timber: #b08a5a;
+  --color-warn: #8a5a00;
+
+  --font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(2.5rem, 5.2vw, 4.3rem);
+  --text-hero--line-height: 1.02;
+  --text-display: clamp(2rem, 4vw, 3.4rem);
+  --text-display--line-height: 1.08;
+}
+
+:root {
+  --metal: linear-gradient(100deg, #8d919c 0%, #eceef2 38%, #a6aab4 62%, #dfe2e7 100%);
+  --metal-line: #b9bdc7;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--color-midnight);
+  color: #e7e9ef;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid #f2f3f6;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.theme-clinic :focus-visible { outline-color: var(--color-clinic); }
+
+/* Metallic type: matched to the logo. Use once per view. */
+.metal-text {
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Clinic theme: everything inside /healthcare */
+.theme-clinic {
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-midnight);
+}
+
+/* Hero plan drawing: one orchestrated moment on load */
+.plan-draw path,
+.plan-draw rect,
+.plan-draw line {
+  stroke-dasharray: var(--len, 1);
+  stroke-dashoffset: var(--len, 1);
+  animation: draw 1.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.plan-draw .plan-label {
+  opacity: 0;
+  animation: appear 0.6s ease forwards;
+  animation-delay: calc(var(--d, 0s) + 1.4s);
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-draw path, .plan-draw rect, .plan-draw line { animation: none; stroke-dashoffset: 0; }
+  .plan-draw .plan-label { animation: none; opacity: 1; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Range inputs */
+input[type="range"] { accent-color: currentColor; }
+
+/* Hide scrollbar on the horizontal clinic sub-nav, keep it scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
