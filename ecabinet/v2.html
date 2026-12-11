@@ -167,16 +167,34 @@ html:not(.js) .leaf{display:none}
 .thumbs img,.thumbs span{width:48px;height:62px;border-radius:4px;object-fit:cover;background:#1a1d4d}
 .hv.on .bubble,.hv.on .thumbs{opacity:1;transform:none}
 .plan{position:absolute;left:4%;right:4%;top:14%;bottom:10%}
-.ruler{display:flex;height:34px;align-items:flex-end}
-.ruler span{position:relative;height:12px;border-left:1.5px solid #cfd2ea;border-bottom:1.5px solid #cfd2ea;transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
+.plan{--cw:64px;--t:0}
+.ruler{display:flex;height:34px;align-items:flex-end;margin-left:var(--cw)}
+.ruler span{position:relative;height:12px;border-left:1.5px solid #cfd2ea;border-bottom:1.5px solid #cfd2ea;transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease)}
 .ruler span:last-child{border-right:1.5px solid #cfd2ea}
-.ruler span b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 10px var(--fm);color:#fff;opacity:0;transition:opacity .4s}
-.hv.on .ruler span{transform:none}
-.hv.on .ruler span b{opacity:1}
-.ruler span:nth-child(2){transition-delay:.12s}.ruler span:nth-child(3){transition-delay:.24s}.ruler span:nth-child(4){transition-delay:.36s}
+.ruler span b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 10px var(--fm);color:#fff;opacity:0;transition:opacity .3s .15s}
+.ruler span.m,.hv.draw .ruler span{transform:none}
+.ruler span.m b,.hv.draw .ruler span b{opacity:1}
 .gridbox{position:absolute;left:0;right:0;top:46px;bottom:0;border:1px solid var(--line-d);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.tape,.room{transition:opacity .4s}
+.hv.draw .tape,.hv.draw .room{opacity:0}
+.tape{position:absolute;left:0;right:0;top:22px;height:56px}
+.tcase{position:absolute;left:0;top:0;width:var(--cw);height:56px;border-radius:16px 16px 16px 8px;background:linear-gradient(160deg,#f6d24c,#d8a51a);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),0 10px 20px -6px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:2}
+.tcase::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:6px;border-radius:3px;background:#1c1d26}
+.lcd{margin-left:8px;min-width:42px;padding:2px 5px;border-radius:4px;background:#1d2616;color:#c8f27a;font:500 12px/1.2 var(--fm);text-align:right}
+.tcase small{margin-left:8px;font:600 8px var(--fm);letter-spacing:.1em;color:#3a2e08}
+.blade{position:absolute;left:var(--cw);right:0;top:32px;height:16px}
+.tf{position:absolute;inset:0;clip-path:inset(0 calc((1 - var(--t)) * 100%) 0 0);background:repeating-linear-gradient(90deg,#1b1b1b 0 1.5px,transparent 1.5px 30px) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,#1b1b1b 0 1px,transparent 1px 6px) 0 0/100% 5px no-repeat,linear-gradient(#f6d24c,#e6b72a);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.hook{position:absolute;top:-5px;left:calc(var(--t) * 100% - 3px);width:6px;height:26px;border-radius:1px;background:linear-gradient(90deg,#c9ced8,#8a909c)}
+.room{position:absolute;left:var(--cw);right:0;top:96px;height:calc(100% - 120px);max-height:220px;border:3px solid #cfd2ea;border-bottom:0}
+.mk{position:absolute;top:12px;left:calc(var(--x) * 100%);transform:translate(var(--tx,-50%),6px);display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:#1a1d4d;border:1px solid rgba(255,255,255,.18);font:500 10px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#e3e5f6;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s var(--ease)}
+.mk::before{content:"";position:absolute;left:calc(-1 * var(--tx,-50%));top:-15px;width:1px;height:14px;background:rgba(246,210,76,.7)}
+.mk i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mk.on{opacity:1;transform:translate(var(--tx,-50%),0)}
+.cnt{position:absolute;left:4%;right:4%;top:46%;height:26%;border:1.5px dashed var(--gold);border-radius:4px;display:grid;place-items:center;font:500 10px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .5s}
+.cnt.on{opacity:1}
 .gridbox img{position:absolute;left:0;top:50%;width:62%;height:auto;transform:translateY(-50%);clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease);background:#fff}
 .hv.draw .gridbox img{clip-path:inset(0 0 0 0)}
+.gridbox img{z-index:3}
 .strips{position:absolute;inset:3% 6%;display:flex;gap:4%}
 .strips i{flex:1;background-image:url(assets/projek/p-pasang.webp);background-size:300% 100%;opacity:0;transform:translateY(-24px);transition:opacity .5s,transform .7s var(--ease)}
 .strips i:nth-child(1){background-position:0 0}.strips i:nth-child(2){background-position:50% 0;transition-delay:.12s}.strips i:nth-child(3){background-position:100% 0;transition-delay:.24s}
@@ -411,7 +429,7 @@ html:not(.js) .rv{opacity:1;transform:none}
    <div class="hgrid">
     <div class="hvis">
      <div class="hv on" id="hv0"><div class="chat"><header><i>e</i>e.cabinet by Enoxin</header><div class="body"><div class="bubble" data-i="chatMsg">Salam e.cabinet. Saya pemilik bisnes dan perlukan sebut harga kabinet custom untuk klinik di Selangor. Yang diperlukan: kaunter dan dispensary rack.</div><div class="thumbs"><img src="assets/projek/p-pasang.webp" alt="" loading="lazy"><img src="assets/projek/p-design.webp" alt="" loading="lazy"><span></span></div></div></div></div>
-     <div class="hv" id="hv1"><div class="plan"><div class="ruler"><span style="flex:800"><b>800</b></span><span style="flex:1413"><b>1413</b></span><span style="flex:2148"><b>2148</b></span><span style="flex:1785"><b>1785</b></span></div><div class="gridbox"><img src="assets/projek/p-design.webp" alt="" loading="lazy" width="960" height="552"></div></div></div>
+     <div class="hv" id="hv1"><div class="plan"><div class="ruler"><span style="flex:800"><b>800</b></span><span style="flex:1413"><b>1413</b></span><span style="flex:2148"><b>2148</b></span><span style="flex:1785"><b>1785</b></span></div><div class="gridbox"><div class="tape" aria-hidden="true"><div class="tcase"><span class="lcd" id="tRead">0</span><small>mm</small></div><div class="blade"><i class="tf"></i><i class="hook"></i></div></div><div class="room" aria-hidden="true"><span class="mk" style="--x:.2"><i></i><span data-i="mk1">Soket</span></span><span class="mk" style="--x:.55"><i></i><span data-i="mk2">Paip</span></span><span class="mk" style="--x:.9;--tx:-88%"><i></i><span data-i="mk3">Kabel</span></span><span class="cnt" id="tCnt" data-i="mk4">Kaunter</span></div><img src="assets/projek/p-design.webp" alt="" loading="lazy" width="960" height="552"></div></div></div>
      <div class="hv" id="hv3"><div class="strips"><i></i><i></i><i></i></div></div>
      <div class="hv" id="hv4"><div class="fit"><div class="door" id="fitDoor"><div class="inside"><video id="fitVid" muted loop playsinline preload="none" data-poster="assets/projek/potong-countertop-poster.webp" data-src="assets/projek/potong-countertop.mp4" aria-hidden="true"></video></div></div></div></div>
     </div>
@@ -587,6 +605,7 @@ const I18N={
  cHead:['Senarai potong anda','Your cut list'],cH:['Buka apa yang anda perlukan.','Open what you need.'],cSub:['Kami tuliskan mesej WhatsApp untuk anda.','We write the WhatsApp message for you.'],needAria:['Kabinet yang diperlukan','Cabinets you need'],tapAdd:['Tekan untuk tambah','Tap to add'],
  iAm:['Saya ialah','I am a'],prem:['Premis','Premises'],state:['Negeri','State'],notes:['Nota','Notes'],opt:['(pilihan)','(optional)'],notesPh:['Saiz, tarikh, nama anda','Sizes, a date, your name'],pv:['Pratonton WhatsApp','WhatsApp preview'],
  send:['Hantar di WhatsApp','Send on WhatsApp'],copy:['Salin mesej','Copy message'],copied:['Disalin','Copied'],
+ mk1:['Soket','Socket'],mk2:['Paip','Pipe'],mk3:['Kabel','Cable'],mk4:['Kaunter','Counter'],
  tel:['Telefon','Call'],hours:['Isnin hingga Sabtu, waktu pejabat','Monday to Saturday, office hours'],
  legal:['e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295). Warranty tertakluk kepada terma dalam sebut harga anda.','e.cabinet is a brand of Enoxin Development Sdn Bhd (202501038295). Warranty subject to the terms in your quote.'],
  items:[' item',' items']
@@ -701,10 +720,22 @@ pins.push(()=>{const p=pinProgress(bSec);bSec.querySelector('.stage').style.setP
 /* how it works */
 const hSec=$('#cara'),fitDoor=$('#fitDoor'),fitVid=$('#fitVid');addLeaves(fitDoor);
 let hStep=-1,hOn=false;
-io([hSec],e=>{hOn=e.isIntersecting;hOn&&hStep===4?vPlay(fitVid):fitVid.pause()});
+/* measuring tape (step 2) */
+const plan=$('#hv1 .plan'),tRead=$('#tRead'),rSpans=$$('#hv1 .ruler span'),mks=$$('#hv1 .mk'),TOT=6146,BND=[0,800,2213,4361,6146].map(v=>v/TOT);let tRun=0;
+const tapeSet=t=>{plan.style.setProperty('--t',t);tRead.textContent=Math.round(t*TOT);mks.forEach(m=>m.classList.toggle('on',t>=+m.style.getPropertyValue('--x')-.02))};
+const tMarks=n=>{rSpans.forEach((r,i)=>r.classList.toggle('m',i<n));$('#tCnt').classList.toggle('on',n>=4)};
+const tAnim=(a,b,d,id)=>new Promise(res=>{const t0=performance.now();const f=now=>{if(id!==tRun)return res(false);const k=Math.min(1,(now-t0)/d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tapeSet(a+(b-a)*e);k<1?requestAnimationFrame(f):res(true)};requestAnimationFrame(f)});
+const tWait=(ms,id)=>new Promise(r=>setTimeout(()=>r(id===tRun),ms));
+const tapeStart=async()=>{const id=++tRun;if(reduce){tapeSet(1);tMarks(4);return}
+ while(id===tRun){tMarks(0);tapeSet(0);if(!await tWait(300,id))return;
+  for(let k=1;k<5;k++){if(!await tAnim(BND[k-1],BND[k],520+(BND[k]-BND[k-1])*1500,id))return;tMarks(k);if(!await tWait(380,id))return}
+  if(!await tWait(2200,id))return;if(!await tAnim(1,0,650,id))return}};
+const tapeStop=()=>{tRun++};
+const tapeSync=()=>{hOn&&hStep===1?tapeStart():tapeStop()};
+io([hSec],e=>{hOn=e.isIntersecting;hOn&&hStep===4?vPlay(fitVid):fitVid.pause();tapeSync()});
 const hv=[$('#hv0'),$('#hv1'),$('#hv1'),$('#hv3'),$('#hv4')];
 const paintHow=()=>{const i=Math.max(0,hStep);$('#hCnt').textContent=`0${i+1} / 05`;$('#hCap').textContent=steps[i][L()];$('#words').innerHTML=stepW[L()].map((w,k)=>`<span class="${k<i?'past':k===i?'cur':''}">${w}</span>`).join(' ')};
-const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);
+const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);i===1&&hOn?tapeStart():tapeStop();if(i===2){tapeSet(1);tMarks(4)}
  if(i===4){if(!fitVid.getAttribute('src')){fitVid.poster=fitVid.dataset.poster;fitVid.src=fitVid.dataset.src}setTimeout(()=>fitDoor.classList.add('open'),reduce?0:250);if(hOn)vPlay(fitVid)}else{fitDoor.classList.remove('open');fitVid.pause()}
  paintHow()};
 setHow(0);
