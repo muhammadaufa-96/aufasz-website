@@ -3,8 +3,8 @@ import type { Lang } from "@/lib/i18n";
 /**
  * Finished Enoxin projects, as already published by Enoxin on enoxin.my (project portfolio, April 2026),
  * plus recent handovers from Enoxin's own "Project yang dh siap" photo folder (December 2026).
- * Names and places are the ones Enoxin published or the client's own signage shows; `place` is left out
- * where Enoxin has not confirmed it. Photos are the original uploads, not the
+ * Names and places are the ones Enoxin published, the client's own signage shows, or Aufa confirmed;
+ * `place` is optional and left out where Enoxin has not confirmed it. Photos are the original uploads, not the
  * AI-enhanced "featured" versions, re-saved without EXIF/GPS data. No prices, floor areas or dates
  * are shown because enoxin.my does not publish them. Add those only from Enoxin's own records.
  */
@@ -26,6 +26,7 @@ export const PROJECTS: Project[] = [
     slug: "luma-clinic",
     name: "Luma Clinic",
     sector: "healthcare",
+    place: "Petaling Jaya",
     kind: { en: "Aesthetic clinic", ms: "Klinik estetik" },
     photos: [
       p("luma-clinic", 1, 960, 1280, "Reception counter under a curved, cove-lit ceiling", "Kaunter penyambut tetamu di bawah siling melengkung berlampu tersembunyi"),
@@ -41,6 +42,7 @@ export const PROJECTS: Project[] = [
     slug: "mediq-clinics-kl-city-clinic",
     name: "MediQ Clinics, KL City Clinic",
     sector: "healthcare",
+    place: "Gombak",
     kind: { en: "Medical clinic", ms: "Klinik perubatan" },
     photos: [
       p("mediq-clinics-kl-city-clinic", 1, 960, 1280, "Waiting area with arch feature wall and terrazzo floor", "Ruang menunggu dengan dinding ciri gerbang dan lantai terrazzo"),
@@ -58,6 +60,28 @@ export const PROJECTS: Project[] = [
       p("pearl-care-dental", 1, 960, 1280, "Curved reception counter under a lit tooth logo", "Kaunter penyambut tetamu melengkung di bawah logo gigi berlampu"),
       p("pearl-care-dental", 2, 960, 1280, "Surgery cabinets with stone-look worktop", "Kabinet bilik rawatan dengan permukaan kemasan batu"),
       p("pearl-care-dental", 3, 960, 1280, "L-shaped sterilisation counter with twin sinks", "Kaunter sterilisasi bentuk L dengan sinki berkembar"),
+    ],
+  },
+  {
+    slug: "klinik-rasa-sihat",
+    name: "Klinik Rasa Sihat",
+    sector: "healthcare",
+    place: "Desa Coalfields",
+    kind: { en: "Medical clinic", ms: "Klinik perubatan" },
+    photos: [
+      p("klinik-rasa-sihat", 1, 960, 1280, "Curved reception counter against sage-green wall panels", "Kaunter penyambut tetamu melengkung dengan panel dinding hijau sage"),
+      p("klinik-rasa-sihat", 2, 960, 1280, "Pantry cabinets with green herringbone tiles", "Kabinet pantri dengan jubin hijau corak herringbone"),
+      p("klinik-rasa-sihat", 3, 960, 1280, "Dispensary shelving in timber and white", "Rak dispensari kayu dan putih"),
+    ],
+  },
+  {
+    slug: "osel-clinic",
+    name: "Osel Clinic",
+    sector: "healthcare",
+    place: "Kuala Lumpur",
+    kind: { en: "Clinic", ms: "Klinik" },
+    photos: [
+      p("osel-clinic", 1, 960, 1280, "Corridor of arched doors leading to an arched city-view window", "Koridor pintu gerbang menuju tingkap gerbang berpemandangan bandar"),
     ],
   },
   {

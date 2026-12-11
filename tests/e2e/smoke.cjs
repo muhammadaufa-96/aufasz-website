@@ -251,11 +251,11 @@ const nbsp = (s) => s.replace(/ /g, " ");
     assert(text.includes("more than 100 projects"), "project count missing");
   });
 
-  await check("projects page: 20 real projects, healthcare first, photos load, thumbnails swap", async () => {
+  await check("projects page: 22 real projects, healthcare first, photos load, thumbnails swap", async () => {
     await page.goto(url("/projects"), { waitUntil: "networkidle" });
     const ids = await page.locator("main section[id]").evaluateAll((s) => s.map((x) => x.id));
     assert(ids.join() === "healthcare,commercial,residential", `sections ${ids}`);
-    assert((await page.locator("main article").count()) === 20, "expected 20 projects");
+    assert((await page.locator("main article").count()) === 22, "expected 22 projects");
     // Lazy images only load near the viewport, so walk down the page first.
     for (const img of await page.locator("main article img").all()) await img.scrollIntoViewIfNeeded();
     await page.waitForLoadState("networkidle");

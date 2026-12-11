@@ -141,7 +141,7 @@ Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`). Rates come from the s
 3. ~~SSM number and official address~~ Done December 2026: SSM 202501038295, Puncak Alam office address, "more than 100 projects", all confirmed by Aufa. Phone, email and CIDB G3 are from enoxin.my, WhatsApp 011-5854 7313 confirmed
 4. e.cabinet website URL
 5. `RATE_CARD_JSON` set on the host at launch; confirmation that section totals may be shown publicly; confirmed retail / F&B sample rates; specialist and wellness templates (see §6.1)
-6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, before/after pairs, and the town for Luma Clinic and MediQ Clinics KL City Clinic (20 projects live: 17 from enoxin.my in Phase 2c, 3 from Enoxin's Drive in Phase 2d)
+6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, before/after pairs, and more Osel Clinic photos (22 projects live: 17 from enoxin.my in Phase 2c, 5 from Enoxin's Drive in Phase 2d)
 7. Verified reviews (Google Business Profile link)
 8. CKAPS source documents for the knowledge base
 9. Privacy notice (PDPA 2010) wording and consent text
