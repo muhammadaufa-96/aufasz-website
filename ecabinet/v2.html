@@ -231,7 +231,7 @@ html:not(.js) .leaf{display:none}
 .ringstage.grab{cursor:grabbing}
 .ring{position:absolute;left:50%;top:50%;width:var(--iw);height:calc(var(--iw)*4/3);margin:calc(var(--iw)*-2/3) 0 0 calc(var(--iw)/-2);transform-style:preserve-3d}
 .ring figure{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#151845}
-.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring img,.ring video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .wfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;color:var(--mut-d)}
 .wcap{flex:1;text-align:center;color:#e3e5f6;font-size:14px;min-height:2.6em}
 .rbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-d);background:none;cursor:pointer;display:grid;place-items:center}
@@ -376,7 +376,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   <div>
    <div class="dgrid" id="dgrid">
     <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-klinik-estetik.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>01</span><b data-i="c1">Kaunter reception &amp; bayaran</b></span></button>
-    <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/kaunter-pearlcare-poster.webp" alt="" width="720" height="1280"></div></div><span class="cap"><span>02</span><b data-i="c2">Kaunter melengkung</b></span></button>
+    <button type="button" class="dcell"><div class="door"><div class="inside"><video id="heroVid" muted loop playsinline preload="none" poster="assets/projek/kaunter-pearlcare-poster.webp" data-src="assets/projek/kaunter-pearlcare.mp4" aria-hidden="true"></video></div></div><span class="cap"><span>02</span><b data-i="c2">Kaunter melengkung</b></span></button>
     <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-bench-dental.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>03</span><b data-i="c3">Fixed custom bench</b></span></button>
     <button type="button" class="dcell"><div class="door"><div class="inside"><img src="assets/projek/g-kaunter-led.webp" alt="" width="720" height="960"></div></div><span class="cap"><span>04</span><b data-i="c4">Kaunter dengan lampu LED</b></span></button>
    </div>
@@ -558,6 +558,8 @@ document.documentElement.classList.add('js');
 const WA='601158547313';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=reduce||!!(navigator.connection&&navigator.connection.saveData);
+const vPlay=v=>{if(still||!v)return;if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})};
 let lang='ms';try{const q=new URLSearchParams(location.search).get('lang');lang=q==='en'?'en':(localStorage.getItem('ecab-lang')==='en'?'en':'ms')}catch(e){}
 const L=()=>lang==='en'?1:0;
 
@@ -664,7 +666,11 @@ const placeOvl=()=>{const g=grid.getBoundingClientRect(),d0=cells[0].querySelect
  cells.forEach(c=>{const d=c.querySelector('.door'),r=d.getBoundingClientRect();d.querySelectorAll('.leaf').forEach(l=>{const left=l.classList.contains('r')?r.left+r.width/2:r.left;const o=l.querySelector('.ovl');o.style.setProperty('--ox',(left-g.left)+'px');o.style.setProperty('--oy',(r.top-g.top)+'px')})})};
 placeOvl();new ResizeObserver(placeOvl).observe(grid);
 cells.forEach((c,i)=>{c.setAttribute('aria-pressed','false');c.onclick=()=>{const d=c.querySelector('.door');const o=!d.classList.contains('open');d.classList.toggle('open',o);c.setAttribute('aria-pressed',o)}});
-const openHero=()=>cells.forEach((c,i)=>setTimeout(()=>{c.querySelector('.door').classList.add('open');c.setAttribute('aria-pressed','true')},reduce?0:i*260));
+const heroVid=$('#heroVid'),heroCell=heroVid.closest('.dcell');let heroOn=false;
+const heroPlay=()=>{heroOn&&heroCell.querySelector('.door').classList.contains('open')?vPlay(heroVid):heroVid.pause()};
+io([grid],e=>{heroOn=e.isIntersecting;heroPlay()});
+heroCell.addEventListener('click',()=>setTimeout(heroPlay,0));
+const openHero=()=>cells.forEach((c,i)=>setTimeout(()=>{c.querySelector('.door').classList.add('open');c.setAttribute('aria-pressed','true');if(c===heroCell)heroPlay()},reduce?0:i*260));
 if(reduce)openHero();else setTimeout(openHero,1700);
 
 /* list count */
@@ -694,11 +700,12 @@ pins.push(()=>{const p=pinProgress(bSec);bSec.querySelector('.stage').style.setP
 
 /* how it works */
 const hSec=$('#cara'),fitDoor=$('#fitDoor'),fitVid=$('#fitVid');addLeaves(fitDoor);
-let hStep=-1;
+let hStep=-1,hOn=false;
+io([hSec],e=>{hOn=e.isIntersecting;hOn&&hStep===4?vPlay(fitVid):fitVid.pause()});
 const hv=[$('#hv0'),$('#hv1'),$('#hv1'),$('#hv3'),$('#hv4')];
 const paintHow=()=>{const i=Math.max(0,hStep);$('#hCnt').textContent=`0${i+1} / 05`;$('#hCap').textContent=steps[i][L()];$('#words').innerHTML=stepW[L()].map((w,k)=>`<span class="${k<i?'past':k===i?'cur':''}">${w}</span>`).join(' ')};
 const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);
- if(i===4){if(!fitVid.getAttribute('src')){fitVid.poster=fitVid.dataset.poster;fitVid.src=fitVid.dataset.src}setTimeout(()=>fitDoor.classList.add('open'),reduce?0:250);if(!reduce)fitVid.play().catch(()=>{})}else{fitDoor.classList.remove('open');fitVid.pause()}
+ if(i===4){if(!fitVid.getAttribute('src')){fitVid.poster=fitVid.dataset.poster;fitVid.src=fitVid.dataset.src}setTimeout(()=>fitDoor.classList.add('open'),reduce?0:250);if(hOn)vPlay(fitVid)}else{fitDoor.classList.remove('open');fitVid.pause()}
  paintHow()};
 setHow(0);
 pins.push(()=>{const p=pinProgress(hSec);hSec.querySelector('.stage').style.setProperty('--p',p);setHow(Math.min(4,Math.floor(p*5*0.999)))});
@@ -717,7 +724,8 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tier=+b.dataset.
 
 /* finished work ring */
 const ring=$('#ring'),rStage=$('#ringStage'),N=work.length,STEP=360/N;
-ring.innerHTML=work.map(w=>`<figure><img src="assets/projek/${w[0]}.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>`).join('');
+ring.innerHTML=work.map(w=>`<figure>${w[0].endsWith('-poster')?`<video muted loop playsinline preload="none" poster="assets/projek/${w[0]}.webp" data-src="assets/projek/${w[0].replace('-poster','')}.mp4" aria-hidden="true"></video>`:`<img src="assets/projek/${w[0]}.webp" alt="" loading="lazy" decoding="async" draggable="false">`}</figure>`).join('');
+const ringVids=()=>figs.forEach((f,i)=>{const v=f.querySelector('video');if(!v)return;i===front&&ringOn?vPlay(v):v.pause()});
 const figs=[...ring.children];let R=400,ang=0,vel=0,drag=false,lastX=0,idle=0,target=null,front=-1,ringOn=false;
 const ringLayout=()=>{const iw=Math.min(320,Math.max(200,innerWidth*.6));rStage.style.setProperty('--iw',iw+'px');R=Math.round(iw/2/Math.tan(Math.PI/N))+24;figs.forEach((f,i)=>f.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`)};
 ringLayout();addEventListener('resize',ringLayout);
@@ -726,13 +734,13 @@ const ringTick=()=>{if(!ringOn)return;requestAnimationFrame(ringTick);
  if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.93}else{vel=0;const near=Math.round(ang/STEP)*STEP;const goal=target??near;ang+=(goal-ang)*.08;if(Math.abs(goal-ang)<.05){ang=goal;target=null}
   if(!reduce&&performance.now()-idle>3200&&target===null){target=Math.round(ang/STEP)*STEP-STEP;idle=performance.now()}}}
  ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
- const f=((Math.round(-ang/STEP)%N)+N)%N;if(f!==front){front=f;paintCap()}};
-io([rStage],e=>{const was=ringOn;ringOn=e.isIntersecting;if(ringOn&&!was){idle=performance.now();ringTick()}});
+ const f=((Math.round(-ang/STEP)%N)+N)%N;if(f!==front){front=f;paintCap();ringVids()}};
+io([rStage],e=>{const was=ringOn;ringOn=e.isIntersecting;ringVids();if(ringOn&&!was){idle=performance.now();ringTick()}});
 rStage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;vel=0;target=null;rStage.classList.add('grab');try{rStage.setPointerCapture(e.pointerId)}catch(er){}});
 rStage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.22;vel=dx*.22;idle=performance.now()});
 const endDrag=()=>{drag=false;rStage.classList.remove('grab');idle=performance.now()};rStage.addEventListener('pointerup',endDrag);rStage.addEventListener('pointercancel',endDrag);
-$('#rPrev').onclick=()=>{target=Math.round(ang/STEP)*STEP+STEP;idle=performance.now()};
-$('#rNext').onclick=()=>{target=Math.round(ang/STEP)*STEP-STEP;idle=performance.now()};
+$('#rPrev').onclick=()=>{target=(target??Math.round(ang/STEP)*STEP)+STEP;idle=performance.now()};
+$('#rNext').onclick=()=>{target=(target??Math.round(ang/STEP)*STEP)-STEP;idle=performance.now()};
 front=0;paintCap();ring.style.transform=`translateZ(${-R}px)`;
 
 /* coverage route */
