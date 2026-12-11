@@ -67,8 +67,8 @@ tests/e2e/         Playwright smoke test
 
 Everything that needs management approval is labelled on screen and kept in one place:
 
-- `lib/site.ts`: SSM number, e.cabinet URL, production domain, site-visit fee confirmation, healthcare brand name. Phone, email, office address, social links and CIDB grade are set from enoxin.my; WhatsApp 011-5854 7313 is set
-- `content/projects.ts`: 17 projects from the enoxin.my portfolio, photos in `public/projects/` (original uploads, EXIF stripped). Higher-resolution originals and floor areas would improve it
+- `lib/site.ts`: e.cabinet URL, production domain, site-visit fee confirmation, healthcare brand name. Phone, email, social links and CIDB grade are set from enoxin.my; WhatsApp 011-5854 7313, SSM 202501038295 and the Puncak Alam address are confirmed
+- `content/projects.ts`: 20 projects, 17 from the enoxin.my portfolio and 3 recent handovers from Enoxin's Drive (Luma Clinic, MediQ Clinics KL City Clinic, Pearl Care Dental Kulim). Photos in `public/projects/`, EXIF stripped. Higher-resolution originals of the older photos, floor areas and the town for Luma and MediQ would improve it
 - Rate card: the estimator prices from Enoxin's rate card on the server only. It is **not** in this public repo. Supply it as `RATE_CARD_JSON` (JSON or base64) on the host, or as `data/ratecard.json` locally (git-ignored). See [`docs/ARCHITECTURE.md` §6.1](docs/ARCHITECTURE.md#61-estimator-rate-card-phase-2b)
 
 The full list is in [`docs/ARCHITECTURE.md` §7](docs/ARCHITECTURE.md#7-missing-inputs-management-approval-gates).

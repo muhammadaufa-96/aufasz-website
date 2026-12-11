@@ -1,5 +1,30 @@
 # Changelog
 
+## Phase 2d: New clinic projects, SSM and project count (December 2026, preview only)
+
+### Added
+- Three recently finished clinics from Enoxin's Google Drive folders "Project yang dh siap" and "Luma clinic before & after": Luma Clinic (aesthetic, 7 photos), MediQ Clinics KL City Clinic (medical, 3 photos) and Klinik Pergigian Pearl Care Dental, Kulim (dental, 3 photos). The projects page now lists 20 projects, 11 of them clinics.
+- Luma Clinic leads the homepage "Spaces we have finished", with Sinaran and MediQ as the other two clinics (Aesthetic Royal and Nova stay on the projects page). The ezclinic hub now opens with Luma, MediQ and Pearl Care.
+- SSM registration number 202501038295 in the footer (no longer "Pending").
+- "More than 100 projects finished" on the homepage, projects page and footer, as confirmed by Aufa.
+
+### Changed
+- `place` is optional on a project. Luma and MediQ show no town until Enoxin confirms one; the homepage tile shows the clinic type instead.
+- The Puncak Alam office stays the published address, as confirmed by Aufa.
+
+### Sources and choices
+- Only real site photos taken after handover were used: iPhone originals, converted from HEIC, resized to 960 x 1280 and saved without EXIF/GPS. Photos with identifiable people, a mirror reflection, unpacked furniture or a toilet were left out.
+- Not used, although they are in the same Drive folder: 3D renders, design proposals and reference images from other studios (watermarks such as "FM DESIGN" and "VIEL STUDIO", Santerra, Aura Dental, boutique proposals). They are not finished Enoxin work, so showing them would misrepresent the portfolio. Photos of other projects whose names are not known yet were also left out.
+- Names come from the clinics' own signage and Enoxin's Drive project folders. No LOA, BQ or price was read for this.
+
+### Tests
+- E2E: 20 projects; the projects check now scrolls through the page so lazy images load before counting; first homepage tile is Luma Clinic; footer shows the SSM number and the project count.
+
+### Still pending
+- Town for Luma Clinic and MediQ Clinics KL City Clinic.
+- Names for the other finished projects in the Drive folder (sage-green reception, rattan cabinet office, arched corridor) if they should be shown.
+- Higher-resolution originals of the 17 enoxin.my photos and the warranty wording.
+
 ## Phase 2c: Real projects and company details from enoxin.my (December 2026, not deployed)
 
 ### Added
@@ -17,10 +42,8 @@
 - E2E: footer contact details, 17 projects in healthcare-first order with all photos loading, thumbnail swap with `aria-pressed`, homepage and hub project photos.
 
 ### Still pending
-- SSM registration number (not on enoxin.my).
-- Which address is official for invoices: the CIDB certificate lists No. 28C, Jalan BPU 6, Bandar Puchong Utama; enoxin.my lists the Puncak Alam office.
-- Higher-resolution originals of the project photos (the uploads are 400 to 960 px wide).
-- Confirm the project count claim to use (the enoxin.my pages disagree) and the warranty wording.
+- ~~SSM number, official address, project count~~ (settled in Phase 2d).
+- Higher-resolution originals of the project photos (the uploads are 400 to 960 px wide) and the warranty wording.
 
 ## Phase 2b: Estimator runs on the Enoxin rate card (December 2026, not deployed)
 

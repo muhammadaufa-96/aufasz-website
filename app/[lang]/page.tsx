@@ -221,7 +221,7 @@ export default async function HomePage({ params }: Props) {
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 to-transparent p-4 pt-10">
                       <span className="block font-bold text-white">{pr.name}</span>
-                      <span className="block text-[0.9rem] text-silver">{pr.place}</span>
+                      <span className="block text-[0.9rem] text-silver">{pr.place ?? pr.kind[lang]}</span>
                     </span>
                   </Link>
                 </li>

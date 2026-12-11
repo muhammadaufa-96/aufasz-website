@@ -5,8 +5,8 @@
  */
 export const site = {
   company: "Enoxin Development Sdn. Bhd.",
-  /** PLACEHOLDER: SSM registration number */
-  ssm: null as string | null,
+  /** SSM registration number. Confirmed by Aufa, December 2026. */
+  ssm: "202501038295" as string | null,
   /** PLACEHOLDER: canonical production domain. Used for sitemap, canonical URLs and hreflang. */
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** WhatsApp, international format without "+". Confirmed by Aufa, December 2026. */

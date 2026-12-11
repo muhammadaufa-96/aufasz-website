@@ -58,6 +58,7 @@ docs/                       This file, design notes
 | `tailwindcss` 4 + `@tailwindcss/postcss` | Blueprint stack; design tokens in CSS `@theme` | 1 |
 | *(no package)* Montserrat + IBM Plex Sans | Latin `woff2` files self-hosted in `public/fonts/` (taken from Fontsource, OFL), two preloaded. No Google Fonts request, no extra dependency | 1 |
 | Playwright (pre-installed in the dev container) | E2E smoke and screenshots | 1 |
+| *(dev-time only, not installed in the repo)* `pillow-heif` | Converting iPhone HEIC photos to JPEG when preparing `public/projects/`. Installed in a scratch folder, never a site dependency | 2d |
 
 Deliberately **not** added in Phase 1, with the reason:
 
@@ -137,10 +138,10 @@ Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`). Rates come from the s
 
 1. Healthcare brand name (ezclinic is a working name), trademark and domain
 2. Vector (SVG) logo files and a wordmark-only lockup for small sizes; approved hex values and typefaces
-3. SSM registration number; which address is official (CIDB certificate: Puchong; enoxin.my: Puncak Alam office). Phone, email, office address and CIDB G3 are set from enoxin.my, WhatsApp 011-5854 7313 confirmed December 2026
+3. ~~SSM number and official address~~ Done December 2026: SSM 202501038295, Puncak Alam office address, "more than 100 projects", all confirmed by Aufa. Phone, email and CIDB G3 are from enoxin.my, WhatsApp 011-5854 7313 confirmed
 4. e.cabinet website URL
 5. `RATE_CARD_JSON` set on the host at launch; confirmation that section totals may be shown publicly; confirmed retail / F&B sample rates; specialist and wellness templates (see §6.1)
-6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, and before/after pairs (the portfolio itself is live from enoxin.my, Phase 2c)
+6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, before/after pairs, and the town for Luma Clinic and MediQ Clinics KL City Clinic (20 projects live: 17 from enoxin.my in Phase 2c, 3 from Enoxin's Drive in Phase 2d)
 7. Verified reviews (Google Business Profile link)
 8. CKAPS source documents for the knowledge base
 9. Privacy notice (PDPA 2010) wording and consent text

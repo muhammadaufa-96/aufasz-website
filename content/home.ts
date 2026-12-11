@@ -83,7 +83,7 @@ export const home = defineContent({
     },
     proof: {
       title: "Spaces we have finished",
-      text: "Three clinics, a boutique and a café, photographed on site after handover.",
+      text: "More than 100 projects finished. Here are three clinics, a boutique and a café, photographed on site after handover.",
       reviews: "Verified Google reviews will be linked here.",
       cta: "See the projects page",
     },
@@ -176,7 +176,7 @@ export const home = defineContent({
     },
     proof: {
       title: "Ruang yang kami dah siapkan",
-      text: "Tiga klinik, sebuah butik dan sebuah kafe, diambil gambar di tapak selepas serahan.",
+      text: "Lebih 100 projek dah siap. Ini tiga klinik, sebuah butik dan sebuah kafe, diambil gambar di tapak selepas serahan.",
       reviews: "Ulasan Google yang disahkan akan dipautkan di sini.",
       cta: "Lihat halaman projek",
     },

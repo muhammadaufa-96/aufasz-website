@@ -91,7 +91,7 @@ export default async function HealthcareHub({ params }: Props) {
                   <Image src={p.photos[0].src} alt={p.photos[0].alt[lang]} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <p className="mt-3 font-bold">{p.name}</p>
-                <p className="text-[0.92rem] text-midnight/70">{p.kind[lang]}, {p.place}</p>
+                <p className="text-[0.92rem] text-midnight/70">{[p.kind[lang], p.place].filter(Boolean).join(", ")}</p>
               </li>
             ))}
           </ul>

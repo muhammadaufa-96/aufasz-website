@@ -1,15 +1,17 @@
 import type { Lang } from "@/lib/i18n";
 
 /**
- * Finished Enoxin projects, as already published by Enoxin on enoxin.my (project portfolio, April 2026).
- * Names and places are the ones Enoxin published there. Photos are the original uploads, not the
+ * Finished Enoxin projects, as already published by Enoxin on enoxin.my (project portfolio, April 2026),
+ * plus recent handovers from Enoxin's own "Project yang dh siap" photo folder (December 2026).
+ * Names and places are the ones Enoxin published or the client's own signage shows; `place` is left out
+ * where Enoxin has not confirmed it. Photos are the original uploads, not the
  * AI-enhanced "featured" versions, re-saved without EXIF/GPS data. No prices, floor areas or dates
  * are shown because enoxin.my does not publish them. Add those only from Enoxin's own records.
  */
 export type Sector = "healthcare" | "commercial" | "residential";
 type T = Record<Lang, string>;
 export type ProjectPhoto = { src: string; w: number; h: number; alt: T };
-export type Project = { slug: string; name: string; sector: Sector; place: string; kind: T; photos: ProjectPhoto[] };
+export type Project = { slug: string; name: string; sector: Sector; place?: string; kind: T; photos: ProjectPhoto[] };
 
 const p = (slug: string, n: number, w: number, h: number, en: string, ms: string): ProjectPhoto => ({
   src: `/projects/${slug}/${n}.jpg`,
@@ -20,6 +22,44 @@ const p = (slug: string, n: number, w: number, h: number, en: string, ms: string
 
 export const PROJECTS: Project[] = [
   // Healthcare
+  {
+    slug: "luma-clinic",
+    name: "Luma Clinic",
+    sector: "healthcare",
+    kind: { en: "Aesthetic clinic", ms: "Klinik estetik" },
+    photos: [
+      p("luma-clinic", 1, 960, 1280, "Reception counter under a curved, cove-lit ceiling", "Kaunter penyambut tetamu di bawah siling melengkung berlampu tersembunyi"),
+      p("luma-clinic", 2, 960, 1280, "Lounge with a curved sofa against a navy feature wall", "Ruang rehat dengan sofa melengkung di depan dinding ciri biru gelap"),
+      p("luma-clinic", 3, 960, 1280, "Waiting area on a timber floor inlay", "Ruang menunggu di atas lantai kayu berbentuk"),
+      p("luma-clinic", 4, 960, 1280, "Rounded, lit archway into the treatment corridor", "Gerbang melengkung berlampu ke koridor rawatan"),
+      p("luma-clinic", 5, 960, 1280, "Treatment room with an arched, backlit headwall", "Bilik rawatan dengan dinding kepala gerbang berlampu belakang"),
+      p("luma-clinic", 6, 960, 1280, "Corridor of timber doors with cove lighting", "Koridor pintu kayu dengan lampu tersembunyi"),
+      p("luma-clinic", 7, 960, 1280, "Frosted glass partition beside the lounge", "Partition kaca kabur di sebelah ruang rehat"),
+    ],
+  },
+  {
+    slug: "mediq-clinics-kl-city-clinic",
+    name: "MediQ Clinics, KL City Clinic",
+    sector: "healthcare",
+    kind: { en: "Medical clinic", ms: "Klinik perubatan" },
+    photos: [
+      p("mediq-clinics-kl-city-clinic", 1, 960, 1280, "Waiting area with arch feature wall and terrazzo floor", "Ruang menunggu dengan dinding ciri gerbang dan lantai terrazzo"),
+      p("mediq-clinics-kl-city-clinic", 2, 960, 1280, "Reception counter with timber slat wall and lit signage", "Kaunter penyambut tetamu dengan dinding bilah kayu dan papan tanda berlampu"),
+      p("mediq-clinics-kl-city-clinic", 3, 960, 1280, "Treatment room with sink cabinet and examination couch", "Bilik rawatan dengan kabinet sinki dan katil pemeriksaan"),
+    ],
+  },
+  {
+    slug: "pearl-care-dental",
+    name: "Klinik Pergigian Pearl Care Dental",
+    sector: "healthcare",
+    place: "Kulim",
+    kind: { en: "Dental clinic", ms: "Klinik pergigian" },
+    photos: [
+      p("pearl-care-dental", 1, 960, 1280, "Curved reception counter under a lit tooth logo", "Kaunter penyambut tetamu melengkung di bawah logo gigi berlampu"),
+      p("pearl-care-dental", 2, 960, 1280, "Surgery cabinets with stone-look worktop", "Kabinet bilik rawatan dengan permukaan kemasan batu"),
+      p("pearl-care-dental", 3, 960, 1280, "L-shaped sterilisation counter with twin sinks", "Kaunter sterilisasi bentuk L dengan sinki berkembar"),
+    ],
+  },
   {
     slug: "klinik-pergigian-sinaran",
     name: "Klinik Pergigian Sinaran",
@@ -239,9 +279,9 @@ export const SECTORS: Sector[] = ["healthcare", "commercial", "residential"];
 
 /** Homepage selection: healthcare-led (3 of 5), retail and F&B one look away. */
 export const FEATURED: { slug: string; photo: number }[] = [
+  { slug: "luma-clinic", photo: 0 },
   { slug: "klinik-pergigian-sinaran", photo: 0 },
-  { slug: "aesthetic-royal-clinic", photo: 0 },
-  { slug: "nova-clinic", photo: 0 },
+  { slug: "mediq-clinics-kl-city-clinic", photo: 0 },
   { slug: "butik-hijannah", photo: 0 },
   { slug: "cafe-melaka", photo: 0 },
 ];

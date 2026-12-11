@@ -49,7 +49,7 @@ export default async function Page({ params }: Props) {
                       labels={p.photos.map((_, n) => t.showPhoto(n + 1, p.photos.length))}
                     />
                     <h3 id={`${p.slug}-name`} className="mt-4 text-lg font-bold text-white">{p.name}</h3>
-                    <p className="text-silver">{p.place}</p>
+                    {p.place && <p className="text-silver">{p.place}</p>}
                     <p className="text-[0.92rem] text-steel">{p.kind[lang]}</p>
                   </article>
                 </li>
