@@ -13,12 +13,28 @@ export const site = {
   whatsapp: "601158547313" as string | null,
   /** The same number as Malaysians write it. */
   whatsappDisplay: "011-5854 7313",
-  /** PLACEHOLDER */
-  phone: null as string | null,
-  /** PLACEHOLDER */
-  email: null as string | null,
-  /** PLACEHOLDER */
-  address: null as string | null,
+  /** Office line, as published on enoxin.my (December 2026). */
+  phone: "03-8657 7987" as string | null,
+  phoneHref: "tel:+60386577987",
+  /** As published on enoxin.my (contact page). */
+  email: "info@enoxin.my" as string | null,
+  /** Office, as published on enoxin.my. The CIDB certificate lists a different registered address (Puchong). */
+  address: "No. 58, Jalan Hillpark 11/2, Pusat Perdagangan Hillpark, 42300 Bandar Puncak Alam, Selangor" as string | null,
+  /** CIDB registration certificate (Perakuan Pendaftaran), published on enoxin.my. */
+  cidb: {
+    grade: "G3",
+    number: "0120260622-SL173308",
+    specialisations: ["B04", "CE21"],
+    validUntil: "2028-06-24",
+  },
+  /** Year Enoxin says it started work, as stated on enoxin.my (about page and FAQ). */
+  since: 2015,
+  social: {
+    instagram: "https://www.instagram.com/enoxin.fitout/",
+    instagramHandle: "@enoxin.fitout",
+    tiktok: "https://www.tiktok.com/@enoxinfitout",
+    tiktokHandle: "@enoxinfitout",
+  },
   /** PLACEHOLDER: e.cabinet standalone website. Until set, links go to the interim /ecabinet page. */
   ecabinetUrl: null as string | null,
   /** From the blueprint. Status: pending final confirmation of terms and geographical edge cases. */

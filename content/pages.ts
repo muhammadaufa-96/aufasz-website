@@ -4,13 +4,15 @@ export const pages = defineContent({
   en: {
     projects: {
       metaTitle: "Projects | Enoxin",
-      metaDescription: "Enoxin projects: clinics, shops, cafés and offices. Photographed with our clients' permission.",
+      metaDescription: "Clinics, shops, cafés, offices and homes finished by Enoxin across Malaysia, from Kuala Lumpur to Kedah and Terengganu.",
       title: "Projects",
-      lead: "This page will show finished Enoxin projects, photographed with our clients' permission, with the brief, the floor area and what we built.",
-      filters: ["Clinics", "Retail & boutique", "Café & F&B", "Office", "Other"],
-      empty: "Project photography is waiting for approval. We won't show stock photos or other people's work in its place.",
-      slot: "Approved project photo",
-      beforeAfter: "Before and after pairs will appear here once clients approve them.",
+      lead: "Spaces we have finished, from Kulim to Terengganu. Clinics come first because that is most of our work, but the same team builds shops, cafés, offices and homes.",
+      sectors: { healthcare: "Clinics and healthcare", commercial: "Shops, cafés and offices", residential: "Homes" },
+      count: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+      photos: (n: number) => (n === 1 ? "1 photo" : `${n} photos`),
+      showPhoto: (n: number, of: number) => `Show photo ${n} of ${of}`,
+      note: "Floor areas, costs and dates are not shown. Every project had its own scope, so ask us about one that looks like yours.",
+      ask: "Ask about a similar project",
     },
     estimate: {
       metaTitle: "Get an indicative renovation estimate | Enoxin",
@@ -64,13 +66,15 @@ export const pages = defineContent({
   ms: {
     projects: {
       metaTitle: "Projek | Enoxin",
-      metaDescription: "Projek Enoxin: klinik, kedai, kafe dan pejabat. Diambil gambar dengan izin klien kami.",
+      metaDescription: "Klinik, kedai, kafe, pejabat dan rumah yang disiapkan Enoxin di seluruh Malaysia, dari Kuala Lumpur hingga Kedah dan Terengganu.",
       title: "Projek",
-      lead: "Halaman ini akan tunjuk projek Enoxin yang dah siap, diambil gambar dengan izin klien, berserta brief, keluasan lantai dan apa yang kami bina.",
-      filters: ["Klinik", "Kedai & butik", "Kafe & F&B", "Pejabat", "Lain-lain"],
-      empty: "Gambar projek sedang menunggu kelulusan. Kami tak akan letak gambar stok atau kerja orang lain sebagai ganti.",
-      slot: "Gambar projek yang diluluskan",
-      beforeAfter: "Gambar sebelum dan selepas akan dipaparkan di sini bila klien meluluskannya.",
+      lead: "Ruang yang kami dah siapkan, dari Kulim hingga Terengganu. Klinik di depan sebab itulah kebanyakan kerja kami, tapi pasukan yang sama juga bina kedai, kafe, pejabat dan rumah.",
+      sectors: { healthcare: "Klinik dan kesihatan", commercial: "Kedai, kafe dan pejabat", residential: "Rumah" },
+      count: (n: number) => `${n} projek`,
+      photos: (n: number) => `${n} gambar`,
+      showPhoto: (n: number, of: number) => `Tunjuk gambar ${n} daripada ${of}`,
+      note: "Keluasan, kos dan tarikh tidak dipaparkan. Setiap projek ada skop sendiri, jadi tanya kami tentang projek yang paling mirip dengan anda.",
+      ask: "Tanya tentang projek yang serupa",
     },
     estimate: {
       metaTitle: "Dapatkan anggaran renovasi indikatif | Enoxin",

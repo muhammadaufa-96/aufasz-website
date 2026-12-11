@@ -240,6 +240,39 @@ const nbsp = (s) => s.replace(/ /g, " ");
     assert((await footerWa.getAttribute("href")) === "https://wa.me/601158547313", "footer WhatsApp link wrong");
   });
 
+  await check("footer shows phone, email, office and CIDB from enoxin.my", async () => {
+    await page.goto(url("/"), { waitUntil: "networkidle" });
+    const footer = page.locator("footer");
+    assert((await footer.getByRole("link", { name: "03-8657 7987" }).getAttribute("href")) === "tel:+60386577987", "phone link wrong");
+    assert((await footer.getByRole("link", { name: "info@enoxin.my" }).getAttribute("href")) === "mailto:info@enoxin.my", "email link wrong");
+    const text = await footer.textContent();
+    assert(text.includes("Bandar Puncak Alam") && text.includes("grade G3"), "office or CIDB missing");
+  });
+
+  await check("projects page: 17 real projects, healthcare first, photos load, thumbnails swap", async () => {
+    await page.goto(url("/projects"), { waitUntil: "networkidle" });
+    const ids = await page.locator("main section[id]").evaluateAll((s) => s.map((x) => x.id));
+    assert(ids.join() === "healthcare,commercial,residential", `sections ${ids}`);
+    assert((await page.locator("main article").count()) === 17, "expected 17 projects");
+    const broken = await page.locator("main article img").evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).length);
+    assert(broken === 0, `${broken} images failed to load`);
+    const first = page.locator("main article").first();
+    const before = await first.locator("img").first().getAttribute("alt");
+    await first.getByRole("button", { name: "Show photo 2 of 4" }).click();
+    const after = await first.locator("img").first().getAttribute("alt");
+    assert(before !== after, "thumbnail did not swap the main photo");
+    assert((await first.getByRole("button", { name: "Show photo 2 of 4" }).getAttribute("aria-pressed")) === "true", "aria-pressed not set");
+  });
+
+  await check("homepage and ezclinic hub show real project photos, healthcare-led", async () => {
+    await page.goto(url("/"), { waitUntil: "networkidle" });
+    const tiles = page.locator("section:has(#proof-title) li");
+    assert((await tiles.count()) === 5, "expected 5 project tiles");
+    assert((await tiles.first().textContent()).includes("Klinik Pergigian Sinaran"), "first tile should be a clinic");
+    await page.goto(url("/ms/healthcare"), { waitUntil: "networkidle" });
+    assert((await page.locator("section:has(#built-title) img").count()) === 4, "expected 4 clinic photos on the hub");
+  });
+
   // Desktop screenshots
   for (const [name, p] of [["desktop-home", "/"], ["desktop-healthcare", "/healthcare"], ["desktop-ez-estimate", "/healthcare/calculator"], ["desktop-ez-planner", "/healthcare/planner"], ["desktop-office", "/office"]]) {
     await page.goto(url(p), { waitUntil: "networkidle" });

@@ -82,9 +82,8 @@ export const home = defineContent({
       cta: "Visit e.cabinet",
     },
     proof: {
-      title: "Real projects only",
-      text: "We are photographing finished projects with our clients' permission. Until then this space stays empty rather than filled with stock photos.",
-      slot: "Project photography pending approval",
+      title: "Spaces we have finished",
+      text: "Three clinics, a boutique and a café, photographed on site after handover.",
       reviews: "Verified Google reviews will be linked here.",
       cta: "See the projects page",
     },
@@ -176,9 +175,8 @@ export const home = defineContent({
       cta: "Lawati e.cabinet",
     },
     proof: {
-      title: "Projek sebenar sahaja",
-      text: "Kami sedang ambil gambar projek siap dengan izin klien. Sementara itu ruang ini dibiarkan kosong, bukan diisi gambar stok.",
-      slot: "Gambar projek menunggu kelulusan",
+      title: "Ruang yang kami dah siapkan",
+      text: "Tiga klinik, sebuah butik dan sebuah kafe, diambil gambar di tapak selepas serahan.",
       reviews: "Ulasan Google yang disahkan akan dipautkan di sini.",
       cta: "Lihat halaman projek",
     },

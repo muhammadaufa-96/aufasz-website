@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink, Container } from "@/components/ui";
 import { CLINIC_TYPES, healthcare, TOOL_KEYS } from "@/content/healthcare";
+import { PROJECTS } from "@/content/projects";
 import { href, isLang, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 
@@ -71,7 +73,32 @@ export default async function HealthcareHub({ params }: Props) {
         </Container>
       </section>
 
-      <section aria-labelledby="flow-title" className="bg-mist py-14 lg:py-20">
+      <section aria-labelledby="built-title" className="bg-mist py-14 lg:py-20">
+        <Container>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <h2 id="built-title" className="text-display font-extrabold">{t.built.title}</h2>
+              <p className="mt-3 text-lg text-midnight/75">{t.built.text}</p>
+            </div>
+            <Link href={href(lang, "/projects#healthcare")} className="min-h-11 shrink-0 font-semibold text-clinic-deep underline underline-offset-4">
+              {t.built.cta}
+            </Link>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROJECTS.filter((p) => p.sector === "healthcare").slice(0, 4).map((p) => (
+              <li key={p.slug}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white">
+                  <Image src={p.photos[0].src} alt={p.photos[0].alt[lang]} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <p className="mt-3 font-bold">{p.name}</p>
+                <p className="text-[0.92rem] text-midnight/70">{p.kind[lang]}, {p.place}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="flow-title" className="py-14 lg:py-20">
         <Container>
           <h2 id="flow-title" className="text-display font-extrabold">
             {t.flowTitle}

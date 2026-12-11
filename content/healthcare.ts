@@ -31,6 +31,7 @@ export const healthcare = defineContent<{
   tools: Record<ToolKey, ToolInfo>;
   flowTitle: string;
   flow: string[];
+  built: { title: string; text: string; cta: string };
   ckaps: { title: string; text: string; source: string; limits: string };
   track: { title: string; text: string };
   clinics: Record<ClinicType, ClinicPage>;
@@ -87,6 +88,11 @@ export const healthcare = defineContent<{
       "Book a paid site visit",
       "Receive the final quotation",
     ],
+    built: {
+      title: "Clinics we have built",
+      text: "Dental, medical, aesthetic and veterinary clinics, from Petaling Jaya to Kulim and Terengganu.",
+      cta: "See all clinic projects",
+    },
     ckaps: {
       title: "About CKAPS",
       text: "CKAPS (Cawangan Kawalan Amalan Perubatan Swasta) is the Ministry of Health unit for private medical practice. We plan your renovation with its registration process in mind.",
@@ -195,6 +201,11 @@ export const healthcare = defineContent<{
       "Tempah lawatan tapak berbayar",
       "Terima sebut harga akhir",
     ],
+    built: {
+      title: "Klinik yang kami bina",
+      text: "Klinik pergigian, perubatan, estetik dan veterinar, dari Petaling Jaya hingga Kulim dan Terengganu.",
+      cta: "Lihat semua projek klinik",
+    },
     ckaps: {
       title: "Tentang CKAPS",
       text: "CKAPS (Cawangan Kawalan Amalan Perubatan Swasta) ialah unit Kementerian Kesihatan untuk amalan perubatan swasta. Kami rancang renovasi anda dengan proses pendaftarannya dalam fikiran.",

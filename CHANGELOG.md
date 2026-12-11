@@ -1,5 +1,27 @@
 # Changelog
 
+## Phase 2c: Real projects and company details from enoxin.my (December 2026, not deployed)
+
+### Added
+- Projects page with 17 finished Enoxin projects (8 clinics and healthcare, 6 shops/cafés/offices, 3 homes), grouped healthcare first, each with 1 to 4 photos and a thumbnail switcher. Data in `content/projects.ts`, photos in `public/projects/`.
+- Homepage "Spaces we have finished": five real projects (three clinics, a boutique, a café). ezclinic hub: "Clinics we have built" with four clinic projects.
+- Company details in `lib/site.ts`: office phone 03-8657 7987, info@enoxin.my, office address in Bandar Puncak Alam, Instagram and TikTok, CIDB G3 registration (B04, CE21, valid to 24 June 2028), "since 2015". Shown in the footer and on the contact page.
+
+### Sources and choices
+- Everything comes from Enoxin's own site, enoxin.my (project portfolio, contact, about, FAQ, CIDB certificate), read on 11 December 2026. Project names and places are the ones Enoxin already publishes there.
+- Photos are the original uploads. The large "featured" versions on enoxin.my carry an AI-edit mark (Gemini sparkle), so they were not used. EXIF data was stripped.
+- Not copied, because they are theme filler or contradict each other on enoxin.my: "Mixer M. Malox, Founder", "Since 1914, the New York Mutual Insurance Company…", "Trusted by over 6.000 brands across the US", "more than 60 clinic projects" vs "more than 20 projects including nine clinics", "30% savings, up to 5-year warranty".
+- No floor areas, costs or dates are shown for projects: enoxin.my does not publish them.
+
+### Tests
+- E2E: footer contact details, 17 projects in healthcare-first order with all photos loading, thumbnail swap with `aria-pressed`, homepage and hub project photos.
+
+### Still pending
+- SSM registration number (not on enoxin.my).
+- Which address is official for invoices: the CIDB certificate lists No. 28C, Jalan BPU 6, Bandar Puchong Utama; enoxin.my lists the Puncak Alam office.
+- Higher-resolution originals of the project photos (the uploads are 400 to 960 px wide).
+- Confirm the project count claim to use (the enoxin.my pages disagree) and the warranty wording.
+
 ## Phase 2b: Estimator runs on the Enoxin rate card (December 2026, not deployed)
 
 ### Changed

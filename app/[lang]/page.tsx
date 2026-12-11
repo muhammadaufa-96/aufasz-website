@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ClinicBand } from "@/components/ClinicBand";
 import { IndustryIcon } from "@/components/IndustryIcon";
@@ -6,6 +7,7 @@ import { ButtonLink, Container, Pending } from "@/components/ui";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { INDUSTRIES } from "@/content/industries";
+import { FEATURED, PROJECTS } from "@/content/projects";
 import { href, isLang, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
@@ -186,7 +188,7 @@ export default async function HomePage({ params }: Props) {
         </Container>
       </section>
 
-      {/* Proof: honest placeholders only */}
+      {/* Proof: real finished projects (content/projects.ts) */}
       <section aria-labelledby="proof-title" className="py-16 lg:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -200,12 +202,31 @@ export default async function HomePage({ params }: Props) {
               {t.proof.cta}
             </Link>
           </div>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {[0, 1, 2].map((n) => (
-              <li key={n} className="flex aspect-[4/3] items-end rounded-xl border border-dashed border-silver/30 p-5">
-                <Pending>{t.proof.slot}</Pending>
-              </li>
-            ))}
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2">
+            {FEATURED.map(({ slug, photo }, n) => {
+              const pr = PROJECTS.find((x) => x.slug === slug)!;
+              const ph = pr.photos[photo];
+              return (
+                <li key={slug} className={n === 0 ? "sm:col-span-2 md:row-span-2" : ""}>
+                  <Link
+                    href={href(lang, `/projects#${pr.sector}`)}
+                    className="group relative block h-full min-h-56 overflow-hidden rounded-xl bg-midnight-2"
+                  >
+                    <Image
+                      src={ph.src}
+                      alt={ph.alt[lang]}
+                      fill
+                      sizes={n === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                      className="object-cover"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 to-transparent p-4 pt-10">
+                      <span className="block font-bold text-white">{pr.name}</span>
+                      <span className="block text-[0.9rem] text-silver">{pr.place}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-6 text-[0.95rem] text-steel">{t.proof.reviews}</p>
         </Container>

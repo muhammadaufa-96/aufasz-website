@@ -9,12 +9,12 @@ import { Container, Pending } from "./ui";
 export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: string }) {
   const t = common[lang];
   const f = t.footer;
-  const contactRow = (label: string, value: string | null, link?: string | null) => (
+  const contactRow = (label: string, value: string | null, link?: string | null, external = true) => (
     <li className="flex flex-wrap items-center gap-2">
       <span className="text-steel">{label}</span>
       {value ? (
         link ? (
-          <a href={link} className="text-white underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">
+          <a href={link} className="text-white underline-offset-4 hover:underline" {...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}>
             {value}
           </a>
         ) : (
@@ -53,9 +53,21 @@ export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
           <p className="text-[0.85rem] text-steel">{f.contact}</p>
           <ul className="mt-3 space-y-2 text-[0.95rem]">
             {contactRow("WhatsApp", site.whatsapp ? site.whatsappDisplay : null, whatsappLink())}
-            {contactRow(lang === "en" ? "Phone" : "Telefon", site.phone)}
-            {contactRow(lang === "en" ? "Email" : "E-mel", site.email)}
+            {contactRow(f.phone, site.phone, site.phoneHref, false)}
+            {contactRow(f.email, site.email, site.email ? `mailto:${site.email}` : null, false)}
           </ul>
+          <p className="mt-4 max-w-[34ch] text-[0.92rem]">
+            <span className="text-steel">{f.office}</span>
+            <br />
+            {site.address ?? <Pending>{f.pending}</Pending>}
+          </p>
+          <p className="mt-4 text-[0.92rem]">
+            <span className="text-steel">{f.follow}</span>
+            <br />
+            <a href={site.social.instagram} className="text-white underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">Instagram {site.social.instagramHandle}</a>
+            <br />
+            <a href={site.social.tiktok} className="text-white underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">TikTok {site.social.tiktokHandle}</a>
+          </p>
           <Link href={href(lang, "/contact")} className="mt-6 inline-block font-semibold text-white underline-offset-4 hover:underline">
             {t.nav.contact}
           </Link>
@@ -67,6 +79,8 @@ export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
             © 2026 {site.company}
             {" · "}
             {f.ssm} {site.ssm ?? <Pending>{f.pending}</Pending>}
+            <br />
+            {f.cidb} {f.since}
             <br />
             {f.legal} {site.healthcareBrandConfirmed ? null : f.workingName}
           </p>

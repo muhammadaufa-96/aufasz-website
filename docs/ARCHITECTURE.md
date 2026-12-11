@@ -137,13 +137,13 @@ Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`). Rates come from the s
 
 1. Healthcare brand name (ezclinic is a working name), trademark and domain
 2. Vector (SVG) logo files and a wordmark-only lockup for small sizes; approved hex values and typefaces
-3. Phone, email, address, SSM registration number (WhatsApp 011-5854 7313 confirmed December 2026)
+3. SSM registration number; which address is official (CIDB certificate: Puchong; enoxin.my: Puncak Alam office). Phone, email, office address and CIDB G3 are set from enoxin.my, WhatsApp 011-5854 7313 confirmed December 2026
 4. e.cabinet website URL
 5. `RATE_CARD_JSON` set on the host at launch; confirmation that section totals may be shown publicly; confirmed retail / F&B sample rates; specialist and wellness templates (see §6.1)
-6. Real project photography and before/after pairs, with client permission
+6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, and before/after pairs (the portfolio itself is live from enoxin.my, Phase 2c)
 7. Verified reviews (Google Business Profile link)
 8. CKAPS source documents for the knowledge base
 9. Privacy notice (PDPA 2010) wording and consent text
 10. Confirmation of site-visit fee terms (RM100 Klang Valley / RM250 outside KL & Selangor) and geographical edge cases
-11. Service coverage area
+11. Service coverage area (enoxin.my FAQ lists Selangor, KL, Johor, Kedah, Terengganu, Melaka and Pulau Pinang; confirm before publishing)
 12. Status of the RM3,500 promotion and the RM35,000 makeover package (**not published** until approved)

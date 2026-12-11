@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
         {value === null ? (
           <Pending tone="light">{pending}</Pending>
         ) : link ? (
-          <a href={link} className="font-semibold text-clinic-deep underline underline-offset-4" rel="noopener noreferrer" target="_blank">
+          <a href={link} className="font-semibold text-clinic-deep underline underline-offset-4" {...(/^https?:/.test(link) ? { rel: "noopener noreferrer", target: "_blank" } : {})}>
             {value}
           </a>
         ) : (
@@ -45,12 +45,16 @@ export default async function Page({ params }: Props) {
           <h2 className="text-xl font-bold">{p.direct}</h2>
           <dl className="mt-3">
             {row("WhatsApp", site.whatsapp ? site.whatsappDisplay : null, whatsappLink())}
-            {row(p.phone, site.phone)}
-            {row(p.email, site.email)}
+            {row(p.phone, site.phone, site.phoneHref)}
+            {row(p.email, site.email, site.email ? `mailto:${site.email}` : null)}
             {row(p.address, site.address)}
           </dl>
           <p className="mt-4 text-[0.92rem] text-midnight/70">{p.hours}</p>
-          <p className="mt-6 text-[0.85rem] text-midnight/70">{site.company}</p>
+          <p className="mt-6 text-[0.85rem] text-midnight/70">
+            {site.company}
+            <br />
+            {common[lang].footer.cidb}
+          </p>
         </aside>
       </div>
     </ToolPage>
