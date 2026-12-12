@@ -17,7 +17,7 @@
 - E2E: `/ecabinet` loads with all images, shows the corrected facts in BM and EN, and links back to `/` or `/ms`; main-site header links carry the language; `/ms/ecabinet` returns 308 to `/ecabinet?lang=ms`.
 
 ### Notes
-- A few e.cabinet photos and videos show people: Aufa in the MediQ and arch-corridor photos, and workers in the install and countertop-cutting clips. Keep them only if those people agreed to be shown.
+- A few e.cabinet photos and videos show people with their faces visible: a man in the MediQ and arch-corridor photos, and workers in the install photo and the countertop-cutting clip. Keep them only if those people agreed to be shown.
 
 ## Phase 2e: Homepage hero from a real Luma Clinic photo (December 2026, preview only)
 
