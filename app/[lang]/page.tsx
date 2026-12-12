@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClinicBand } from "@/components/ClinicBand";
 import { IndustryIcon } from "@/components/IndustryIcon";
-import { HeroVideo } from "@/components/HeroVideo";
+import { HeroReveal } from "@/components/HeroReveal";
 import { ButtonLink, Container, Pending } from "@/components/ui";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
@@ -48,7 +48,7 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
           <figure className="lg:pl-6">
-            <HeroVideo label={t.hero.videoLabel} badge={t.hero.videoBadge} />
+            <HeroReveal alt={t.hero.photoAlt} />
             <figcaption className="mt-3 text-[0.85rem] text-steel">
               {t.hero.caption}{" "}
               <Link href={href(lang, "/projects")} className="text-silver underline underline-offset-4 hover:text-white">

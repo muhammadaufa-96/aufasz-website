@@ -272,9 +272,11 @@ const nbsp = (s) => s.replace(/ /g, " ");
   await check("homepage and ezclinic hub show real project photos, healthcare-led", async () => {
     await page.goto(url("/"), { waitUntil: "networkidle" });
     const hero = page.locator("main section").first();
-    assert((await hero.locator("video").count()) === 1, "hero video missing");
-    assert((await hero.textContent()).includes("Concept illustration (AI)"), "hero AI badge missing");
-    await page.waitForFunction(() => { const v = document.querySelector("main video"); return v && v.currentTime > 0.5; }, null, { timeout: 8000 });
+    assert((await hero.locator("video").count()) === 0, "hero should not use a video");
+    assert((await hero.locator(".hero-lines path").count()) > 50, "hero line drawing missing");
+    assert((await hero.textContent()).includes("Luma Clinic, Petaling Jaya"), "hero caption should name the real project");
+    assert(!(await hero.textContent()).includes("AI"), "hero must not show AI material");
+    await page.waitForFunction(() => { const i = document.querySelector("main .hero-photo"); return i && i.complete && i.naturalWidth > 0 && !/[1-9]/.test(getComputedStyle(i).clipPath); }, null, { timeout: 8000 });
     const tiles = page.locator("section:has(#proof-title) li");
     assert((await tiles.count()) === 5, "expected 5 project tiles");
     assert((await tiles.first().textContent()).includes("Luma Clinic"), "first tile should be Luma Clinic");
@@ -285,7 +287,7 @@ const nbsp = (s) => s.replace(/ /g, " ");
   // Desktop screenshots
   for (const [name, p] of [["desktop-home", "/"], ["desktop-healthcare", "/healthcare"], ["desktop-ez-estimate", "/healthcare/calculator"], ["desktop-ez-planner", "/healthcare/planner"], ["desktop-office", "/office"]]) {
     await page.goto(url(p), { waitUntil: "networkidle" });
-    await page.waitForTimeout(2600); // let the hero clip get going
+    await page.waitForTimeout(4200); // let the hero reveal finish
     await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
   }
 
@@ -326,14 +328,14 @@ const nbsp = (s) => s.replace(/ /g, " ");
   }
 
   console.log("Reduced motion");
-  await check("hero clip is a still with prefers-reduced-motion, and stays labelled as AI", async () => {
+  await check("hero shows the finished photo at once with prefers-reduced-motion", async () => {
     const rctx = await browser.newContext({ reducedMotion: "reduce" });
     const r = await rctx.newPage();
     await r.goto(url("/"), { waitUntil: "networkidle" });
-    assert((await r.locator("main section").first().locator("video").count()) === 0, "video should not render with reduced motion");
-    const still = r.locator('main img[src="/hero/concept-end.jpg"]');
-    assert((await still.count()) === 1 && (await still.evaluate((i) => i.complete && i.naturalWidth > 0)), "finished still missing");
-    assert((await r.locator("main section").first().textContent()).includes("Concept illustration (AI)"), "AI badge missing");
+    const photo = r.locator("main .hero-photo");
+    assert((await photo.evaluate((i) => i.complete && i.naturalWidth > 0)), "hero photo did not load");
+    assert((await photo.evaluate((i) => getComputedStyle(i).clipPath)) === "none", "photo should not be clipped with reduced motion");
+    assert(await r.locator("main .hero-lines").isHidden(), "line drawing should be hidden with reduced motion");
     await rctx.close();
   });
 

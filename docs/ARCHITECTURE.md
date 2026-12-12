@@ -59,6 +59,7 @@ docs/                       This file, design notes
 | *(no package)* Montserrat + IBM Plex Sans | Latin `woff2` files self-hosted in `public/fonts/` (taken from Fontsource, OFL), two preloaded. No Google Fonts request, no extra dependency | 1 |
 | Playwright (pre-installed in the dev container) | E2E smoke and screenshots | 1 |
 | *(dev-time only, not installed in the repo)* `pillow-heif` | Converting iPhone HEIC photos to JPEG when preparing `public/projects/`. Installed in a scratch folder, never a site dependency | 2d |
+| *(dev-time only, not installed in the repo)* `opencv-python-headless` | Edge detection that traced the homepage hero line drawing from the Luma photo into `components/hero-lines.ts`. Installed in a scratch folder, never a site dependency | 2e |
 
 Deliberately **not** added in Phase 1, with the reason:
 

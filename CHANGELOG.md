@@ -1,18 +1,26 @@
 # Changelog
 
-## Phase 2e: AI concept hero on the homepage (December 2026, preview only)
+## Phase 2e: Homepage hero from a real Luma Clinic photo (December 2026, preview only)
 
 ### Added
-- Homepage hero clip made with Higgsfield, as Aufa asked: an 8-second shot where an architect's line drawing of a clinic reception turns into a finished room. It plays once on load, stops on the last frame, has no sound and does not loop. With reduced motion on, a still of the last frame is shown instead.
-- The clip always carries a "Concept illustration (AI)" / "Ilustrasi konsep (AI)" badge, and the caption says it is not an Enoxin project. The caption links to the projects page so visitors can see the real work.
-- Files: `components/HeroVideo.tsx`, `public/hero/concept.mp4` (539 KB, H.264), `concept.webm` (351 KB, VP9), `concept-start.jpg`, `concept-end.jpg`. No new package.
+- Homepage hero: a line drawing of the Luma Clinic waiting lounge draws itself, longest lines first, then the handover photo of the same room wipes in with a slow camera settle. It plays once when the hero is on screen; on phones it waits until the block is scrolled into view. With reduced motion the photo is shown straight away.
+- The lines are traced from the photo by edge detection (`components/hero-lines.ts`, generated), so they sit exactly on the real room. The photo itself is unedited: cropped to 16:9, resized and saved without EXIF (`public/hero/luma-lounge-960.jpg`, `-1600.jpg`, 54 KB and 123 KB).
+- Caption names the project and links to the projects page. No AI material is on the homepage.
+- `components/HeroReveal.tsx` (server component, CSS animation) and `components/StartWhenSeen.tsx` (small client wrapper that holds the animation until 80% of the block is visible; without JavaScript it simply plays on load). No new package.
+
+### Tried and dropped
+- A Higgsfield AI clip (line drawing to a generated room) was built first. Aufa found it looked too much like AI, so it was replaced before going anywhere but the preview. Its files are removed.
 
 ### Changed
 - The animated plan sketch is no longer on the homepage. `PlanSketch` and its labels stay in the repo for the ezclinic landing page.
 - CLAUDE.md: AI visuals are allowed only as a labelled concept illustration, never as an Enoxin project or in the portfolio.
 
+### Choices
+- The lounge photo (IMG_5536) was picked because nobody is in it. The reception shots (IMG_5534, 5535, 5537) show staff in the corridor or behind the counter.
+- Note: `public/projects/luma-clinic/1.jpg` (IMG_5535) shows the top of a staff member's head behind the counter. The face is not visible, so it was kept on the projects page; say if it should be swapped.
+
 ### Tests
-- E2E: the hero clip plays and shows the AI badge; with reduced motion the still image loads and the badge stays.
+- E2E: hero has the line drawing and names Luma Clinic, has no video or AI wording, and the photo finishes fully revealed; with reduced motion the photo is unclipped and the lines are hidden.
 
 ## Phase 2d: New clinic projects, SSM and project count (December 2026, preview only)
 
