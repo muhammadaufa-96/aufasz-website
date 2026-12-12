@@ -14,12 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/estimate",
     "/contact",
-    "/ecabinet",
     "/privacy",
   ];
-  return paths.map((p) => ({
+  const pages: MetadataRoute.Sitemap = paths.map((p) => ({
     url: `${site.baseUrl}${href("en", p)}`,
     alternates: { languages: { "en-MY": `${site.baseUrl}${href("en", p)}`, "ms-MY": `${site.baseUrl}${href("ms", p)}` } },
     priority: p === "/" ? 1 : p.startsWith("/healthcare") ? 0.9 : 0.7,
   }));
+  // e.cabinet is one static page with its own BM/EN switch.
+  return [...pages, { url: `${site.baseUrl}/ecabinet`, priority: 0.8 }];
 }

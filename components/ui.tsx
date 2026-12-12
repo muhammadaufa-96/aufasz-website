@@ -25,14 +25,24 @@ export function ButtonLink({
   tone = "light",
   variant = "solid",
   className = "",
+  plain = false,
 }: {
   href: string;
   children: ReactNode;
   tone?: Tone;
   variant?: "solid" | "ghost";
   className?: string;
+  /** Use a plain <a> for pages outside the Next router, such as the static e.cabinet page. */
+  plain?: boolean;
 }) {
   const cls = `${base} ${variant === "solid" ? solid[tone] : ghost[tone]} ${className}`;
+  if (plain) {
+    return (
+      <a href={href} className={cls}>
+        {children}
+      </a>
+    );
+  }
   if (/^https?:/.test(href)) {
     return (
       <a href={href} className={cls} rel="noopener noreferrer" target="_blank">

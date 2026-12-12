@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { common } from "@/content/common";
 import { href, htmlLang, isLang, LANGS } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { ecabinetHref as ecabinetLink, site } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,7 +25,7 @@ export default async function LangLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = common[lang];
-  const ecabinetHref = site.ecabinetUrl ?? href(lang, "/ecabinet");
+  const ecabinetHref = ecabinetLink(lang);
 
   const orgJsonLd = {
     "@context": "https://schema.org",

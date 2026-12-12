@@ -1,5 +1,24 @@
 # Changelog
 
+## Phase 2f: e.cabinet page at /ecabinet (December 2026, preview only)
+
+### Added
+- Aufa's e.cabinet design (cabinet-door concept, from his Claude artifact) now lives at `/ecabinet` on the Enoxin site, as a sub-brand page under the same domain. It is served as static HTML from `public/ecabinet/` with its own look and its own BM/EN switch; `proxy.ts` rewrites `/ecabinet` to it and redirects `/ms/ecabinet` to `/ecabinet?lang=ms`. The interim e.cabinet page and its copy are removed.
+- Header, mobile menu, footer and the homepage e.cabinet card link to `/ecabinet?lang=en` or `?lang=ms`, so the page opens in the visitor's language. These are plain links, because the page is outside the Next router. `ecabinetHref()` in `lib/site.ts` builds them; `site.ecabinetUrl` still overrides it if e.cabinet ever gets its own domain.
+- Sitemap lists `/ecabinet` once.
+
+### Changed on the e.cabinet page
+- Facts confirmed by Aufa: "more than 100 projects finished, more than 80 of them clinics" (was "50+ clinic renovations"); the warranty of up to 10 years is for cabinets only (meta description, Enoxin section and the warranty FAQ now say so); coverage of all 13 Peninsular states and territories confirmed.
+- "Ask about a full renovation" now goes to the Enoxin site instead of WhatsApp. The Enoxin logo and a new footer link also lead back to it.
+- Enoxin logo and favicon now use the official files in `public/brand/`. Asset paths are absolute (`/ecabinet/assets/...`); canonical, `og:url` and `og:image` use full enoxin.my URLs so link previews work.
+- Assets copied unchanged from the artifact (hashes checked); no EXIF or GPS in the images, no audio or location tags in the videos.
+
+### Tests
+- E2E: `/ecabinet` loads with all images, shows the corrected facts in BM and EN, and links back to `/` or `/ms`; main-site header links carry the language; `/ms/ecabinet` returns 308 to `/ecabinet?lang=ms`.
+
+### Notes
+- A few e.cabinet photos and videos show people: Aufa in the MediQ and arch-corridor photos, and workers in the install and countertop-cutting clips. Keep them only if those people agreed to be shown.
+
 ## Phase 2e: Homepage hero from a real Luma Clinic photo (December 2026, preview only)
 
 ### Added

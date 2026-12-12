@@ -35,7 +35,7 @@ export function Footer({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
           <ul className="mt-3 space-y-3 text-[0.95rem]">
             <li><span className="font-semibold text-white">enoxin.fitout</span><br />{f.fitout}</li>
             <li><Link href={href(lang, "/healthcare")} className="font-semibold text-white hover:underline">ezclinic by Enoxin</Link><br />{f.ezclinic}</li>
-            <li><Link href={ecabinetHref} className="font-semibold text-white hover:underline">e.cabinet by Enoxin</Link><br />{f.ecabinet}</li>
+            <li><a href={ecabinetHref} className="font-semibold text-white hover:underline">e.cabinet by Enoxin</a><br />{f.ecabinet}</li>
           </ul>
         </div>
         <nav aria-label={f.explore}>

@@ -28,7 +28,8 @@ app/[lang]/                 EN at "/", BM at "/ms" (rewritten by proxy.ts)
     ckaps/                  EZ Check     (prototype, information readiness)
     assistant/              EZ Assistant (prototype, scripted, no AI)
   [industry]/               /retail /fnb /office /wellness
-  projects/ estimate/ contact/ ecabinet/ privacy/
+  projects/ estimate/ contact/ privacy/
+public/ecabinet/            e.cabinet page (static HTML + assets, Aufa's design); proxy.ts rewrites /ecabinet to it
 app/api/estimate/           POST: range + section totals from the rate card (server only)
 components/                 UI (server components by default; "use client" only for tools, nav, forms)
 content/                    All copy, EN + BM, typed. No copy hard-coded in components
@@ -140,7 +141,7 @@ Placeholders live in `lib/site.ts` (marked `PLACEHOLDER`). Rates come from the s
 1. Healthcare brand name (ezclinic is a working name), trademark and domain
 2. Vector (SVG) logo files and a wordmark-only lockup for small sizes; approved hex values and typefaces
 3. ~~SSM number and official address~~ Done December 2026: SSM 202501038295, Puncak Alam office address, "more than 100 projects", all confirmed by Aufa. Phone, email and CIDB G3 are from enoxin.my, WhatsApp 011-5854 7313 confirmed
-4. e.cabinet website URL
+4. ~~e.cabinet website URL~~ Done December 2026: e.cabinet lives at `/ecabinet` on the Enoxin domain (static page in `public/ecabinet/`). Set `site.ecabinetUrl` only if it moves to its own domain
 5. `RATE_CARD_JSON` set on the host at launch; confirmation that section totals may be shown publicly; confirmed retail / F&B sample rates; specialist and wellness templates (see §6.1)
 6. Higher-resolution originals of the 17 enoxin.my project photos, floor areas per project, before/after pairs, and more Osel Clinic photos (22 projects live: 17 from enoxin.my in Phase 2c, 5 from Enoxin's Drive in Phase 2d)
 7. Verified reviews (Google Business Profile link)

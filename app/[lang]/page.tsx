@@ -10,7 +10,7 @@ import { INDUSTRIES } from "@/content/industries";
 import { FEATURED, PROJECTS } from "@/content/projects";
 import { href, isLang, type Lang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { site } from "@/lib/site";
+import { ecabinetHref as ecabinetLink, site } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -26,7 +26,7 @@ export default async function HomePage({ params }: Props) {
   const lang = (await params).lang as Lang;
   const t = home[lang];
   const c = common[lang];
-  const ecabinetHref = site.ecabinetUrl ?? href(lang, "/ecabinet");
+  const ecabinetHref = ecabinetLink(lang);
 
   return (
     <>
@@ -177,7 +177,7 @@ export default async function HomePage({ params }: Props) {
               {t.cabinet.title}
             </h2>
             <p className="mt-5 max-w-[52ch] text-lg text-silver">{t.cabinet.text}</p>
-            <ButtonLink href={ecabinetHref} variant="ghost" className="mt-8">
+            <ButtonLink href={ecabinetHref} variant="ghost" className="mt-8" plain>
               {t.cabinet.cta}
             </ButtonLink>
           </div>

@@ -15,7 +15,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const PATHS = [
   "/", "/healthcare", "/healthcare/gp", "/healthcare/dental", "/healthcare/aesthetic", "/healthcare/specialist",
   "/healthcare/calculator", "/healthcare/planner", "/healthcare/ckaps", "/healthcare/assistant",
-  "/retail", "/fnb", "/office", "/wellness", "/projects", "/estimate", "/contact", "/ecabinet", "/privacy",
+  "/retail", "/fnb", "/office", "/wellness", "/projects", "/estimate", "/contact", "/privacy",
 ];
 
 let passed = 0;
@@ -67,6 +67,31 @@ const nbsp = (s) => s.replace(/ /g, " ");
   await check("/en/... redirects to the clean English URL", async () => {
     const res = await page.request.get(url("/en/healthcare"), { maxRedirects: 0 });
     assert(res.status() === 308 && res.headers().location.endsWith("/healthcare"), `got ${res.status()}`);
+  });
+  await check("e.cabinet page is served at /ecabinet with its assets and corrected facts", async () => {
+    const res = await page.goto(url("/ecabinet?lang=ms"), { waitUntil: "networkidle" });
+    assert(res.status() === 200, `status ${res.status()}`);
+    assert((await page.title()).includes("e.cabinet"), "wrong page title");
+    assert(await page.getByRole("link", { name: "e.cabinet by Enoxin" }).first().isVisible(), "e.cabinet header missing");
+    const body = await page.textContent("body");
+    assert(body.includes("lebih 80 daripadanya klinik") && body.includes("Warranty kabinet sehingga 10 tahun"), "corrected facts missing");
+    assert(!body.includes("50 renovasi"), "old clinic count still shown");
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+    await page.waitForLoadState("networkidle");
+    const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+    assert(broken.length === 0, `broken images: ${broken.slice(0, 3).join(", ")}`);
+    assert((await page.getAttribute("#renoLink", "href")) === "/ms", "full-renovation link should go to the Enoxin BM site");
+    await page.goto(url("/ecabinet?lang=en"), { waitUntil: "domcontentloaded" });
+    assert((await page.textContent("body")).includes("more than 80 of them clinics"), "English copy not applied");
+    assert((await page.getAttribute("#renoLink", "href")) === "/", "full-renovation link should go to the Enoxin EN site");
+  });
+  await check("main site links to e.cabinet in the visitor's language; old BM URL redirects", async () => {
+    await page.goto(url("/"), { waitUntil: "domcontentloaded" });
+    assert((await page.locator('header a[href="/ecabinet?lang=en"]').count()) >= 1, "EN header link missing");
+    await page.goto(url("/ms"), { waitUntil: "domcontentloaded" });
+    assert((await page.locator('header a[href="/ecabinet?lang=ms"]').count()) >= 1, "BM header link missing");
+    const res = await page.request.get(url("/ms/ecabinet"), { maxRedirects: 0 });
+    assert(res.status() === 308 && res.headers().location.endsWith("/ecabinet?lang=ms"), `got ${res.status()} ${res.headers().location}`);
   });
   await check("unknown page returns 404 with navigation", async () => {
     const res = await page.goto(url("/does-not-exist"));

@@ -127,9 +127,9 @@ export function Header({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
               ))}
             </ul>
           </div>
-          <Link href={ecabinetHref} aria-current={current("/ecabinet")} className={navLink}>
+          <a href={ecabinetHref} className={navLink}>
             {t.nav.ecabinet}
-          </Link>
+          </a>
           <Link href={href(lang, "/projects")} aria-current={current("/projects")} className={navLink}>
             {t.nav.projects}
           </Link>
@@ -213,9 +213,15 @@ export function Header({ lang, ecabinetHref }: { lang: Lang; ecabinetHref: strin
               [href(lang, "/contact"), t.nav.contact, "/contact"],
             ].map(([h, label, p]) => (
               <li key={p}>
-                <Link href={h} aria-current={current(p)} className="block px-1 py-2.5 text-lg text-silver aria-[current=page]:text-white">
-                  {label}
-                </Link>
+                {p === "/ecabinet" ? (
+                  <a href={h} className="block px-1 py-2.5 text-lg text-silver">
+                    {label}
+                  </a>
+                ) : (
+                  <Link href={h} aria-current={current(p)} className="block px-1 py-2.5 text-lg text-silver aria-[current=page]:text-white">
+                    {label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

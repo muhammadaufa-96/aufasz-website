@@ -35,7 +35,7 @@ export const site = {
     tiktok: "https://www.tiktok.com/@enoxinfitout",
     tiktokHandle: "@enoxinfitout",
   },
-  /** PLACEHOLDER: e.cabinet standalone website. Until set, links go to the interim /ecabinet page. */
+  /** Set only if e.cabinet moves to its own domain. Until then it lives at /ecabinet (public/ecabinet/index.html). */
   ecabinetUrl: null as string | null,
   /** From the blueprint. Status: pending final confirmation of terms and geographical edge cases. */
   siteVisitFee: { klangValley: 100, outside: 250, confirmed: false },
@@ -49,3 +49,6 @@ export function whatsappLink(message?: string): string | null {
   const base = `https://wa.me/${site.whatsapp}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+/** Link to the e.cabinet page, opened in the visitor's language. It is a static page, so use a plain <a>, not next/link. */
+export const ecabinetHref = (lang: "en" | "ms") => site.ecabinetUrl ?? `/ecabinet?lang=${lang}`;
