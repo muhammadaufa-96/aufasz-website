@@ -271,6 +271,10 @@ const nbsp = (s) => s.replace(/ /g, " ");
 
   await check("homepage and ezclinic hub show real project photos, healthcare-led", async () => {
     await page.goto(url("/"), { waitUntil: "networkidle" });
+    const hero = page.locator("main section").first();
+    assert((await hero.locator("video").count()) === 1, "hero video missing");
+    assert((await hero.textContent()).includes("Concept illustration (AI)"), "hero AI badge missing");
+    await page.waitForFunction(() => { const v = document.querySelector("main video"); return v && v.currentTime > 0.5; }, null, { timeout: 8000 });
     const tiles = page.locator("section:has(#proof-title) li");
     assert((await tiles.count()) === 5, "expected 5 project tiles");
     assert((await tiles.first().textContent()).includes("Luma Clinic"), "first tile should be Luma Clinic");
@@ -281,7 +285,7 @@ const nbsp = (s) => s.replace(/ /g, " ");
   // Desktop screenshots
   for (const [name, p] of [["desktop-home", "/"], ["desktop-healthcare", "/healthcare"], ["desktop-ez-estimate", "/healthcare/calculator"], ["desktop-ez-planner", "/healthcare/planner"], ["desktop-office", "/office"]]) {
     await page.goto(url(p), { waitUntil: "networkidle" });
-    await page.waitForTimeout(2600); // let the hero drawing finish
+    await page.waitForTimeout(2600); // let the hero clip get going
     await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
   }
 
@@ -322,12 +326,14 @@ const nbsp = (s) => s.replace(/ /g, " ");
   }
 
   console.log("Reduced motion");
-  await check("hero drawing is fully visible immediately with prefers-reduced-motion", async () => {
+  await check("hero clip is a still with prefers-reduced-motion, and stays labelled as AI", async () => {
     const rctx = await browser.newContext({ reducedMotion: "reduce" });
     const r = await rctx.newPage();
-    await r.goto(url("/"));
-    const offset = await r.evaluate(() => getComputedStyle(document.querySelector(".plan-draw path")).strokeDashoffset);
-    assert(offset === "0px" || offset === "0", `dashoffset ${offset}`);
+    await r.goto(url("/"), { waitUntil: "networkidle" });
+    assert((await r.locator("main section").first().locator("video").count()) === 0, "video should not render with reduced motion");
+    const still = r.locator('main img[src="/hero/concept-end.jpg"]');
+    assert((await still.count()) === 1 && (await still.evaluate((i) => i.complete && i.naturalWidth > 0)), "finished still missing");
+    assert((await r.locator("main section").first().textContent()).includes("Concept illustration (AI)"), "AI badge missing");
     await rctx.close();
   });
 

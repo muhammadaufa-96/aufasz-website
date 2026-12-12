@@ -1,5 +1,19 @@
 # Changelog
 
+## Phase 2e: AI concept hero on the homepage (December 2026, preview only)
+
+### Added
+- Homepage hero clip made with Higgsfield, as Aufa asked: an 8-second shot where an architect's line drawing of a clinic reception turns into a finished room. It plays once on load, stops on the last frame, has no sound and does not loop. With reduced motion on, a still of the last frame is shown instead.
+- The clip always carries a "Concept illustration (AI)" / "Ilustrasi konsep (AI)" badge, and the caption says it is not an Enoxin project. The caption links to the projects page so visitors can see the real work.
+- Files: `components/HeroVideo.tsx`, `public/hero/concept.mp4` (539 KB, H.264), `concept.webm` (351 KB, VP9), `concept-start.jpg`, `concept-end.jpg`. No new package.
+
+### Changed
+- The animated plan sketch is no longer on the homepage. `PlanSketch` and its labels stay in the repo for the ezclinic landing page.
+- CLAUDE.md: AI visuals are allowed only as a labelled concept illustration, never as an Enoxin project or in the portfolio.
+
+### Tests
+- E2E: the hero clip plays and shows the AI badge; with reduced motion the still image loads and the badge stays.
+
 ## Phase 2d: New clinic projects, SSM and project count (December 2026, preview only)
 
 ### Added
