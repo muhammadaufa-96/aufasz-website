@@ -199,6 +199,18 @@ html:not(.js) .leaf{display:none}
 .strips i{flex:1;background-image:url(assets/projek/p-pasang.webp);background-size:300% 100%;opacity:0;transform:translateY(-24px);transition:opacity .5s,transform .7s var(--ease)}
 .strips i:nth-child(1){background-position:0 0}.strips i:nth-child(2){background-position:50% 0;transition-delay:.12s}.strips i:nth-child(3){background-position:100% 0;transition-delay:.24s}
 .hv.on .strips i{opacity:1;transform:none}
+.cnc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cnc text{font-family:var(--fm);font-size:7.5px;letter-spacing:.12em;fill:#a3a7c7;text-transform:uppercase}
+.cnc .part{transition:filter .3s}
+.cnc #pa0.placed{filter:brightness(.68)}
+.cnc .part.lift{filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.cnc .hole{fill:#070820;opacity:0;transition:opacity .25s}
+.cnc .hole.on{opacity:1}
+.cnc .kerf{fill:none;stroke:#3a2812;stroke-width:1.3}
+.cnc .ghost{fill:none;stroke:rgba(207,210,234,.25);stroke-width:1;stroke-dasharray:3 3}
+.cnc .spark{fill:#f3d9a8}
+.cnc .spin{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .fit{position:absolute;inset:0 8%}
 .fit .door{--pp:2600px;position:absolute;inset:0}
 .hcap{text-align:center;color:#cfd2ea;font-size:14px;max-width:46ch;margin:0 auto;min-height:3em}
@@ -430,7 +442,7 @@ html:not(.js) .rv{opacity:1;transform:none}
     <div class="hvis">
      <div class="hv on" id="hv0"><div class="chat"><header><i>e</i>e.cabinet by Enoxin</header><div class="body"><div class="bubble" data-i="chatMsg">Salam e.cabinet. Saya pemilik bisnes dan perlukan sebut harga kabinet custom untuk klinik di Selangor. Yang diperlukan: kaunter dan dispensary rack.</div><div class="thumbs"><img src="assets/projek/p-pasang.webp" alt="" loading="lazy"><img src="assets/projek/p-design.webp" alt="" loading="lazy"><span></span></div></div></div></div>
      <div class="hv" id="hv1"><div class="plan"><div class="ruler"><span style="flex:800"><b>800</b></span><span style="flex:1413"><b>1413</b></span><span style="flex:2148"><b>2148</b></span><span style="flex:1785"><b>1785</b></span></div><div class="gridbox"><div class="tape" aria-hidden="true"><div class="tcase"><span class="lcd" id="tRead">0</span><small>mm</small></div><div class="blade"><i class="tf"></i><i class="hook"></i></div></div><div class="room" aria-hidden="true"><span class="mk" style="--x:.2"><i></i><span data-i="mk1">Soket</span></span><span class="mk" style="--x:.55"><i></i><span data-i="mk2">Paip</span></span><span class="mk" style="--x:.9;--tx:-88%"><i></i><span data-i="mk3">Kabel</span></span><span class="cnt" id="tCnt" data-i="mk4">Kaunter</span></div><img src="assets/projek/p-design.webp" alt="" loading="lazy" width="960" height="552"></div></div></div>
-     <div class="hv" id="hv3"><div class="strips"><i></i><i></i><i></i></div></div>
+     <div class="hv" id="hv3"><svg class="cnc" id="cnc" viewBox="0 0 288 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
      <div class="hv" id="hv4"><div class="fit"><div class="door" id="fitDoor"><div class="inside"><video id="fitVid" muted loop playsinline preload="none" data-poster="assets/projek/potong-countertop-poster.webp" data-src="assets/projek/potong-countertop.mp4" aria-hidden="true"></video></div></div></div></div>
     </div>
     <div>
@@ -606,6 +618,7 @@ const I18N={
  iAm:['Saya ialah','I am a'],prem:['Premis','Premises'],state:['Negeri','State'],notes:['Nota','Notes'],opt:['(pilihan)','(optional)'],notesPh:['Saiz, tarikh, nama anda','Sizes, a date, your name'],pv:['Pratonton WhatsApp','WhatsApp preview'],
  send:['Hantar di WhatsApp','Send on WhatsApp'],copy:['Salin mesej','Copy message'],copied:['Disalin','Copied'],
  mk1:['Soket','Socket'],mk2:['Paip','Pipe'],mk3:['Kabel','Cable'],mk4:['Kaunter','Counter'],
+ cncS:['Papan 2440 × 1220 · 18 mm','Board 2440 × 1220 · 18 mm'],cncA:['Dipasang awal','Pre-assembled'],
  tel:['Telefon','Call'],hours:['Isnin hingga Sabtu, waktu pejabat','Monday to Saturday, office hours'],
  legal:['e.cabinet ialah jenama di bawah Enoxin Development Sdn Bhd (202501038295). Warranty tertakluk kepada terma dalam sebut harga anda.','e.cabinet is a brand of Enoxin Development Sdn Bhd (202501038295). Warranty subject to the terms in your quote.'],
  items:[' item',' items']
@@ -732,10 +745,58 @@ const tapeStart=async()=>{const id=++tRun;if(reduce){tapeSet(1);tMarks(4);return
   if(!await tWait(2200,id))return;if(!await tAnim(1,0,650,id))return}};
 const tapeStop=()=>{tRun++};
 const tapeSync=()=>{hOn&&hStep===1?tapeStart():tapeStop()};
-io([hSec],e=>{hOn=e.isIntersecting;hOn&&hStep===4?vPlay(fitVid):fitVid.pause();tapeSync()});
+/* CNC factory (step 4) */
+const cnc=$('#cnc');
+const PARTS=[ // sheet x,y,w,h  ->  assembled x,y,w,h
+ {s:[22,48,80,114],a:[11,11,78,108]},
+ {s:[110,48,46,114],a:[0,0,10,130]},
+ {s:[164,48,46,114],a:[90,0,10,130]},
+ {s:[218,48,48,34],a:[10,0,80,10]},
+ {s:[218,88,48,34],a:[10,120,80,10]},
+ {s:[218,128,48,34],a:[10,61,80,7]}];
+const AX=94,AY=196;PARTS.forEach(p=>{p.a=[p.a[0]+AX,p.a[1]+AY,p.a[2],p.a[3]]});
+cnc.innerHTML=`<defs><linearGradient id="oak" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ecd3a3"/><stop offset=".5" stop-color="#dcb67c"/><stop offset="1" stop-color="#e6c48e"/></linearGradient>
+<pattern id="grain" width="60" height="6" patternUnits="userSpaceOnUse"><rect width="60" height="6" fill="url(#oak)"/><path d="M0 2.5 Q15 1.5 30 2.8 T60 2.2" stroke="#c99f62" stroke-width=".5" fill="none" opacity=".7"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs>
+<rect x="6" y="30" width="276" height="150" rx="3" fill="#14174a" stroke="rgba(255,255,255,.12)"/>
+<rect x="14" y="40" width="260" height="130" fill="url(#grain)"/>
+<text x="14" y="25">${''}<tspan data-i="cncS"></tspan></text>
+<rect class="ghost" x="${AX}" y="${AY}" width="100" height="130"/>
+<text x="${AX+50}" y="${AY+148}" text-anchor="middle"><tspan data-i="cncA"></tspan></text>
+${PARTS.map((p,i)=>`<rect class="hole" id="ho${i}" x="${p.s[0]}" y="${p.s[1]}" width="${p.s[2]}" height="${p.s[3]}"/>`).join('')}
+${PARTS.map((p,i)=>`<rect class="part" id="pa${i}" fill="url(#grain)"/>`).join('')}
+${PARTS.map((p,i)=>`<rect class="kerf" id="ke${i}" x="${p.s[0]}" y="${p.s[1]}" width="${p.s[2]}" height="${p.s[3]}" pathLength="1" stroke-dasharray="1 1"/>`).join('')}
+<g id="sparks"></g>
+<line x1="6" y1="33" x2="282" y2="33" stroke="#5b5f8f" stroke-width="2"/><line x1="6" y1="177" x2="282" y2="177" stroke="#5b5f8f" stroke-width="2"/>
+<g id="gantry"><rect x="-6" y="26" width="12" height="158" rx="2" fill="#2b3190"/><rect x="-5" y="26" width="10" height="5" fill="#d8b46a"/><rect x="-5" y="179" width="10" height="5" fill="#d8b46a"/>
+<g id="head"><circle r="12" fill="url(#glow)" id="hglow"/><rect x="-9" y="-8" width="18" height="16" rx="3" fill="#e9ecf8"/><rect x="-9" y="-8" width="18" height="4" rx="2" fill="#d8b46a"/><g class="spin"><circle r="4" fill="#9aa0ad"/><rect x="-.8" y="-4" width="1.6" height="8" fill="#3a3f55"/></g></g></g>`;
+const cq=id=>cnc.querySelector('#'+id),gantry=cq('gantry'),head=cq('head'),hglow=cq('hglow'),sparks=cq('sparks');
+let cRun=0,sp=0;
+const setRect=(el,r)=>{el.setAttribute('x',r[0]);el.setAttribute('y',r[1]);el.setAttribute('width',r[2]);el.setAttribute('height',r[3])};
+const headAt=(x,y,on)=>{gantry.setAttribute('transform',`translate(${x} 0)`);head.setAttribute('transform',`translate(0 ${y})`);hglow.style.opacity=on?1:0;
+ if(on&&!reduce&&(sp++%3===0)){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');const a=sp*2.39;c.setAttribute('class','spark');c.setAttribute('r',.9+(sp%3)*.4);c.setAttribute('cx',x);c.setAttribute('cy',y);sparks.appendChild(c);
+  c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*9}px,${Math.sin(a)*9}px)`,opacity:0}],{duration:500,easing:'ease-out'}).onfinish=()=>c.remove()}};
+const perim=(r,u)=>{const [x,y,w,h]=r,P=2*(w+h);let d=u*P;if(d<w)return[x+d,y];d-=w;if(d<h)return[x+w,y+d];d-=h;if(d<w)return[x+w-d,y+h];d-=w;return[x,y+h-d]};
+const cAnim=(d,id,f)=>new Promise(res=>{const t0=performance.now();const g=now=>{if(id!==cRun)return res(false);const k=Math.min(1,(now-t0)/d);f(k);k<1?requestAnimationFrame(g):res(true)};requestAnimationFrame(g)});
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const cReset=()=>{PARTS.forEach((p,i)=>{setRect(cq('pa'+i),p.s);cq('pa'+i).classList.remove('lift','placed');cq('pa'+i).style.opacity=1;cq('ho'+i).classList.remove('on');const k=cq('ke'+i);k.setAttribute('stroke-dashoffset',1);k.style.opacity=1});headAt(14,40,false)};
+const cFinal=()=>{cq('pa0').classList.add('placed');PARTS.forEach((p,i)=>{setRect(cq('pa'+i),p.a);cq('ho'+i).classList.add('on');cq('ke'+i).style.opacity=0});headAt(282,105,false)};
+const cncStart=async()=>{const id=++cRun;if(reduce){cFinal();return}
+ while(id===cRun){cReset();let hx=14,hy=40;
+  for(let i=0;i<PARTS.length;i++){const r=PARTS[i].s,fx=hx,fy=hy;
+   if(!await cAnim(320,id,k=>{const e=ease(k);hx=fx+(r[0]-fx)*e;hy=fy+(r[1]-fy)*e;headAt(hx,hy,false)}))return;
+   const ke=cq('ke'+i);if(!await cAnim(2*(r[2]+r[3])*3.2,id,k=>{[hx,hy]=perim(r,k);headAt(hx,hy,true);ke.setAttribute('stroke-dashoffset',1-k)}))return}
+  {const fx=hx,fy=hy;if(!await cAnim(380,id,k=>{const e=ease(k);headAt(fx+(282-fx)*e,fy+(105-fy)*e,false)}))return}
+  for(let i=0;i<PARTS.length;i++){const p=PARTS[i],el=cq('pa'+i);el.classList.add('lift');cq('ho'+i).classList.add('on');cq('ke'+i).style.opacity=0;
+   if(!await cAnim(520,id,k=>{const e=ease(k);setRect(el,p.s.map((v,j)=>v+(p.a[j]-v)*e+(j===1?-Math.sin(k*Math.PI)*14:0)))}))return;el.classList.remove('lift');if(i===0)el.classList.add('placed')}
+  if(!await cAnim(2600,id,()=>{}))return;
+  if(!await cAnim(400,id,k=>PARTS.forEach((p,i)=>cq('pa'+i).style.opacity=1-k)))return}};
+const cncStop=()=>{cRun++};
+cReset();
+io([hSec],e=>{hOn=e.isIntersecting;hOn&&hStep===4?vPlay(fitVid):fitVid.pause();tapeSync();hOn&&hStep===3?cncStart():cncStop()});
 const hv=[$('#hv0'),$('#hv1'),$('#hv1'),$('#hv3'),$('#hv4')];
 const paintHow=()=>{const i=Math.max(0,hStep);$('#hCnt').textContent=`0${i+1} / 05`;$('#hCap').textContent=steps[i][L()];$('#words').innerHTML=stepW[L()].map((w,k)=>`<span class="${k<i?'past':k===i?'cur':''}">${w}</span>`).join(' ')};
-const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);i===1&&hOn?tapeStart():tapeStop();if(i===2){tapeSet(1);tMarks(4)}
+const setHow=i=>{if(i===hStep)return;hStep=i;$$('.hv').forEach(v=>v.classList.remove('on'));hv[i].classList.add('on');$('#hv1').classList.toggle('draw',i===2);i===1&&hOn?tapeStart():tapeStop();i===3&&hOn?cncStart():cncStop();if(i===2){tapeSet(1);tMarks(4)}
  if(i===4){if(!fitVid.getAttribute('src')){fitVid.poster=fitVid.dataset.poster;fitVid.src=fitVid.dataset.src}setTimeout(()=>fitDoor.classList.add('open'),reduce?0:250);if(hOn)vPlay(fitVid)}else{fitDoor.classList.remove('open');fitVid.pause()}
  paintHow()};
 setHow(0);
